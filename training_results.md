@@ -101,6 +101,43 @@ Bold: the 95% interval excludes 0. Agent vs rule, paired t-test / Wilcoxon: D1 p
 | D2 | do-nothing 818.9, substitute 30.1, escalate 19.5 | do-nothing 599.1, substitute 301.3, escalate 28.8 |
 | D3 | retry 228.6, escalate 28.5, reassign 24.7 | retry 250.4, escalate 28.0 |
 
+### Training seeds 0, 1, 2
+
+Two more agents trained with the same setup and only the training seed changed (seed 1: `loan_ppo_w1_s1_case_b0.5_seeds_100k/`, seed 2: `loan_ppo_w1_s2_case_b0.5_seeds_100k/`; 100k steps each, `model_final.zip`, 2026-11-29/30), benchmarked on the same 64 episodes per shock. Do-nothing reproduces exactly on all 192 episodes, so the new agents pair with the rule and seed 0 above.
+
+Evaluation score (24 episodes, seeds 1000+):
+
+| Steps | Seed 0 | Seed 1 | Seed 2 |
+|---|---|---|---|
+| ~35k | 0.487 | 0.411 | 0.510 |
+| ~66k | 0.378 | 0.362 | 0.380 |
+| ~92k | 0.363 | 0.352 | 0.365 |
+
+Benchmark objective:
+
+| | Seed 0 | Seed 1 | Seed 2 | Mean of 3 | Rule |
+|---|---|---|---|---|---|
+| D1 | 0.242 | 0.248 | 0.255 | 0.248 | 0.255 |
+| D2 | 0.819 | 0.813 | 0.820 | 0.817 | 0.976 |
+| D3 | −0.109 | −0.102 | −0.099 | −0.104 | −0.093 |
+| Overall | 0.317 | 0.319 | 0.325 | 0.321 | 0.379 |
+
+Agent minus rule (same episodes; the mean of 3 averages the three agents per episode first):
+
+| | Seed 0 | Seed 1 | Seed 2 | Mean of 3 |
+|---|---|---|---|---|
+| D1 | −0.013 ± 0.015 | −0.008 ± 0.013 | −0.000 ± 0.015 | −0.007 ± 0.013 |
+| D2 | **−0.157 ± 0.039** | **−0.162 ± 0.034** | **−0.156 ± 0.033** | **−0.158 ± 0.035** |
+| D3 | −0.016 ± 0.052 | −0.009 ± 0.053 | −0.006 ± 0.059 | −0.011 ± 0.052 |
+| Overall | **−0.062 ± 0.024** | **−0.060 ± 0.024** | **−0.054 ± 0.025** | **−0.059 ± 0.024** |
+
+In D1 the mean of 3 against always-substitute is −0.002 ± 0.013.
+
+- **Training is stable across seeds.** The overall objective lies between 0.317 and 0.325 (standard deviation 0.004); per shock the three agents differ by at most 0.013, well inside the episode intervals.
+- **The conclusions hold for every seed:** significantly better than the rule in D2 and overall, better but not significantly in D1 and D3.
+- **Agent selected across runs by evaluation score:** seed 1 (0.352). Its benchmark (0.319) is practically that of seed 0 (0.317).
+- Results: `tmp_loan_training/bpic2017_bench_seeds12_s200x64.json/.log`.
+
 ### Notes
 - **16 → 64 episodes.** Overall objective agent 0.303 → 0.317, rule 0.371 → 0.379; agent minus rule overall −0.067 ± 0.051 → −0.062 ± 0.024. The conclusions of the 16-episode benchmark hold; the D2 advantage is the source of the overall gain.
 - **Rule threshold 1 d** (best tuned on 16 episodes: overall 0.359, agent minus rule −0.055 ± 0.048) was not rerun on the 48 added seeds.
