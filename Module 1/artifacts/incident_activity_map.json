@@ -65,6 +65,8 @@
   "2016-06-01"
  ],
  "_presence_window": "active_day_share is measured over the weekdays of 1 Mar - 31 May 2016 (97% of the work); over the whole span (to Feb 2017, the last stragglers) every share would be ~3x too low",
- "simulation_scale": 0.287,
- "_simulation_scale": "decision 5 / option 1 (user, 2026-12-01): the constrained pool is the top 10 workers per work item (--pool-k 10, 19 workers, not top 3 as in the other logs) and the simulator generates the share of the log's work that these 19 did in the log (28.7% of the estimated human work time), so that each pool worker carries on average the same estimated workload as in the log. New_Approach_Implementation_Plan.md, fourth log"
+ "simulation_scale": 0.483,
+ "_simulation_scale": "decision 5 / option 1 (user, 2026-12-01): the constrained pool is the top 10 workers per work item (--pool-k 10, 18 workers, not top 3 as in the other logs) and the simulator generates the share of the log's work steps that these 18 did in the log (48.3%), so that each pool worker handles on average as many work steps as in the log, at their own mined step durations, i.e. carries the same estimated workload. (First set to their share of the work hours, 28.7%: that undercounts, since the simulator gives the pool all steps at the pool's own, shorter durations.) New_Approach_Implementation_Plan.md, fourth log",
+ "mean_preserving_top_bin": true,
+ "_mean_preserving_top_bin": "sampled waits and work durations: the top quantile bin keeps the log's own mean above the 99% quantile (the maximum alone made the top 1% supply 30-70% of a wait's sampled mean and the simulated time to resolution 8.4 d against 6.7 d); quantiles up to 99% unchanged"
 }

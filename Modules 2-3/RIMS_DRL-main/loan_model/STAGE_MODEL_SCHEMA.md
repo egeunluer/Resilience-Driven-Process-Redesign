@@ -17,7 +17,10 @@ Optional activity-map keys: `wide_start` (start and completion on one row, Consu
 to a `.parquet` table (case, activity, lifecycle, resource, time) with estimated start events
 (BPIC 2019: `loan_model/prepare_bpic2019.py`; incident log: `loan_model/prepare_incident.py`),
 `presence_window` ([from, to)) measures each worker's `active_day_share` over the weekdays of that
-period instead of the whole log span (incident log), and `validation_overrides_file` replaces
+period instead of the whole log span (incident log), `mean_preserving_top_bin` sets the maximum of
+every sampled distribution (waits, work durations, timers) so that the top quantile bin keeps the
+log's own mean above the second-highest quantile (incident log: single extreme maxima otherwise
+inflate the sampled means), and `validation_overrides_file` replaces
 `arrivals` and validation targets measured on more items than the mined ones.
 
 ## Stage semantics (how the simulator reads the model)

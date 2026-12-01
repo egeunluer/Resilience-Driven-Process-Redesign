@@ -65,11 +65,20 @@ def load_log(path, case_attr_keys, wide_start=None):
 
 
 # ------------------------------------------------------------------ utilities
-def quantiles(x, nq):
+def quantiles(x, nq, mean_top=False):
+    """nq equally spaced quantiles. The simulator samples them by inverse CDF with linear
+    interpolation, so its top bin averages (q[-2] + max) / 2. mean_top (opt-in per
+    activity map) replaces the maximum by the value that gives the top bin the sample's
+    own mean above q[-2]: in a heavy tail a single extreme maximum otherwise inflates the
+    sampled mean (incident log: 30-70% of a wait's mean came from its top 1%)."""
     x = np.asarray(x, dtype=float)
     if len(x) == 0:
         return None
-    return [round(float(v), 1) for v in np.quantile(x, np.linspace(0, 1, nq))]
+    q = np.quantile(x, np.linspace(0, 1, nq))
+    if mean_top and len(x) > 1:
+        top = x[x >= q[-2]]
+        q[-1] = max(q[-2], 2 * top.mean() - q[-2])
+    return [round(float(v), 1) for v in q]
 
 
 def shares(counter):
@@ -114,6 +123,7 @@ def mine(m, ev, cases):
     tol = m['session_attach_tolerance_s']
     nq = m['n_quantiles']
     dq = m['deadline_quantile']
+    mt = m.get('mean_preserving_top_bin', False)   # sampled distributions only, see quantiles()
     bucket = lambda v: str(min(v, buckets[-1]))
 
     ev = ev[~ev['activity'].isin(ignored)].copy()
@@ -315,8 +325,8 @@ def mine(m, ev, cases):
                                     for item, k in opt_hits[s].items()},
             'transitions': {
                 n: {'n': len(f['visit_duration']), 'n_sessions': shares(n_sess[s][n]),
-                    **{k: quantiles(v, nq) for k, v in f.items()},
-                    **{k + '_w': quantiles(working_durations(v), nq) for k, v in wpairs[s][n].items()},
+                    **{k: quantiles(v, nq, mt) for k, v in f.items()},
+                    **{k + '_w': quantiles(working_durations(v), nq, mt) for k, v in wpairs[s][n].items()},
                     **({'run_share': round(release_n[(s, 'run')] / max(1, release_n[(s, 'all')]), 4)}
                        if rel and n == rel['target'] else {})}
                 for n, f in trans[s].items()},
@@ -333,13 +343,13 @@ def mine(m, ev, cases):
         worker_days = {r: {d for d in ds if lo <= d < hi} for r, ds in worker_days.items()}
     for item in list(stage_item.values()) + list(optional):
         qualified = sorted(r for r, d in worker_sessions.items() if len(d.get(item, [])) >= min_n)
-        work_items[item] = {'session_duration': quantiles(item_sessions[item], nq),
+        work_items[item] = {'session_duration': quantiles(item_sessions[item], nq, mt),
                             'n_sessions_total': len(item_sessions[item]),
                             'sessions_per_visit_mean': round(float(np.mean(item_sess_per_visit[item])), 3)
                             if item_sess_per_visit[item] else None,
                             'qualified_workers': qualified}
     for r, d in sorted(worker_sessions.items()):
-        items = {item: {'n': len(v), 'session_duration': quantiles(v, nq)} for item, v in d.items() if len(v) >= min_n}
+        items = {item: {'n': len(v), 'session_duration': quantiles(v, nq, mt)} for item, v in d.items() if len(v) >= min_n}
         if items:
             workers[r] = {'active_day_share': round(len(worker_days[r]) / len(weekdays_span), 4), 'sessions': items}
     arrivals_local = sorted((t0_abs + pd.Timedelta(seconds=round(a))).tz_convert(tz).tz_localize(None).to_pydatetime()
@@ -375,7 +385,7 @@ def mine(m, ev, cases):
         'calendar': calendar,
         'batch_release': release_schedule(rel, runs, t0_abs, tz) if rel else None,
         'timers': {tm['name']: {'stage': tm['stage'], 'target': tm['target'], 'anchor_marker': tm['anchor_marker'],
-                                'anchor': tm['anchor'], 'delay': quantiles(timer_delays[tm['name']], nq),
+                                'anchor': tm['anchor'], 'delay': quantiles(timer_delays[tm['name']], nq, mt),
                                 'n': len(timer_delays[tm['name']]),
                                 'share_of_target_exits': round(len(timer_delays[tm['name']]) / max(1, timer_target_exits[tm['name']]), 4)}
                    for tm in timers},

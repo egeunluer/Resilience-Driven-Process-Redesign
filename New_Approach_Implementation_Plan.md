@@ -1397,80 +1397,158 @@ Decisions (user, 2026-12-01):
    the latest of the ticket's previous event (its opening or previous update), the same person's
    previous update, and the start of their working day (8:00; the 5% quantile of the hour of human
    updates, 8:03; the 1% quantile, 1:24, lies in the night tail). Updates of one person in the same
-   minute form a simultaneous batch whose duration is split evenly (Martin et al.). No concurrency
-   oracle: the process is sequential, so enablement is the previous event. `Updated by 908` = system
-   (no work). The log has no true start times, so the estimate cannot be checked on it; it rests on the
-   check on BPIC 2017 / BPI 2012 (Phase 2 of BPIC 2019 above).
+   minute on different tickets form a simultaneous batch whose duration is split evenly (Martin et al.);
+   several updates of **one ticket** by one person in the same minute are one work step (the first one
+   is kept). Steps of zero length (the update falls in the same minute as the ticket's previous event)
+   carry no work time and are dropped (5,016). No concurrency oracle: the process is sequential, so
+   enablement is the previous event. `Updated by 908` = system (no work). The log has no true start
+   times, so the estimate cannot be checked on it; it rests on the check on BPIC 2017 / BPI 2012
+   (Phase 2 of BPIC 2019 above). Result: 82,462 work steps, all paired by the miner (see the Phase 3
+   corrections below).
 5. **Worker pool and volume (option 1).** See below.
 6. **Deadlines:** p90 of case age at stage exit, as for the other logs (not `made_sla`).
 7. **D1 and D2** are decided in Phase 5. D3 = the Awaiting User Info detour. Candidates: D2 a telephony
    outage (99% of tickets come in by phone; substitute = self-service / e-mail); D1 has no natural
    failing step yet.
 
-**Decision 5 in detail: top 10 per work item, scale 28.7% (user, option 1, 2026-12-01).** The other logs
+**Decision 5 in detail: top 10 per work item, scale 48.3% (user, option 1, 2026-12-01).** The other logs
 use the top-3 workers per work item and simulate the full volume (BPIC 2019: 10% of it). In this log the
 work is spread over many people: the same few lead every work item (new: 44, 60, 131; active: 60, 44,
-131; awaiting_user: 60, 44, 573), so top-3 gives a pool of **4 people**, who did 10% of the estimated
-human work. The rule used here:
+131; awaiting_user: 60, 44, 573), so top-3 gives a pool of only **5 people**. The rule used here:
 
 - **Pool:** the top *k* workers per work item (by number of work steps; union over the three human work
-  items), **k = 10 → 19 workers** (44, 60, 109, 129, 131, 133, 135, 265, 370, 429, 465, 467, 573, 713, 723,
-  748, 777, 974, 994).
-- **Scale = the pool's share of the log's estimated human work time:** the simulator generates that
-  share of the mined arrival rate, so each pool worker carries on average the same estimated workload as
-  in the log. For k = 10 this is **28.7%** (per item: new 36%, active 26%, awaiting_user 25%) → about
-  76 tickets per calendar day and **~380 open tickets** (28.7% of the log's median 1,326).
-- Load check: the 19 workers are present on a median 91% of weekdays (17.5 present per weekday) and
-  carry about 84 h of estimated work per weekday, 4.8 h per present worker.
+  items), **k = 10 → 18 workers** (44, 60, 109, 129, 131, 133, 135, 213, 214, 241, 265, 429, 533, 573, 713,
+  777, 859, 974), present on a median 98% of the weekdays of Mar–May.
+- **Scale = the pool's share of the log's work steps:** the simulator generates that share of the mined
+  arrival rate. Every simulated work step is done by a pool worker at that worker's own mined step
+  duration, so with this scale each pool worker handles on average as many steps as in the log and
+  carries the same estimated workload. For k = 10 the share is **48.3%** (scaled arrivals 128.6 per
+  calendar day).
+- Check (Phase 3): the pool does 425 steps / 78 h of work per day in the simulation against 413 steps /
+  70 h in the log (Mar–May, per calendar day); utilisation 0.41.
 
-| k | Pool | Pool's share of the work = scale | Open tickets at that scale |
+| k | Pool | Pool's share of work steps = scale | (share of work hours) |
 |---|---|---|---|
-| 3 | 4 | 10.0% | ~133 |
-| 5 | 10 | 17.5% | ~232 |
-| **10** | **19** | **28.7%** | **~380** |
-| 15 | 30 | 40.5% | ~538 |
-| 20 | 37 | 48.4% | ~641 |
+| 3 | 5 | 28.5% | 10.0% |
+| 5 | 8 | 33.7% | 14.6% |
+| **10** | **18** | **48.3%** | 27.1% |
+| 15 | 29 | 60.5% | 38.2% |
 
-Why k = 10 and not 3: with top-3 the same rule gives ~133 open tickets, where one ticket moves Q by
-0.75 pp, too close to Consulta (~90 open cases), whose shocks did no measurable harm. k = 10 keeps about
-380 open tickets (0.26 pp per ticket) while the simulation stays small (BPI 2012: ~750 open). Larger k
-would add volume but make the pool less of a constrained core. The escalation team is drawn, as in the
-other logs, from the next-ranked workers outside the pool. This deviates from the top-3 rule of the other
-logs and is reported as such: in BPIC 2017 the top-3 pool did a much larger share of the work.
+Why k = 10 and not 3: with top-3 the rule gives 28.5% of the volume, ~500 open tickets (Little's law,
+below), and a core of 5 people; k = 10 gives ~860 open tickets (one ticket = 0.12 pp of Q, BPI 2012 has
+~750 open cases) with a core of 18 regular workers. Larger k would add volume but make the pool less of a
+constrained core. The escalation team is drawn, as in the other logs, from the next-ranked workers
+outside the pool. This deviates from the top-3 rule of the other logs and is reported as such: in
+BPIC 2017 the top-3 pool did a much larger share of the work.
 
-Correction of the first estimate (same day): the screen first put the top-3 pool's capacity at ~14 h per
-day and recommended a 2–3% scale. That used each worker's presence over the whole log span (Mar 2016 –
-Feb 2017), although 97% of the work lies in Mar–May, which made every presence ~3× too low (person 44:
-115 days with work, 66 weekdays in Mar–May). The miner now takes an optional `presence_window` from the
-activity map (here 1 Mar – 1 Jun 2016); without it, presence is measured as before (other logs unchanged).
-With correct presence, the work-share rule above gives the scales in the table, and the case for k = 10
-rests on volume, not on the pool's load.
+Corrections on the way (same day):
+- *Presence.* The first estimate put each worker's presence over the whole log span (Mar 2016 – Feb
+  2017), although 97% of the work lies in Mar–May, which made every presence ~3× too low (person 44:
+  115 days with work, 66 weekdays in Mar–May). The miner now takes an optional `presence_window` from
+  the activity map (here 1 Mar – 1 Jun 2016); without it presence is measured as before (other logs
+  unchanged).
+- *Scale by hours → by steps.* The scale was first set to the pool's share of the work *hours* (28.7%,
+  then 19 workers). Phase 3 showed utilisation 0.12: the simulator gives the pool all steps at the pool's
+  own durations, and the pool members are the fast, frequent updaters (52% of the steps, 29% of the
+  hours), so the hours rule undercounts their load. The steps rule above fixes this.
 
 **Files (Phase 2).** `python3 -m loan_model.prepare_incident` (reads the CSV, writes
 `tmp_loan_training/incident_events.parquet` with estimated start events and `incident_events_targets.json`
 with the open-ticket target), then `python3 -m loan_model.mine_stage_model --map
 "../../Module 1/artifacts/incident_activity_map.json" --out "../../Module 1/artifacts/incident_stage_model.json"`.
-Pool and scale: `--pool-k 10` for validation/calibration, `simulation_scale` 0.287 in the activity map.
+Pool and scale: `--pool-k 10` for validation/calibration, `simulation_scale` 0.483 in the activity map.
+Opt-in miner keys used: `presence_window`, `mean_preserving_top_bin` (Phase 3).
 
 **Mined model.**
-- Arrivals 266.2 per day (scaled: 76.4), open-ticket target median 1,326 (p10 1,193, p90 1,714), measured
-  daily at noon, mid-Mar to mid-May, from opening to first resolution.
+- Arrivals 266.2 per day (scaled: 128.6); open-ticket target from the log median 1,326 (p10 1,193,
+  p90 1,714; biased low, see Phase 3), measured daily at noon, mid-Mar to mid-May, from opening to first
+  resolution.
 - Routing (first visit): new → active 58%, → resolved 33%, → awaiting_user 9%, → vendor / problem 0.3%
   each; active → resolved 76%, → awaiting_user 22%, → vendor / problem 1% each; awaiting_user → resolved
   80%, → active 19%; awaiting_vendor → resolved 73%; awaiting_problem → resolved 63%.
-- Visit durations (median / p90): new → active 0.01 / 2.9 d; active → resolved 0.05 / 7.2 d;
-  awaiting_user → resolved 4.1 / 20.7 d; awaiting_vendor → resolved 26.6 / 138 d.
-- Estimated work per update (median / p90): new 3 / 26 min, active 4 / 71 min, awaiting_user 6 / 133 min
-  (vendor 5 / 293, problem 24 / 327, workerless). 181 people with ≥3 work steps (161 qualified for new,
-  163 for active, 132 for awaiting_user).
+- Estimated work per step (median / p90): new 4 / 31 min, active 4 / 74 min, awaiting_user 5 / 131 min
+  (vendor 6 / 324, problem 14 / 294, workerless). 213 people with ≥3 work steps (187 qualified for new,
+  188 for active, 154 for awaiting_user).
 - Deadlines: new 3.9 d, active 13.8 d, awaiting_user 28.0 d, awaiting_problem 53.0 d, awaiting_vendor
   209.9 d.
 - Calendar Mon–Sat, 8–23 h (the 99% quantile of work starts; the evening tail), Saturday 1.4% of the work.
 - Outcome: every ticket of the window is resolved (or closed); time to resolution p10 0.0 d, p50 0.47 d,
-  p75 5.5 d, p90 14.2 d.
+  p75 5.5 d, p90 14.2 d, mean 6.69 d.
 
-Next: Phase 3, simulator + validation with `--pool-k 10` (open tickets ≈ 380 expected, time to
-resolution, awaiting_user share, stage visit durations, pool load).
+**Phase 3 (simulator + validation), 2026-12-01.** `python3 validate_loan_model.py --model
+"../../Module 1/artifacts/incident_stage_model.json" --pool-k 10` (3 seeds × 240 days, 4.4 s per run;
+`tmp_loan_training/validate_incident_pool10.{log,json}`). No simulator changes; three corrections in
+preparation and mining (below).
+
+| Check | Simulated | Log | |
+|---|---|---|---|
+| time to resolution KS | 0.082 | — | ok |
+| time to resolution mean | 6.71 d | 6.69 d | ok |
+| time to resolution p50 | 0.83 d | 0.47 d | limitation 3, see below |
+| time to resolution p90 | 15.2 d | 14.2 d | ok |
+| p25 / p75 / p95 | 0.02 / 5.6 / 27.9 d | 0.01 / 5.5 / 26.9 d | |
+| share > 30 d / > 60 d | 5.0% / 2.1% | 4.4% / 2.1% | |
+| resolved share | 1.000 | 1.000 | ok |
+| arrivals per day (scaled) | 128.0 | 128.6 | ok |
+| open tickets (median, days 60–240) | 837 | 640 (1,326 × 0.483), Little's law 859 | ok vs Little, see below |
+| visit p50 / p90: new | 0.02 / 3.4 d | 0.01 / 3.9 d | |
+| active | 0.20 / 8.1 d | 0.10 / 8.0 d | |
+| awaiting_user | 3.4 / 19.6 d | 3.7 / 17.2 d | |
+| awaiting_vendor | 23.0 / 72.7 d | 26.0 / 129 d | limitation 4, see below |
+| awaiting_problem | 3.5 / 44.0 d | 4.0 / 49.6 d | |
+| pool utilisation (work / shift time) | 0.41 | | |
+| pool work per day | 425 steps, 78 h | 413 steps, 70 h | ok |
+| queueing for a worker, share > 1 h | new 7%, active 8%, awaiting_user 12% | | |
+
+Gaps found and how they were handled (user asked to look into each, 2026-12-01; 1 and 2 fixed, 3 and 4 kept as limitations):
+
+1. **Pool load (utilisation 0.12 at first).** Two causes. (a) The miner lost 22% of the work steps: two
+   updates of one ticket by one person in the same minute got one start (simultaneous batch) and only one
+   was paired, with half the time; and back-to-back steps (step 2 starts when step 1 completes) were sorted
+   start-before-complete at equal times, so step 2 opened before step 1 closed and replaced it.
+   `prepare_incident.py` now keeps one step per ticket, person and minute, drops zero-length steps and
+   sorts completions before starts at equal times: 82,462 of 82,462 steps are paired. (b) The scale rule
+   by hours undercounted the pool's load (see decision 5): now by steps. Result: utilisation 0.41, pool
+   work 78 vs 70 h per day.
+   *Open point for BPIC 2019:* `prepare_bpic2019.py` sorts starts before completions at equal times as
+   well; whether it loses steps the same way has not been checked (its model and agents are unchanged).
+2. **Open tickets (1,022 against 640 after fix 1).** The log's target is biased low: the extract
+   contains only tickets opened from 1 Mar (the older long-running ones are missing on 15 Mar) and
+   arrivals fall over the window (Mar 8,995, Apr 7,934, May 7,508), so the log's open count falls from
+   1,718 on 15 Mar to ~1,180 in May. The right target is Little's law on the log's own numbers:
+   265.6 arrivals/day × 6.69 d = 1,778 open, scaled **859**. The simulation obeyed Little's law at its
+   own mean, 8.4 d: visits per ticket matched the log exactly (new 1.00, active 0.63, awaiting_user 0.23,
+   vendor / problem 0.01), the extra time was in the visits' long tails. Cause: the simulator samples the
+   101 mined quantiles by inverse CDF with linear interpolation, so the top 1% of a wait averages
+   (p99 + maximum) / 2; with a single extreme maximum (e.g. a gap of 143 d) the top 1% supplied 30–70% of a
+   wait's sampled mean. Fix (opt-in activity-map key `mean_preserving_top_bin`, other logs unchanged):
+   the miner replaces the maximum by the value that gives the top bin the log's own mean above p99
+   (2 · mean − p99); quantiles up to 99% are unchanged. Result: mean time to resolution 6.71 d (log
+   6.69), open tickets 837 (Little 859). Open tickets by simulated day: 639 (day 30), 732 (45), 749 (60),
+   780 (90), then ~810–880. *For Phase 4:* the episodes' 40-day warm-up ends at ~700 open tickets,
+   ~15% below the level; a 60-day warm-up would be closer.
+3. **Median time to resolution (0.83 against 0.47 d).** Off-hours tickets, not a simulator fault. For
+   tickets opened on weekdays 8–19 h (84% of the tickets) the simulation matches: resolved within 0.47 d
+   49.9% vs 48.1%, within 2 h 36.5% vs 39.2%. Tickets opened at night or on weekends (16%) are resolved
+   within 2 h in about half the cases in the log (weekday 19–23 h 53%, 0–8 h 51%, weekend 51%), in the
+   simulation in 31%, 17% and 9%: the log has an off-hours service, while all simulated workers share one
+   calendar (Mon–Sat, 8–23 h). Between 0.25 d and 1 d the curve is flat (8% of tickets), so these 16%
+   move the median by 8 h. **Kept as a limitation (user, 2026-12-01).** Why it hardly matters for the
+   experiment: a ticket is off track only after its stage deadline (new 3.9 d, active 13.8 d), which a
+   delay of a few hours up to a weekend almost never crosses, so Q(t) and Loss barely change; D1–D3 last
+   72–120 h and do their harm over days. KS, mean and p90 are within tolerance. A fix would need separate
+   shift calendars per worker in the shared simulator (opt-in possible). Check in Phase 4: Q(t) and Loss
+   with and without the off-hours tickets.
+4. **awaiting_vendor p90 (72.7 against 129 d).** A rare stage (246 visits, 1% of tickets). In the log
+   its long visits are long in every part: visits with 1 work step take p50 17.9 d, with 4+ steps 110.5 d.
+   The simulator draws each wait of a visit independently from the pooled distribution, so the sums are
+   narrower than the log's. **Kept as a limitation (user, 2026-12-01): independent waits within a visit.**
+   Why it hardly matters: the stage holds 1% of the tickets and its deadline is 210 d, so these tickets
+   are almost never off track and add almost nothing to Loss; the D3 detour is awaiting_user, not
+   vendor; the overall tail matches (2.1% of tickets > 60 d in both). A fix would need correlated waits
+   within a visit (e.g. one fast/slow class per visit) in the shared simulator.
+
+**Accepted (user, 2026-12-01)** with gaps 3 and 4 as limitations. Next: Phase 4 (Q(t), Loss).
 
 ### Phase 10 — Distillation ⬜
 - **`distill_policy.py`:**
