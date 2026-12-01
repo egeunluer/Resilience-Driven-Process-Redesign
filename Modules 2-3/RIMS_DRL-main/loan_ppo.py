@@ -83,7 +83,14 @@ class CaseMaskablePPO(MaskablePPO):
 
     def _fill_buffer(self):
         chains, self._ready, n, self._n_ready = self._ready, [], self._n_ready, 0
-        buf = MaskableRolloutBuffer(n, self.observation_space, self.action_space, device=self.device,
+        # a last minibatch of one step makes the advantage normalisation NaN (std of one
+        # value): carry the last chains over to the next rollout until that is not the case
+        while n % self.batch_size == 1 and len(chains) > 1:
+            ch = chains.pop()
+            self._ready.append(ch)
+            n -= len(ch)
+            self._n_ready += len(ch)
+        buf =MaskableRolloutBuffer(n, self.observation_space, self.action_space, device=self.device,
                                     gae_lambda=self.gae_lambda, gamma=self.gamma, n_envs=1)
         steps = [s for ch in chains for s in ch]
         obs = np.array([s[0] for s in steps], dtype=np.float32)
