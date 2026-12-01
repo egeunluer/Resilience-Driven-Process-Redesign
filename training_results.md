@@ -226,11 +226,65 @@ Bold: the 95% interval excludes 0. Paired t-test / Wilcoxon p-values agree with 
 | D2 | do-nothing 332.8, substitute 49.2, escalate 22.7 | do-nothing 265.1, substitute 193.4, escalate 31.7 |
 | D3 | retry 56.3, reassign 7.9, escalate 6.9 | reassign 56.9, escalate 17.8, retry 0 |
 
+### Training seeds 0, 1, 2
+
+Two more agents trained with the same protocol and only the training seed changed: 100k steps at learning rate 3·10⁻⁴, +100k at 3·10⁻⁴, +100k at 1·10⁻⁴ (~308k steps), one run directory per seed (`bpi2012_loan_ppo_w1_s{1,2}_case_b0.5_protocol/`, script `tmp_loan_training/bpi2012_seed_protocol.sh`, 2026-11-30). As for seed 0, the agent is the checkpoint with the best evaluation score of the run (`best_model.zip`), benchmarked on the same 64 episodes per shock. Do-nothing reproduces exactly on all 192 episodes, so the new agents pair with the rule and seed 0 above.
+
+Seed 1's first resume stopped with NaN logits: the last minibatch of an update held a single step, and normalising its advantage divides by the standard deviation of one value. `loan_ppo.py` now carries the last case chains over to the next rollout when that would happen; runs that never hit the case (all earlier agents) are unchanged. Seed 1 was resumed from its 100k model.
+
+Evaluation score (24 episodes, seeds 1000+):
+
+| Segment | Seed 0 | Seed 1 | Seed 2 |
+|---|---|---|---|
+| 1 (3·10⁻⁴) | 0.899 / 0.804 / 0.932 | **0.552** / 0.63 / 0.62 | 0.590 / **0.577** / 0.628 |
+| 2 (3·10⁻⁴) | 0.796 / 0.828 / 0.810 | 0.694 / 0.865 / 0.881 | 0.607 / 0.742 / 0.612 |
+| 3 (1·10⁻⁴) | 0.826 / **0.736** / 0.790 | 0.780 / 0.873 / 0.581 | 0.650 / 0.892 / 0.837 |
+
+Chosen checkpoints: seed 0 266k, seed 1 31k, seed 2 62k. Seeds 1 and 2 peak early; later segments scatter between 0.58 and 0.89 and do not improve the score.
+
+Benchmark objective:
+
+| | Seed 0 (266k) | Seed 1 (31k) | Seed 2 (62k) | Mean of 3 | Rule |
+|---|---|---|---|---|---|
+| D1 | 0.359 | 0.324 | 0.402 | 0.362 | 0.372 |
+| D2 | 0.424 | 0.471 | 0.388 | 0.428 | 0.497 |
+| D3 | 0.873 | 0.867 | 0.815 | 0.851 | 0.054 |
+| Overall | 0.552 | 0.554 | 0.535 | 0.547 | 0.308 |
+
+Agent minus rule (same episodes; the mean of 3 averages the three agents per episode first):
+
+| | Seed 0 | Seed 1 | Seed 2 | Mean of 3 |
+|---|---|---|---|---|
+| D1 | −0.013 ± 0.118 | −0.048 ± 0.098 | +0.029 ± 0.066 | −0.011 ± 0.075 |
+| D2 | −0.072 ± 0.191 | −0.026 ± 0.172 | −0.109 ± 0.197 | −0.069 ± 0.177 |
+| D3 | **+0.819 ± 0.247** | **+0.813 ± 0.202** | **+0.761 ± 0.231** | **+0.797 ± 0.201** |
+| Overall | **+0.244 ± 0.125** | **+0.246 ± 0.110** | **+0.227 ± 0.116** | **+0.239 ± 0.108** |
+
+Against seed 0, overall: seed 1 +0.002 ± 0.087, seed 2 −0.017 ± 0.083.
+
+D3 decisions per episode:
+
+| | Retry | Reassign | Escalate | D3 objective |
+|---|---|---|---|---|
+| Seed 0 | 0 | 56.9 | 17.8 | 0.873 |
+| Seed 1 | 53.0 | 0 | 17.5 | 0.867 |
+| Seed 2 | 45.0 | 8.0 | 17.5 | 0.815 |
+| Rule | 56.3 | 7.9 | 6.9 | 0.054 |
+
+- **Same picture in every seed:** better than the rule in D1 and D2 but not significantly, significantly worse in D3 and overall. The D3 gap is a property of the method, not of one run.
+- **Seed 1's evaluation score (0.552) was evaluation noise:** on the benchmark it equals seed 0. The 24-episode evaluation is much noisier in BPI 2012 than in BPIC 2017.
+- **Longer training does not help in BPI 2012:** in all three seeds the later segments do not improve the evaluation score, as the 61k, 202k and 266k checkpoints of seed 0 were equal on the benchmark.
+- Results: `tmp_loan_training/bpi2012_bench_seeds12_s200x64.json/.log`.
+
 ### Why D3 fails
 
-The agent never retries in D3; it reassigns almost every case. In BPI 2012 the per-case reward itself ranks reassign above retry (reward-level D3 check): the reassigned case's own gain counts in full, while the delay it causes the cases it jumps ahead of only reaches the reward through the shared term (weight β, diluted and noisy).
+**Revised with the seeds 1 and 2 (open).** The first explanation was that the per-case reward ranks reassign above retry: seed 0 never retries and reassigns almost every case, while the reassigned case's own gain counts in full and the delay it causes the cases it jumps ahead of only reaches the reward through the shared term (weight β, diluted and noisy). Seeds 1 and 2 do not fit this: seed 1 retries as often as the rule (53.0 vs 56.3) and never reassigns, yet scores as badly as seed 0 (0.867 vs 0.873). Reassign vs retry is therefore not the cause.
 
-Two tests show that more training or more D3 data does not change this:
+What the three agents share is about 17.5 escalations per episode against the rule's 6.9; always-escalate is worse than do-nothing in this shock (1.027, 16 episodes). Escalating too often is now the most likely cause. The nearly identical count in all three seeds suggests the agents escalate whenever a backup worker is free, so that the backup capacity sets the number. Test (not yet run): benchmark seed 1 with escalate masked in D3.
+
+**Shadow price.** BPI 2012 trains without an escalation shadow price because the measurement gave nothing usable (see Other notes): the price is the extra Loss per escalation forgone when the backup team shrinks from 2 to 1 workers per step, measured under the 202k agent, and estimates that are negative or inconclusive are set to 0. That agent already escalated heavily, so freeing a backup worker may have been worth little in that state, while under a policy that escalates less the same worker could be worth more. This is reported as a limitation of measuring the price under one policy; the price is not refitted, since that would change the experiment's frame (as for the reassign shadow price below).
+
+Two tests show that more training or more D3 data does not change the D3 decisions:
 - **D3 weighted 3× in training** (cycle D1, D2, D3, D3, D3; run `..._noprice_d3x3_100k`, 16-episode benchmark): every checkpoint made exactly the same D3 decisions as the 202k agent (reassign 56.9, escalate 15.6, retry 0).
 - **100k more steps at learning rate 1·10⁻⁴** (this entry): no change against the 202k agent in any shock type; D3 decisions identical at 266k and 307k.
 
@@ -402,11 +456,11 @@ Non-overlapping separate intervals do imply a significant difference; overlappin
 - **In D1, substituting is the right action for almost every case**, so everything that substitutes a lot scores about the same. Waiting costs the whole remaining outage (in BPIC 2019 also the wait for the next weekly payment run); substituting removes the wait at once (online offer with 20% rework in the loan logs, manual payment in BPIC 2019). BPIC 2017: rule − always substitute +0.005 ± 0.007, agent − always substitute −0.009 ± 0.015. BPIC 2019: the agent substitutes every item, so its episodes equal always-substitute's exactly.
 - **The one real gap is BPIC 2019 D1**, where the rule beats both (+0.031 ± 0.008): it leaves non-urgent items for the next payment run and saves the substitute cost (κ = 0.20).
 
-**The agent fails in BPI 2012 D3**
-- It never retries; per episode it reassigns 56.9 cases and escalates 17.8. The rule retries 56.3 times and scores 0.054.
-- The per-case reward ranks reassign above retry in this log (reward-level D3 check): the reassigned case's own gain counts in full, while the delay it causes the cases it jumps ahead of only enters the shared term (β = 0.5, diluted and noisy).
+**The agent fails in BPI 2012 D3** (all three training seeds: +0.761 to +0.819 vs the rule)
+- Seed 0 never retries; per episode it reassigns 56.9 cases and escalates 17.8. The rule retries 56.3 times and scores 0.054.
+- First explanation: the per-case reward ranks reassign above retry in this log (reward-level D3 check). **Contradicted by seed 1**, which retries 53.0 times, never reassigns and scores as badly (0.867).
 - Not a lack of data or training: D3 weighted 3× in training and 100k more steps at learning rate 1·10⁻⁴ left the D3 decisions unchanged.
-- BPI 2012 trains without an escalation shadow price (BPIC 2017 D3: 1.19), so the agent escalates more, although always-escalate is worse than do-nothing in this shock (1.027). Its cost ratio, 0.210, is the highest in the cell, and it is worse even than always-reassign (+0.315 ± 0.289, 16 paired episodes).
+- **Most likely cause now: too many escalations.** All three seeds escalate about 17.5 times per episode (rule 6.9). BPI 2012 trains without an escalation shadow price (measured ≈ 0 under a heavily escalating agent; BPIC 2017 D3: 1.19), although always-escalate is worse than do-nothing in this shock (1.027). Seed 0's cost ratio, 0.210, is the highest in the cell, and it is worse even than always-reassign (+0.315 ± 0.289, 16 paired episodes).
 
 **The agent beats every baseline in BPIC 2017 D2**
 - It substitutes (written contact instead of a call) for 301.3 cases per episode, escalates 28.8 and leaves 599.1 waiting. The rule substitutes only urgent cases (30.1; objective 0.976); always-substitute is worse than do-nothing (1.102), because for many cases the written reply's 24–72 h delay is longer than the remaining outage, and each substitute costs 0.20.
@@ -421,7 +475,7 @@ Non-overlapping separate intervals do imply a significant difference; overlappin
 | Question | Hypothesis | Test |
 |---|---|---|
 | Why does the agent not learn the rule's cost saving in BPIC 2019 D1? | The gain is tiny per decision (0.03 over ~266 decisions) next to the Loss noise; training stopped improving after ~30k steps | Per-case reward of substituting a non-urgent item vs leaving it |
-| Why does the same reward make the agent retry in BPIC 2017 but not in BPI 2012? | (a) slower incomplete loop in 2012 (median visit 2.0 d vs 0.9 d), so reassign's own gain is larger; (b) smaller worker pool, so queue jumping hurts others more; (c) fewer D3 decisions (66 vs 286 per episode), so retry's shared benefit is noisier | Per-case reward and the delay reassign causes other cases, in both logs |
+| Is over-escalation the cause of the BPI 2012 D3 failure? | All three seeds escalate ~17.5 times per episode (rule 6.9), probably whenever a backup worker is free; retry vs reassign is not the cause (seed 1 retries like the rule and fails alike) | Benchmark seed 1 with escalate masked in D3; escalations vs free backup workers |
 | Why is escalation harmful in BPI 2012 D3? | Backup workers are often unavailable, so escalated cases wait | Waiting and handling times of escalations |
 | What drives the agent's D2 choice in BPIC 2017? | Time since onset (early in a 72–120 h outage substituting pays, late waiting does); call type | Substitute share vs hours since onset; decision tree on the D2 decisions (Phase 10) |
 | Why does the D2 advantage not carry over to BPIC 2019 and BPI 2012? | — | Same analysis on those logs |
