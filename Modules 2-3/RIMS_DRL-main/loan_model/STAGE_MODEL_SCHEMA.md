@@ -15,7 +15,9 @@ Optional activity-map keys: `wide_start` (start and completion on one row, Consu
 `requester_activity` (the requester's own steps are not staff work), `first_end_stage_decides`,
 `workerless_items`, and for completion-only logs a prepared event table: `log_path` may point
 to a `.parquet` table (case, activity, lifecycle, resource, time) with estimated start events
-(BPIC 2019: `loan_model/prepare_bpic2019.py`), and `validation_overrides_file` replaces
+(BPIC 2019: `loan_model/prepare_bpic2019.py`; incident log: `loan_model/prepare_incident.py`),
+`presence_window` ([from, to)) measures each worker's `active_day_share` over the weekdays of that
+period instead of the whole log span (incident log), and `validation_overrides_file` replaces
 `arrivals` and validation targets measured on more items than the mined ones.
 
 ## Stage semantics (how the simulator reads the model)

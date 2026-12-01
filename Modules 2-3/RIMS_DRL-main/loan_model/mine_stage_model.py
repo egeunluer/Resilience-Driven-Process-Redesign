@@ -325,6 +325,12 @@ def mine(m, ev, cases):
     workers = {}
     min_n = m['min_worker_sessions']
     weekdays_span = pd.bdate_range(t0_abs.tz_convert(tz).date(), ev['time'].max().tz_convert(tz).date())
+    if m.get('presence_window'):
+        # presence over the period that holds the work (incident log: the cases' last
+        # stragglers run for months after the window and would dilute every share)
+        lo, hi = (pd.Timestamp(x).date() for x in m['presence_window'])
+        weekdays_span = pd.bdate_range(lo, hi - pd.Timedelta(days=1))
+        worker_days = {r: {d for d in ds if lo <= d < hi} for r, ds in worker_days.items()}
     for item in list(stage_item.values()) + list(optional):
         qualified = sorted(r for r, d in worker_sessions.items() if len(d.get(item, [])) >= min_n)
         work_items[item] = {'session_duration': quantiles(item_sessions[item], nq),

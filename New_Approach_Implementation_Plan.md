@@ -1353,6 +1353,125 @@ objective (lower is better, do-nothing = 1):
   ≈ 1 ± 0.04, so the overall score is mostly D1's noise. (In BPI 2012 the common base was needed because
   the small shocks' own scores blew up, down to −2.6; here they do not.)
 
+#### Fourth log: incident management (ServiceNow), Phase 2 done (2026-12-01)
+
+Source: `Event Logs/incident_event_log.csv`, the UCI "Incident management process enriched event log"
+(ServiceNow instance of an IT company; Amaral et al. 2018): 24,918 tickets, 141,712 rows, 36 columns,
+Feb 2016 – Feb 2017. Every row is one **update of the ticket record**: the ticket's state after the
+update (`incident_state`), who made it (`sys_updated_by`), when (`sys_updated_at`, minutes), plus the
+assignee, team, priority, contact type, SLA flag and counters. All identities are anonymised per column
+("Updated by 21", "Resolver 89", "Resolved by 149"), so the same person cannot be matched across columns.
+
+Profile (from the screen and the Phase 2 profiling):
+- 98% of the tickets (24,437) were opened 1 Mar – 31 May 2016; the other months have 5–94 each.
+  In that window: 334 new tickets per weekday (266 per calendar day), about 1,300–1,400 open.
+- States: New → Active (48%), → Resolved (39%), → Awaiting User Info (12%); Active → Resolved (75%),
+  → Awaiting User Info (23%). Awaiting User Info: 5,471 tickets, median 3.7 d, p90 18 d; afterwards 80%
+  resolved, 20% back to Active. Awaiting Vendor (259 tickets, median 26 d), Awaiting Problem (247, 3.3 d),
+  Awaiting Evidence (38 rows), "-100" (5 rows).
+- *Closed* follows *Resolved* after 5 days (p10 5.0, p50 5.0, p90 7.4 d); `Updated by 908` makes 98.7%
+  of the closings and 25% of all updates: the system.
+- 751 people make updates, about 110 per weekday; the top 20 make 52% of the human updates.
+  38% of tickets change team at least once (`reassignment_count` > 0 for 46%).
+- Human updates by hour: 8–18 h with a lunch dip; 6% between 19 and 7 h. Mon–Fri, Saturday/Sunday ~5%.
+- 99% of tickets come in by phone; priority is "3 – Moderate" for 95%.
+- **`made_sla` is not usable as a deadline:** tickets count as missed after 0.0 h and as met after
+  738 h, and Critical/High tickets almost never meet it (1.9% / 0.5%). The rule behind the flag is not in
+  the log.
+
+Decisions (user, 2026-12-01):
+
+1. **Cases and window.** A case is a ticket. Only tickets opened 1 Mar – 31 May 2016 (24,437).
+2. **End = first resolution.** A case ends at its first update to *Resolved* (or *Closed* without
+   *Resolved*). The automatic *Closed* 5 days later and reopens (1%) are dropped. Note: this end is the
+   state change, not the log's `resolved_at` field; time to resolution is therefore median 0.47 d
+   (p90 14.2 d), against 0.9 d (p90 15.6 d) from `resolved_at`. The difference is checked in Phase 3.
+3. **Stages = ticket states:** `new` (first handling), `active` (working on the solution),
+   `awaiting_user` (the D3 detour), `awaiting_vendor` and `awaiting_problem`. Awaiting Evidence and
+   "-100" keep the state before. Every stage has one work item (`Work <stage>`); the two vendor/problem
+   items are **workerless**: their updates take their (estimated) time without a worker, so these stages
+   are waits.
+4. **Work durations: start-time repair as for BPIC 2019, worker = `sys_updated_by`.** An update by a
+   person is the completion of a work step **in the state the ticket was in before the update** (the
+   update that moves a ticket from New to Active is the triage work of New). Its start is estimated as
+   the latest of the ticket's previous event (its opening or previous update), the same person's
+   previous update, and the start of their working day (8:00; the 5% quantile of the hour of human
+   updates, 8:03; the 1% quantile, 1:24, lies in the night tail). Updates of one person in the same
+   minute form a simultaneous batch whose duration is split evenly (Martin et al.). No concurrency
+   oracle: the process is sequential, so enablement is the previous event. `Updated by 908` = system
+   (no work). The log has no true start times, so the estimate cannot be checked on it; it rests on the
+   check on BPIC 2017 / BPI 2012 (Phase 2 of BPIC 2019 above).
+5. **Worker pool and volume (option 1).** See below.
+6. **Deadlines:** p90 of case age at stage exit, as for the other logs (not `made_sla`).
+7. **D1 and D2** are decided in Phase 5. D3 = the Awaiting User Info detour. Candidates: D2 a telephony
+   outage (99% of tickets come in by phone; substitute = self-service / e-mail); D1 has no natural
+   failing step yet.
+
+**Decision 5 in detail: top 10 per work item, scale 28.7% (user, option 1, 2026-12-01).** The other logs
+use the top-3 workers per work item and simulate the full volume (BPIC 2019: 10% of it). In this log the
+work is spread over many people: the same few lead every work item (new: 44, 60, 131; active: 60, 44,
+131; awaiting_user: 60, 44, 573), so top-3 gives a pool of **4 people**, who did 10% of the estimated
+human work. The rule used here:
+
+- **Pool:** the top *k* workers per work item (by number of work steps; union over the three human work
+  items), **k = 10 → 19 workers** (44, 60, 109, 129, 131, 133, 135, 265, 370, 429, 465, 467, 573, 713, 723,
+  748, 777, 974, 994).
+- **Scale = the pool's share of the log's estimated human work time:** the simulator generates that
+  share of the mined arrival rate, so each pool worker carries on average the same estimated workload as
+  in the log. For k = 10 this is **28.7%** (per item: new 36%, active 26%, awaiting_user 25%) → about
+  76 tickets per calendar day and **~380 open tickets** (28.7% of the log's median 1,326).
+- Load check: the 19 workers are present on a median 91% of weekdays (17.5 present per weekday) and
+  carry about 84 h of estimated work per weekday, 4.8 h per present worker.
+
+| k | Pool | Pool's share of the work = scale | Open tickets at that scale |
+|---|---|---|---|
+| 3 | 4 | 10.0% | ~133 |
+| 5 | 10 | 17.5% | ~232 |
+| **10** | **19** | **28.7%** | **~380** |
+| 15 | 30 | 40.5% | ~538 |
+| 20 | 37 | 48.4% | ~641 |
+
+Why k = 10 and not 3: with top-3 the same rule gives ~133 open tickets, where one ticket moves Q by
+0.75 pp, too close to Consulta (~90 open cases), whose shocks did no measurable harm. k = 10 keeps about
+380 open tickets (0.26 pp per ticket) while the simulation stays small (BPI 2012: ~750 open). Larger k
+would add volume but make the pool less of a constrained core. The escalation team is drawn, as in the
+other logs, from the next-ranked workers outside the pool. This deviates from the top-3 rule of the other
+logs and is reported as such: in BPIC 2017 the top-3 pool did a much larger share of the work.
+
+Correction of the first estimate (same day): the screen first put the top-3 pool's capacity at ~14 h per
+day and recommended a 2–3% scale. That used each worker's presence over the whole log span (Mar 2016 –
+Feb 2017), although 97% of the work lies in Mar–May, which made every presence ~3× too low (person 44:
+115 days with work, 66 weekdays in Mar–May). The miner now takes an optional `presence_window` from the
+activity map (here 1 Mar – 1 Jun 2016); without it, presence is measured as before (other logs unchanged).
+With correct presence, the work-share rule above gives the scales in the table, and the case for k = 10
+rests on volume, not on the pool's load.
+
+**Files (Phase 2).** `python3 -m loan_model.prepare_incident` (reads the CSV, writes
+`tmp_loan_training/incident_events.parquet` with estimated start events and `incident_events_targets.json`
+with the open-ticket target), then `python3 -m loan_model.mine_stage_model --map
+"../../Module 1/artifacts/incident_activity_map.json" --out "../../Module 1/artifacts/incident_stage_model.json"`.
+Pool and scale: `--pool-k 10` for validation/calibration, `simulation_scale` 0.287 in the activity map.
+
+**Mined model.**
+- Arrivals 266.2 per day (scaled: 76.4), open-ticket target median 1,326 (p10 1,193, p90 1,714), measured
+  daily at noon, mid-Mar to mid-May, from opening to first resolution.
+- Routing (first visit): new → active 58%, → resolved 33%, → awaiting_user 9%, → vendor / problem 0.3%
+  each; active → resolved 76%, → awaiting_user 22%, → vendor / problem 1% each; awaiting_user → resolved
+  80%, → active 19%; awaiting_vendor → resolved 73%; awaiting_problem → resolved 63%.
+- Visit durations (median / p90): new → active 0.01 / 2.9 d; active → resolved 0.05 / 7.2 d;
+  awaiting_user → resolved 4.1 / 20.7 d; awaiting_vendor → resolved 26.6 / 138 d.
+- Estimated work per update (median / p90): new 3 / 26 min, active 4 / 71 min, awaiting_user 6 / 133 min
+  (vendor 5 / 293, problem 24 / 327, workerless). 181 people with ≥3 work steps (161 qualified for new,
+  163 for active, 132 for awaiting_user).
+- Deadlines: new 3.9 d, active 13.8 d, awaiting_user 28.0 d, awaiting_problem 53.0 d, awaiting_vendor
+  209.9 d.
+- Calendar Mon–Sat, 8–23 h (the 99% quantile of work starts; the evening tail), Saturday 1.4% of the work.
+- Outcome: every ticket of the window is resolved (or closed); time to resolution p10 0.0 d, p50 0.47 d,
+  p75 5.5 d, p90 14.2 d.
+
+Next: Phase 3, simulator + validation with `--pool-k 10` (open tickets ≈ 380 expected, time to
+resolution, awaiting_user share, stage visit durations, pool load).
+
 ### Phase 10 — Distillation ⬜
 - **`distill_policy.py`:**
   - one decision tree per failure type (depth 3–5);

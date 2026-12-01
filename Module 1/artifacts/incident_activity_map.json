@@ -1,0 +1,70 @@
+{
+ "_doc": "Log-specific input for loan_model/mine_stage_model.py (schema: loan_model/STAGE_MODEL_SCHEMA.md). Incident management log (ServiceNow, UCI 'Incident management process enriched event log'), tickets opened 1 Mar - 31 May 2016; a case is a ticket from its opening to its first resolution. Every row of the log is an update of the ticket record; loan_model/prepare_incident.py turns state changes into stage-entry milestones (state:<stage>) and human updates into work steps of the state the ticket was in before the update (Work <stage>), with estimated starts (start-time repair with calendar and simultaneous batches, as for BPIC 2019). 'Updated by 908' is the system. Awaiting Vendor / Awaiting Problem are waits without workers: their updates take their logged (estimated) time without a worker.",
+ "log_name": "incident",
+ "log_path": "Modules 2-3/RIMS_DRL-main/tmp_loan_training/incident_events.parquet",
+ "source_log": "Event Logs/incident_event_log.csv",
+ "timezone": "UTC",
+ "_timezone": "the log's times are local times of unknown zone (anonymised); they are read as they are",
+ "estimation_calendar": {
+  "hour_min": 8,
+  "_doc": "start of the working day for the start-time estimate: 5% quantile of the hour of human updates (8:03); the 1% quantile (1:24) lies in a night tail (6% of human updates between 19 and 7 h)"
+ },
+ "system_resources": [
+  "Updated by 908"
+ ],
+ "lifecycle": {
+  "open": [
+   "start"
+  ],
+  "close": [
+   "complete"
+  ]
+ },
+ "case_attributes": [],
+ "start_stage": "new",
+ "stage_entry_milestones": {
+  "state:new": "new",
+  "state:active": "active",
+  "state:awaiting_user": "awaiting_user",
+  "state:awaiting_vendor": "awaiting_vendor",
+  "state:awaiting_problem": "awaiting_problem",
+  "state:END_resolved": "END_resolved"
+ },
+ "end_stages": [
+  "END_resolved"
+ ],
+ "first_end_stage_decides": true,
+ "stage_work_items": {
+  "new": "Work new",
+  "active": "Work active",
+  "awaiting_user": "Work awaiting_user",
+  "awaiting_vendor": "Work awaiting_vendor",
+  "awaiting_problem": "Work awaiting_problem"
+ },
+ "optional_work_items": {},
+ "workerless_items": [
+  "Work awaiting_vendor",
+  "Work awaiting_problem"
+ ],
+ "ignored_activities": [],
+ "case_flags": {},
+ "markers": {},
+ "timers": [],
+ "validation_overrides_file": "Modules 2-3/RIMS_DRL-main/tmp_loan_training/incident_events_targets.json",
+ "visit_buckets": [
+  1,
+  2,
+  3
+ ],
+ "session_attach_tolerance_s": 60,
+ "min_worker_sessions": 3,
+ "deadline_quantile": 0.9,
+ "n_quantiles": 101,
+ "presence_window": [
+  "2016-03-01",
+  "2016-06-01"
+ ],
+ "_presence_window": "active_day_share is measured over the weekdays of 1 Mar - 31 May 2016 (97% of the work); over the whole span (to Feb 2017, the last stragglers) every share would be ~3x too low",
+ "simulation_scale": 0.287,
+ "_simulation_scale": "decision 5 / option 1 (user, 2026-12-01): the constrained pool is the top 10 workers per work item (--pool-k 10, 19 workers, not top 3 as in the other logs) and the simulator generates the share of the log's work that these 19 did in the log (28.7% of the estimated human work time), so that each pool worker carries on average the same estimated workload as in the log. New_Approach_Implementation_Plan.md, fourth log"
+}
