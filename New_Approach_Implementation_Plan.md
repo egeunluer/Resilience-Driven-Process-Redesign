@@ -1548,7 +1548,42 @@ Gaps found and how they were handled (user asked to look into each, 2026-12-01; 
    vendor; the overall tail matches (2.1% of tickets > 60 d in both). A fix would need correlated waits
    within a visit (e.g. one fast/slow class per visit) in the shared simulator.
 
-**Accepted (user, 2026-12-01)** with gaps 3 and 4 as limitations. Next: Phase 4 (Q(t), Loss).
+**Accepted (user, 2026-12-01)** with gaps 3 and 4 as limitations.
+
+**Phase 4 (Q(t), Loss), 2026-12-01.** `RIMS_LOG=incident python3 calibrate_loan_resilience.py --pool-k 10
+--warmup 60` (16 seeds × 120 days after a 60-day warm-up, user's choice instead of 45; 55 s;
+`incident_pool10_resilience_calibration.json`, log `tmp_loan_training/incident_calibration_q.log`).
+`loan_model/logs.py` knows the log as `RIMS_LOG=incident`. No code changes: Q(t) and the Loss are generic.
+
+| | Incident | Consulta | BPI 2012 | BPIC 2017 |
+|---|---|---|---|---|
+| Q mean (undisrupted) | **0.596** | 0.771 | 0.819 | 0.903 |
+| Q daily sd | 0.024 | 0.045 | 0.014 | 0.010 |
+| Q daily p1 | 0.545 | 0.671 | 0.788 | — |
+| baseline Loss per day | 0.40 Q-day | 0.23 | 0.18 | 0.10 |
+| open cases | ~840 | ~91 | ~750 | ~1,900 |
+| delay expiries | none (no timer) | none | 1.24/day | — |
+
+- **Q is low: 40% of the open tickets are off track in normal operation.** The same definition gives a
+  similar level in the log itself: computed directly on the log (open tickets daily at noon, age against
+  the deadline of the current stage), Q is 0.82 in the first week of the window and falls to 0.52 in its
+  last week (mean 0.62; late Apr – mid May 0.53), because the extract starts empty on 1 Mar and fills up
+  with old tickets. The simulation's 0.59 lies between; the log never reaches a steady state.
+- Why so low: time to resolution is heavy-tailed (median 0.47 d, mean 6.7 d), so the open tickets at any
+  moment are mostly the slow ones, and many of them are past the p90 exit age of their stage (the same
+  length bias as in the other logs, much stronger here).
+- Off track by stage (simulation days 60–180 vs log late Apr – mid May): new 60% vs 58%, active 44% vs
+  48%, awaiting_user 27% vs 37%, awaiting_problem 9% vs 19%, awaiting_vendor 0% vs 0%. Open tickets by
+  stage: new 27% vs 27%, active 37% vs 40%, awaiting_user 30% vs 31%, awaiting_problem 2% vs 2%,
+  awaiting_vendor 4.1% vs 0.7% (the log's vendor tickets are still accumulating from 1 Mar).
+- Noise: one ticket = 0.12 pp of Q; the daily sd (0.024) is between the loan logs and Consulta. The
+  do-nothing twin removes this noise from the reward, as in the other logs.
+- **Limitation 3 check (off-hours tickets).** Q over all open tickets vs Q without the tickets opened at
+  night or on weekends: log 0.566 vs 0.552 (+0.014), simulation 0.593 vs 0.589 (+0.004). In the
+  simulation these tickets stay open longer (16.5% of the open tickets vs 8.4% in the log), but they
+  move Q by only ~0.01. Confirmed as a minor limitation.
+
+Next: Phase 5 (disruptions D1–D3; D1 and D2 still to be mapped, see decision 7).
 
 ### Phase 10 — Distillation ⬜
 - **`distill_policy.py`:**
