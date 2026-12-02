@@ -1,0 +1,245 @@
+{
+ "_doc": "Log-specific disruption scenarios for loan_model/disruptions.py (Phase 5), incident management (ServiceNow, tickets opened Mar-May 2016, top-10 pool, 48.3% scale). The same three shock types as the other logs (D1 dispatch/system outage, D2 contact outage, D3 missing-information surge), mapped onto this process (user, 2026-12-01: D1 option A, D2 option A); same lengths (72-120 h, never seen by the agent), same level, same action set and costs.",
+ "episode": {
+  "warmup_days": 60,
+  "horizon_days": 50,
+  "_doc": "warm-up 60 d (user, Phase 4: open tickets settle at ~840 by then); horizon set from the harm curves (Phase 5)"
+ },
+ "observation": {
+  "open_cases_scale": 2000,
+  "_doc": "divisor of the open-cases feature (~840 open tickets; checked in Phase 7)"
+ },
+ "sla_alert": {
+  "_doc": "as in the other logs",
+  "enabled": true,
+  "failure_type": "sla_risk",
+  "slack_threshold_h": 48
+ },
+ "recovery": {
+  "_doc": "Same actions, costs and generic parameters as the other logs; the meaning of each action per failure type is in its _doc. Times in working hours for handling/retry, wall-clock hours for user-side delays.",
+  "actions": [
+   "do_nothing",
+   "retry",
+   "reassign",
+   "substitute",
+   "escalate"
+  ],
+  "kappa": {
+   "do_nothing": 0.0,
+   "retry": 0.05,
+   "reassign": 0.15,
+   "substitute": 0.2,
+   "escalate": 0.3
+  },
+  "allowed": {
+   "assignment_outage": [
+    "do_nothing",
+    "substitute",
+    "escalate"
+   ],
+   "telephony_outage": [
+    "do_nothing",
+    "substitute",
+    "escalate"
+   ],
+   "user_info_missing": [
+    "do_nothing",
+    "retry",
+    "reassign",
+    "escalate"
+   ],
+   "_sla_risk": "an SLA-risk alert allows the actions of the failure that blocked the case",
+   "_retry": "as in the other logs: not offered in an outage (a waiting ticket resumes when the service is back); offered for the missing-information surge (automatic re-check)",
+   "resolution_outage": [
+    "do_nothing",
+    "substitute",
+    "escalate"
+   ]
+  },
+  "retry": {
+   "_doc": "missing user information: an automatic re-check after delay_working_h finds the information (e.g. in the user's earlier tickets or the CMDB) with documents_success_p, so the ticket skips the awaiting-user detour. At most max_per_case retries per ticket.",
+   "delay_working_h": 1.0,
+   "documents_success_p": 0.4,
+   "max_per_case": 2
+  },
+  "substitute": {
+   "assignment_outage": {
+    "_doc": "manual dispatch: a service-desk worker (pool, work item Work new) assigns the ticket by hand; with rework_p it lands with the wrong team and has to be re-handled after rework_delay_h (the active work is redone), as the 20% rework of BPIC 2017's substitute channel. 38% of the log's tickets change team at least once.",
+    "replacement_item": "Work new",
+    "rework_p": 0.2,
+    "rework_delay_h": {
+     "uniform": [
+      24,
+      72
+     ]
+    }
+   },
+   "telephony_outage": {
+    "_doc": "contact the user by e-mail / the self-service portal instead of by phone (both channels exist in the log's contact_type): the call is skipped but the user responds later",
+    "extra_delay_h": {
+     "uniform": [
+      24,
+      72
+     ]
+    }
+   },
+   "resolution_outage": {
+    "_doc": "the resolver sends the resolution to the user by e-mail and closes the ticket by hand: resolved at once"
+   }
+  },
+  "escalate": {
+   "_doc": "a backup worker does the blocked step by hand: routing outage -- a senior service-desk worker dispatches the ticket directly; telephony -- the user is called from another line; missing information -- a backup worker gets the information from the user directly. Backup workers are real workers of the log outside the top-10 pool (the next ranks for that work item); handling time and success are assumed, as in the other logs.",
+   "work_items": {
+    "assignment_outage": "Work new",
+    "telephony_outage": "Work awaiting_user",
+    "user_info_missing": "Work awaiting_user",
+    "resolution_outage": "Work active"
+   },
+   "team_per_item": 2,
+   "handling_working_h": {
+    "uniform": [
+     0.5,
+     2.0
+    ]
+   },
+   "success_p": 0.95,
+   "chase_wait_factor": {
+    "uniform": [
+     0.3,
+     0.6
+    ]
+   }
+  },
+  "reassign": {
+   "_doc": "missing user information: the user is chased directly (the ticket skips the held-up reply) and the ticket's awaiting-user work goes to the front of the queue (fastest free qualified worker), ahead of other tickets"
+  }
+ },
+ "scenarios": {
+  "D1_assignment_outage": {
+   "mechanism": "outage",
+   "failure_type": "assignment_outage",
+   "blocks": {
+    "transitions": [
+     [
+      "new",
+      "active"
+     ]
+    ]
+   },
+   "_doc": "D1 (dispatch/system outage): the automatic assignment/routing is down, so tickets that finish first handling cannot be dispatched to a resolver team (new -> active, 58% of the tickets). Left alone they are dispatched when the routing is back.",
+   "levels": {
+    "2": {
+     "duration_h": {
+      "uniform": [
+       72,
+       120
+      ]
+     }
+    }
+   }
+  },
+  "D2_telephony_outage": {
+   "mechanism": "outage",
+   "failure_type": "telephony_outage",
+   "blocks": {
+    "work_items": [
+     "Work awaiting_user"
+    ]
+   },
+   "_doc": "D2 (contact outage): the telephony is down, so the calls to users in the awaiting-user stage cannot start (99% of the tickets come in by phone; as BPIC 2017's D2 also blocks the calls of its D3 detour).",
+   "levels": {
+    "2": {
+     "duration_h": {
+      "uniform": [
+       72,
+       120
+      ]
+     }
+    }
+   }
+  },
+  "D3_user_info_surge": {
+   "mechanism": "routing_surge",
+   "failure_type": "user_info_missing",
+   "stage": "active",
+   "exit": "awaiting_user",
+   "_doc": "D3 (missing-information surge): a fault in the self-service / e-mail intake loses the users' details, so more tickets in work need information from the user (active -> awaiting_user, 22% normally), and the user's reply is held up (upload_delay_h, wall-clock, added to the awaiting-user visit). Each ticket routed to awaiting_user during the surge is a decision.",
+   "levels": {
+    "2": {
+     "magnitude": 0.5,
+     "duration_h": {
+      "uniform": [
+       72,
+       120
+      ]
+     },
+     "upload_delay_h": {
+      "uniform": [
+       72,
+       168
+      ]
+     }
+    }
+   }
+  },
+  "D1b_resolution_outage": {
+   "mechanism": "outage",
+   "failure_type": "resolution_outage",
+   "blocks": {
+    "transitions": [
+     [
+      "new",
+      "END_resolved"
+     ],
+     [
+      "active",
+      "END_resolved"
+     ],
+     [
+      "awaiting_user",
+      "END_resolved"
+     ],
+     [
+      "awaiting_vendor",
+      "END_resolved"
+     ],
+     [
+      "awaiting_problem",
+      "END_resolved"
+     ]
+    ]
+   },
+   "_doc": "D1 option B (test, 2026-12-02): the resolution step is down, so tickets that are solved cannot be set to Resolved (the user's confirmation is not sent); left alone they are resolved when the system is back. As BPIC 2019's payment run outage, it holds tickets at the end of their life.",
+   "levels": {
+    "2": {
+     "duration_h": {
+      "uniform": [
+       72,
+       120
+      ]
+     }
+    }
+   }
+  }
+ },
+ "training_cycle": {
+  "_doc": "One cell per scenario, length drawn per episode (72-120 h), as for the other logs.",
+  "cells": [
+   [
+    "D1_assignment_outage",
+    "2",
+    null
+   ],
+   [
+    "D2_telephony_outage",
+    "2",
+    null
+   ],
+   [
+    "D3_user_info_surge",
+    "2",
+    null
+   ]
+  ]
+ }
+}

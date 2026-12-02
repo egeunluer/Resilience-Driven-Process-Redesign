@@ -17,9 +17,9 @@ LOGS = {
     # Phase 2 only so far: disruption config and calibration are written in later phases
     'consulta': {'model': 'consulta_stage_model.json', 'disruptions': 'consulta_disruptions.json',
                  'calibration': 'consulta_pool3_resilience_calibration.json'},
-    # incident management: top-10 pool (decision 5), disruption config from Phase 5 on
+    # incident management: top-3 pool as the other logs (2026-12-02), disruption config from Phase 5 on
     'incident': {'model': 'incident_stage_model.json', 'disruptions': 'incident_disruptions.json',
-                 'calibration': 'incident_pool10_resilience_calibration.json'},
+                 'calibration': 'incident_pool3_resilience_calibration.json'},
 }
 
 

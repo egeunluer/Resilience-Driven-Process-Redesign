@@ -1,0 +1,45 @@
+{
+ "model": "incident_stage_model.json",
+ "pool_k": 3,
+ "pool": [
+  "Updated by 131",
+  "Updated by 429",
+  "Updated by 44",
+  "Updated by 573",
+  "Updated by 60"
+ ],
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15
+ ],
+ "warmup_days": 60,
+ "measured_days_per_seed": 120,
+ "deadline_floor_s": 86400.0,
+ "deadlines_s": {
+  "new": 335988.0,
+  "active": 1191150.0,
+  "awaiting_user": 2419500.0,
+  "awaiting_problem": 4575324.0,
+  "awaiting_vendor": 18138120.0
+ },
+ "q_mean": 0.5978280451907009,
+ "q_daily_sd": 0.028581617789567706,
+ "q_daily_p1": 0.5425593159866444,
+ "baseline_loss_s_per_day": 34747.65689552345,
+ "baseline_delay_expiries_per_day": 0.0,
+ "loss_base_by_scenario": {}
+}

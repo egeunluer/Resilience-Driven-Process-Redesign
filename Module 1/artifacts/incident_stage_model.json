@@ -6,7 +6,7 @@
   "first_event": "2016-03-01 01:22:00+00:00",
   "last_event": "2017-02-10 14:18:00+00:00",
   "n_cases": 24437,
-  "mined_at": "2026-12-01T18:14:33+00:00",
+  "mined_at": "2026-12-02T19:05:21+00:00",
   "units": "seconds",
   "n_quantiles": 101
  },
@@ -186,7 +186,7 @@
    1.461538
   ],
   "per_day": 266.156,
-  "scale": 0.483
+  "scale": 0.285
  },
  "case_flags": {},
  "case_attributes": {},

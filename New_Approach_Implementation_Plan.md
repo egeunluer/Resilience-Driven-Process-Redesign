@@ -1353,7 +1353,7 @@ objective (lower is better, do-nothing = 1):
   ≈ 1 ± 0.04, so the overall score is mostly D1's noise. (In BPI 2012 the common base was needed because
   the small shocks' own scores blew up, down to −2.6; here they do not.)
 
-#### Fourth log: incident management (ServiceNow), Phase 2 done (2026-12-01)
+#### Fourth log: incident management (ServiceNow), dropped after Phase 5 (2026-12-02)
 
 Source: `Event Logs/incident_event_log.csv`, the UCI "Incident management process enriched event log"
 (ServiceNow instance of an IT company; Amaral et al. 2018): 24,918 tickets, 141,712 rows, 36 columns,
@@ -1411,7 +1411,7 @@ Decisions (user, 2026-12-01):
    outage (99% of tickets come in by phone; substitute = self-service / e-mail); D1 has no natural
    failing step yet.
 
-**Decision 5 in detail: top 10 per work item, scale 48.3% (user, option 1, 2026-12-01).** The other logs
+**Decision 5 in detail: top 10 per work item, scale 48.3% (user, option 1, 2026-12-01; replaced on 2026-12-02 by the top-3 pool of the other logs, scale 28.5%, see Phase 5).** The other logs
 use the top-3 workers per work item and simulate the full volume (BPIC 2019: 10% of it). In this log the
 work is spread over many people: the same few lead every work item (new: 44, 60, 131; active: 60, 44,
 131; awaiting_user: 60, 44, 573), so top-3 gives a pool of only **5 people**. The rule used here:
@@ -1583,7 +1583,78 @@ Gaps found and how they were handled (user asked to look into each, 2026-12-01; 
   simulation these tickets stay open longer (16.5% of the open tickets vs 8.4% in the log), but they
   move Q by only ~0.01. Confirmed as a minor limitation.
 
-Next: Phase 5 (disruptions D1–D3; D1 and D2 still to be mapped, see decision 7).
+**Phase 5 (disruptions), 2026-12-01/02.** Disruption config `incident_disruptions.json` (user's choice
+D1 option A, D2 option A): D1 assignment/routing outage (blocks new → active; substitute = manual dispatch
+by a service-desk worker with 20% misrouting rework; escalate = backup worker dispatches), D2 telephony
+outage on user follow-up (blocks Work awaiting_user; substitute = e-mail / portal, +24–72 h), D3
+missing-information surge (active → awaiting_user × 1.5, user's reply held up 72–168 h). Same actions,
+masks (D1/D2: do-nothing, substitute, escalate; D3: do-nothing, retry, reassign, escalate), costs and
+lengths as the other logs. Episodes: warm-up 60 d, horizon 50 d. Check scripts (not part of the pipeline;
+run from `Modules 2-3/RIMS_DRL-main` with `RIMS_LOG=incident`) in `incident_phase5_checks/`:
+`incident_harm.py` (harm curves and always-x), `incident_counts.py [scenario ...]` (off-track and open
+ticket-days), `incident_deadlines.py` (deadline variants), `sla_clock.py <csv>` (made_sla clocks); their
+outputs in the local `tmp_loan_training/incident_phase5_*.log`.
+
+**Result: all three shocks lower the share-based Loss, although they clearly harm tickets.** Do-nothing
+minus its zero-length twin, 16 seeds (top-10 pool):
+
+| | Decisions / episode | Extra Loss at day 50 (Q-days) | Recovery actions vs do-nothing |
+|---|---|---|---|
+| D1 routing outage | 492 | −0.160 ± 0.048 | substitute +0.103, escalate +0.026 (worse) |
+| D2 telephony | 176 | −0.107 ± 0.030 | substitute +0.007, escalate +0.023 (worse) |
+| D3 user-info surge | 88 | −0.209 ± 0.038 | retry +0.107, reassign +0.135, escalate +0.109 (worse) |
+
+Counted directly (8 seeds, 50 d after onset), the same shocks add **+133 ± 32 / +68 ± 26 / +105 ± 37
+off-track ticket-days**, but **+747 / +409 / +724 open ticket-days**, of which only 18% / 17% / 14% are
+off track, against 39% of the open ticket-days in normal operation. Q is a share, so the extra, mostly
+on-track tickets a shock holds open raise Q and lower the Loss; every recovery action that releases them
+looks harmful. An agent would learn to do nothing.
+
+**Why the loan logs do not have this problem.** A shock adds share-based harm only if the cases it holds
+back are off track more often than the average open case. In BPIC 2017 / BPI 2012 the normal off-track
+share is low (~10% / ~18%), the deadlines sit close to every case's pace (cycle time median 19 d, p90
+35 d), and a delay carries forward through the later customer waits, so the held-back cases end up off
+track far more often than average (+370–450 off-track case-days per shock). In the incident log most
+tickets are fast and far from their deadlines (median 0.47 d against deadlines of 3.9–28 d), while the
+40% off track in normal operation are a separate group of very slow tickets that a shock does not create.
+
+**Tests (user asked to keep the experimental design and check alternatives):**
+1. *Pool size.* Top-3 pool as in the other logs (5 workers: 44, 60, 131, 429, 573), scale = their share
+   of the work steps, **28.5%** (`--pool-k 3`; activity map and `logs.py` switched,
+   `incident_pool3_resilience_calibration.json`). Validation as good as top-10: open tickets 493 (Little's
+   law at this scale 507), mean and p90 time to resolution ok, utilisation 0.53. Normal Q 0.598 (top-10
+   0.596); D1–D3 extra Loss −0.2 / −0.1 / −0.2 Q-days, extra off-track ticket-days +89 ± 29 / +42 ± 18 /
+   +63 ± 20. The pool is not the cause.
+2. *Deadline variants* (8 seeds each). `made_sla` was checked first as a per-ticket deadline (as the
+   payment due date in BPIC 2019): it is a verdict written at closing (9,154 of its 9,215 "false" values
+   are on the Closed row), and no fixed limit on the resolution time reproduces it under any clock (wall
+   clock, without Awaiting states, business hours, both): best agreement 90% for Moderate (91 h), and
+   Critical/High tickets are "missed" even after 1 h.
+
+   | Deadlines | Normal Q | D1 | D2 | D3 (extra Loss, Q-days) |
+   |---|---|---|---|---|
+   | p90 of age at stage exit (current, 3.9–210 d) | 0.61 | −0.171 ± 0.052 | −0.105 ± 0.034 | −0.216 ± 0.042 |
+   | p90 of the open tickets' age per stage (~50 d) | 0.92 | −0.046 ± 0.012 | −0.010 ± 0.007 | −0.046 ± 0.012 |
+   | one 91 h deadline per ticket (best `made_sla` fit) | 0.27 | −0.221 ± 0.047 | **+0.062 ± 0.014** | **+0.106 ± 0.034** |
+
+   Loose deadlines give a healthy normal Q but no delay crosses them (1–13 extra off-track ticket-days);
+   the tight 91 h deadline turns D2 and D3 positive but leaves 73% of the tickets off track in normal
+   operation, and D1, which holds brand-new tickets, stays negative. No deadline level works for all three.
+3. *D1 option B* (resolution step outage: tickets cannot be set to Resolved from any stage; substitute =
+   resolution sent by e-mail at once; escalate = backup worker resolves): extra Loss **−0.231 ± 0.037**,
+   +61 ± 16 off-track and +603 ± 138 open ticket-days, only 10% of them off track. Most tickets reach
+   Resolved young (half within 0.47 d), so "end of life" is not "close to the deadline" here (unlike
+   BPIC 2019, whose items reach the payment run after weeks).
+
+**Incident log dropped (user, 2026-12-02).** Every shock definition tried (D1 options A and B, D2 option
+A, D3) holds back ordinary tickets, which in this log are fast and far from their deadlines; under the
+share-based Q that always dilutes, whatever the pool, the scale or the deadline level. Reported as a
+documented negative case, together with Consulta, with a general finding: **the share-based Q needs a low
+off-track share in normal operation and shocks that push the delayed cases past their deadlines; when a
+shock mainly holds young, on-track cases open, the share rises and the Loss gets the wrong sign.** The
+Consulta explanation (small process, ~90 open cases) is a special case: the incident log has ~500–840
+open tickets and fails for the same reason. Kept in the repo as evidence: preparation script, activity
+map, stage model (top-3), calibration, disruption config (D1 A, D1 B, D2, D3) and the Phase 5 logs.
 
 ### Phase 10 — Distillation ⬜
 - **`distill_policy.py`:**
