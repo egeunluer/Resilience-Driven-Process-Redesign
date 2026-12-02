@@ -406,6 +406,55 @@ Bold: the 95% interval excludes 0. Paired t-test / Wilcoxon p-values agree with 
 - **Own Loss_base** per shock type (unlike entry 2): BPIC 2019's small shocks do not blow up the per-shock scores, while a common Loss_base (0.0546) would let D1's variance dominate the overall score (D1 −1.6 ± 0.8, D2/D3 ≈ 1 ± 0.04 for the baselines).
 - Results: `tmp_loan_training/bpic2019_bench_ppo30k_s200x64.json` (agent, do-nothing, rule) and `bpic2019_bench_baselines_s200x64.json` (all baselines, same seeds).
 
+### Training seeds 0, 1, 2
+
+Two more agents trained with the same setup and only the training seed changed (seed 1: `bpic2019_loan_ppo_w1_s1_case_b0.5_noprice_100k/`, seed 2: `bpic2019_loan_ppo_w1_s2_case_b0.5_noprice_100k/`; 100k steps each, 2026-12-01/02). As for seed 0, the agent is the checkpoint with the best evaluation score of the run (`best_model.zip`), benchmarked on the same 64 episodes per shock. Do-nothing reproduces exactly on all 192 episodes against both earlier files, so the new agents pair with the rule, seed 0 and the always-x baselines above.
+
+Evaluation score (24 episodes, seeds 1000+):
+
+| Steps | Seed 0 | Seed 1 | Seed 2 |
+|---|---|---|---|
+| ~32k | **0.404** | 0.441 | 0.411 |
+| ~64k | 0.416 | 0.390 | 0.400 |
+| ~95k | 0.410 | **0.386** | **0.384** |
+
+Chosen checkpoints: seed 0 31k, seed 1 92k, seed 2 92k.
+
+Benchmark objective:
+
+| | Seed 0 (31k) | Seed 1 (92k) | Seed 2 (92k) | Mean of 3 | Rule | Strongest baseline |
+|---|---|---|---|---|---|---|
+| D1 | 0.017 | −0.011 | −0.008 | −0.001 | −0.014 | rule |
+| D2 | 0.474 | 0.468 | 0.464 | 0.469 | 0.478 | rule |
+| D3 | 0.611 | 0.707 | 0.623 | 0.647 | 1.304 | always reassign 0.701 |
+| Overall | 0.367 | 0.388 | 0.360 | 0.372 | 0.589 | rule |
+
+Agent minus the strongest baseline (same episodes; the mean of 3 averages the three agents per episode first):
+
+| | Seed 0 | Seed 1 | Seed 2 | Mean of 3 |
+|---|---|---|---|---|
+| D1 vs rule | **+0.031 ± 0.008** | **+0.003 ± 0.002** | **+0.006 ± 0.003** | **+0.013 ± 0.004** |
+| D1 vs always substitute | 0.000 | **−0.028 ± 0.007** | **−0.025 ± 0.007** | **−0.018 ± 0.004** |
+| D2 vs rule | −0.005 ± 0.038 | −0.010 ± 0.029 | −0.014 ± 0.033 | −0.010 ± 0.030 |
+| D3 vs always reassign | **−0.090 ± 0.016** | +0.006 ± 0.064 | **−0.077 ± 0.033** | **−0.054 ± 0.030** |
+| Overall vs rule | **−0.222 ± 0.058** | **−0.201 ± 0.049** | **−0.230 ± 0.055** | **−0.218 ± 0.053** |
+
+Actions per episode:
+
+| | D1 | D2 | D3 |
+|---|---|---|---|
+| Seed 0 | substitute 217.0, do-nothing 0.1, escalate 0.5 | do-nothing 178.4, escalate 19.5, substitute 10.8 | do-nothing 30.3, reassign 14.1, retry 0 |
+| Seed 1 | substitute 202.2, do-nothing 16.4, escalate 1.0 | do-nothing 179.1, escalate 17.8, substitute 11.9 | do-nothing 23.4, reassign 10.1, retry 9.4, escalate 1.6 |
+| Seed 2 | substitute 205.5, do-nothing 13.3, escalate 0.3 | do-nothing 182.7, escalate 18.4, substitute 8.1 | do-nothing 30.0, reassign 11.7, retry 1.9, escalate 0.8 |
+| Rule | substitute 199.4, do-nothing 15.1, escalate 3.2 | do-nothing 178.8, escalate 15.0, substitute 14.0 | retry 32.5, reassign 10.6, escalate 1.4 |
+
+- **Overall, every seed is significantly better than the rule** (0.360–0.388 against 0.589); the overall result is a property of the method, not of one run.
+- **D1: the gap to the rule nearly closes.** Seeds 1 and 2 leave 13–16 items per episode for the next payment run, as the rule does (15.1), where seed 0 paid almost every item by hand. The rule is still significantly better, by 0.003–0.006; both seeds are significantly better than always-substitute. This answers the open question on BPIC 2019 D1: the agent can learn the rule's cost saving, seed 0 had not.
+- **D2:** every seed slightly better than the rule, never significantly.
+- **D3 depends on the seed.** Seeds 0 and 2 are significantly better than always-reassign; seed 1 is not (+0.006 ± 0.064): it retries 9.4 times per episode, and retry hurts in this log (always retry 1.382). The mean of 3 is still significantly better (−0.054 ± 0.030).
+- **Agent selected across runs by evaluation score:** seed 2 (0.384). Its benchmark (0.360) is the best of the three.
+- Results: `tmp_loan_training/bpic2019_bench_seeds12_s200x64.json/.log`.
+
 ---
 
 ## Comparison across the three logs
@@ -474,7 +523,7 @@ Non-overlapping separate intervals do imply a significant difference; overlappin
 
 | Question | Hypothesis | Test |
 |---|---|---|
-| Why does the agent not learn the rule's cost saving in BPIC 2019 D1? | The gain is tiny per decision (0.03 over ~266 decisions) next to the Loss noise; training stopped improving after ~30k steps | Per-case reward of substituting a non-urgent item vs leaving it |
+| Why does the agent not learn the rule's cost saving in BPIC 2019 D1? | **Partly answered (seeds 1 and 2, entry 3):** they do learn it (13–16 items per episode left for the next run, rule 15.1) and close the gap to +0.003 / +0.006; seed 0 had stopped at 31k steps. The gain per decision is tiny next to the Loss noise | Per-case reward of substituting a non-urgent item vs leaving it |
 | Is over-escalation the cause of the BPI 2012 D3 failure? | All three seeds escalate ~17.5 times per episode (rule 6.9), probably whenever a backup worker is free; retry vs reassign is not the cause (seed 1 retries like the rule and fails alike) | Benchmark seed 1 with escalate masked in D3; escalations vs free backup workers |
 | Why is escalation harmful in BPI 2012 D3? | Backup workers are often unavailable, so escalated cases wait | Waiting and handling times of escalations |
 | What drives the agent's D2 choice in BPIC 2017? | Time since onset (early in a 72–120 h outage substituting pays, late waiting does); call type | Substitute share vs hours since onset; decision tree on the D2 decisions (Phase 10) |
