@@ -167,12 +167,16 @@ Not better than the rule overall. D1 and D2 are on par with the rule, D3 is clea
 | Policy | Objective | Loss ratio | Cost ratio | vs do-nothing |
 |---|---|---|---|---|
 | do-nothing | 1.000 | 1.000 | 0.000 | — |
+| always retry | 0.968 | 0.950 | 0.018 | −0.032 ± 0.067 |
+| always reassign | 0.957 | 0.899 | 0.058 | −0.043 ± 0.063 |
+| always substitute | 0.718 | 0.589 | 0.129 | −0.282 ± 0.117 |
+| always escalate | 0.840 | 0.794 | 0.047 | −0.160 ± 0.086 |
 | greedy | 0.678 | 0.668 | 0.010 | −0.322 ± 0.080 |
 | **rule (urgent < 7 d)** | **0.308** | **0.206** | 0.102 | **−0.692 ± 0.141** |
 | DRL agent, 202k steps | 0.556 | 0.411 | 0.145 | −0.444 ± 0.132 |
 | **DRL agent (266k)** | 0.552 | 0.404 | 0.148 | −0.448 ± 0.136 |
 
-The always-* baselines were benchmarked on 16 episodes only (seeds 200–215, `bpi2012_bench_baselines_common_s200x16.log`): always retry 0.925, always reassign 0.866, always substitute 0.655, always escalate 0.959 (rule 0.175 and greedy 0.556 on the same 16 episodes).
+The always-* baselines were first benchmarked on 16 episodes only (seeds 200–215, `bpi2012_bench_baselines_common_s200x16.log`: always retry 0.925, always reassign 0.866, always substitute 0.655, always escalate 0.959; rule 0.175 and greedy 0.556 on the same 16 episodes). They were rerun on the same 64 episodes as the agents on 2026-12-02 (`tmp_loan_training/bpi2012_bench_alwaysx_s200x64.json/.log`; do-nothing reproduces exactly on all 192 episodes); the tables show the 64-episode values.
 
 ### Per shock type
 
@@ -181,16 +185,22 @@ The always-* baselines were benchmarked on 16 episodes only (seeds 200–215, `b
 | Policy | Objective | Loss ratio | Cost ratio | vs do-nothing |
 |---|---|---|---|---|
 | do-nothing | 1.000 | 1.000 | 0.000 | — |
+| always substitute | **0.346** | **0.188** | 0.158 | −0.654 ± 0.188 |
+| always escalate | 0.857 | 0.819 | 0.038 | −0.143 ± 0.126 |
 | greedy | 0.676 | 0.668 | 0.008 | −0.324 ± 0.111 |
-| rule | 0.372 | **0.201** | 0.172 | −0.628 ± 0.195 |
+| rule | 0.372 | 0.201 | 0.172 | −0.628 ± 0.195 |
 | DRL agent, 202k | 0.401 | 0.282 | 0.118 | −0.599 ± 0.192 |
-| **DRL agent** | **0.359** | 0.243 | **0.116** | −0.641 ± 0.177 |
+| DRL agent | 0.359 | 0.243 | **0.116** | −0.641 ± 0.177 |
+
+Always retry and always reassign equal do-nothing in D1 and D2 (not offered in an outage).
 
 **D2: telephony outage**
 
 | Policy | Objective | Loss ratio | Cost ratio | vs do-nothing |
 |---|---|---|---|---|
 | do-nothing | 1.000 | 1.000 | 0.000 | — |
+| always substitute | 0.807 | 0.578 | 0.229 | −0.193 ± 0.275 |
+| always escalate | 0.732 | 0.709 | 0.023 | −0.268 ± 0.138 |
 | greedy | 0.785 | 0.779 | 0.006 | −0.215 ± 0.124 |
 | rule | 0.497 | 0.456 | 0.041 | −0.503 ± 0.210 |
 | DRL agent, 202k | **0.394** | **0.288** | 0.106 | −0.606 ± 0.214 |
@@ -201,6 +211,9 @@ The always-* baselines were benchmarked on 16 episodes only (seeds 200–215, `b
 | Policy | Objective | Loss ratio | Cost ratio | vs do-nothing |
 |---|---|---|---|---|
 | do-nothing | 1.000 | 1.000 | 0.000 | — |
+| always retry | 0.903 | 0.850 | 0.053 | −0.097 ± 0.200 |
+| always reassign | 0.871 | 0.697 | 0.174 | −0.129 ± 0.189 |
+| always escalate | 0.932 | 0.852 | 0.080 | −0.068 ± 0.177 |
 | greedy | 0.574 | 0.557 | 0.017 | −0.426 ± 0.159 |
 | **rule** | **0.054** | **−0.038** | 0.092 | **−0.946 ± 0.248** |
 | DRL agent, 202k | 0.873 | 0.662 | 0.210 | −0.127 ± 0.249 |
@@ -211,6 +224,10 @@ The always-* baselines were benchmarked on 16 episodes only (seeds 200–215, `b
 | Baseline | D1 | D2 | D3 | Overall |
 |---|---|---|---|---|
 | do-nothing | **−0.641 ± 0.177** | **−0.576 ± 0.210** | −0.127 ± 0.249 | **−0.448 ± 0.136** |
+| always retry | **−0.641 ± 0.177** | **−0.576 ± 0.210** | −0.030 ± 0.266 | **−0.416 ± 0.133** |
+| always reassign | **−0.641 ± 0.177** | **−0.576 ± 0.210** | +0.002 ± 0.201 | **−0.405 ± 0.120** |
+| always substitute | +0.013 ± 0.117 | **−0.383 ± 0.214** | −0.127 ± 0.249 | **−0.166 ± 0.118** |
+| always escalate | **−0.498 ± 0.177** | **−0.308 ± 0.193** | −0.059 ± 0.186 | **−0.288 ± 0.110** |
 | greedy | **−0.317 ± 0.145** | **−0.360 ± 0.207** | **+0.299 ± 0.281** | −0.126 ± 0.136 |
 | rule (7 d) | −0.013 ± 0.118 | −0.072 ± 0.191 | **+0.819 ± 0.247** | **+0.244 ± 0.126** |
 | agent, 202k | −0.042 ± 0.089 | +0.030 ± 0.118 | 0.000 | −0.004 ± 0.050 |
@@ -262,6 +279,8 @@ Agent minus rule (same episodes; the mean of 3 averages the three agents per epi
 
 Against seed 0, overall: seed 1 +0.002 ± 0.087, seed 2 −0.017 ± 0.083.
 
+D1 against always substitute, the strongest D1 baseline on 64 episodes (0.346; rule − always substitute +0.027 ± 0.114): seed 0 +0.013 ± 0.117, seed 1 −0.022 ± 0.106, seed 2 +0.056 ± 0.121, mean of 3 +0.016 ± 0.098 (worse, not significantly).
+
 D3 decisions per episode:
 
 | | Retry | Reassign | Escalate | D3 objective |
@@ -280,7 +299,7 @@ D3 decisions per episode:
 
 **Revised with the seeds 1 and 2 (open).** The first explanation was that the per-case reward ranks reassign above retry: seed 0 never retries and reassigns almost every case, while the reassigned case's own gain counts in full and the delay it causes the cases it jumps ahead of only reaches the reward through the shared term (weight β, diluted and noisy). Seeds 1 and 2 do not fit this: seed 1 retries as often as the rule (53.0 vs 56.3) and never reassigns, yet scores as badly as seed 0 (0.867 vs 0.873). Reassign vs retry is therefore not the cause.
 
-What the three agents share is about 17.5 escalations per episode against the rule's 6.9; always-escalate is worse than do-nothing in this shock (1.027, 16 episodes). Escalating too often is now the most likely cause. The nearly identical count in all three seeds suggests the agents escalate whenever a backup worker is free, so that the backup capacity sets the number. Test (not yet run): benchmark seed 1 with escalate masked in D3.
+What the three agents share is about 17.5 escalations per episode against the rule's 6.9. Escalating too often is now the most likely cause, but the support is weaker than first thought: on 16 episodes always-escalate was worse than do-nothing in this shock (1.027), on 64 episodes it is better (0.932 ± 0.177 vs 1.000), so escalation itself does not hurt; what remains is that the agents escalate 2.5× as often as the rule and score 0.82–0.87 against its 0.054, and that every always-x baseline (0.871–1.000) is as poor as the agents, i.e. only the rule's mix (retry most cases, escalate few) works here. The nearly identical count in all three seeds suggests the agents escalate whenever a backup worker is free, so that the backup capacity sets the number. Test (not yet run): benchmark seed 1 with escalate masked in D3.
 
 **Shadow price.** BPI 2012 trains without an escalation shadow price because the measurement gave nothing usable (see Other notes): the price is the extra Loss per escalation forgone when the backup team shrinks from 2 to 1 workers per step, measured under the 202k agent, and estimates that are negative or inconclusive are set to 0. That agent already escalated heavily, so freeing a backup worker may have been worth little in that state, while under a policy that escalates less the same worker could be worth more. This is reported as a limitation of measuring the price under one policy; the price is not refitted, since that would change the experiment's frame (as for the reassign shadow price below).
 
@@ -461,7 +480,7 @@ Actions per episode:
 
 ### Agent vs the strongest baseline
 
-The strongest baseline is the one with the best objective in that cell, measured on the same episodes as the agent. Differences are paired (same episodes), with 95% intervals; negative = agent better. 64 episodes per shock type in every log. In BPI 2012 D1 the strongest baseline on the same episodes is the rule: always-substitute (0.287) looked better only because it ran on 16 episodes (seeds 200–215), where the rule scored 0.207 and the agent 0.194.
+The strongest baseline is the one with the best objective in that cell, measured on the same episodes as the agent. Differences are paired (same episodes), with 95% intervals; negative = agent better. 64 episodes per shock type in every log. In BPI 2012 D1 the strongest baseline is always substitute (0.346, rule 0.372) since the always-* baselines were rerun on the agents' 64 episodes (2026-12-02); on 16 episodes it had looked even stronger (0.287). The rows below are for seed 0; the verdicts for the mean of the three training seeds are in the results artifact and the seed sections of entries 1–3.
 
 **Agent significantly better**
 
@@ -478,9 +497,14 @@ The strongest baseline is the one with the best objective in that cell, measured
 |---|---|---|---|
 | BPIC 2017 | D1 | always substitute | −0.009 ± 0.015 |
 | BPIC 2017 | D3 | rule | −0.016 ± 0.052 |
-| BPI 2012 | D1 | rule | −0.013 ± 0.118 |
 | BPI 2012 | D2 | rule | −0.072 ± 0.191 |
 | BPIC 2019 | D2 | rule | −0.005 ± 0.038 |
+
+**Agent worse, not significantly**
+
+| Log | Shock | Strongest baseline | Agent − baseline |
+|---|---|---|---|
+| BPI 2012 | D1 | always substitute | +0.013 ± 0.117 |
 
 **Agent significantly worse**
 
@@ -501,7 +525,7 @@ Non-overlapping separate intervals do imply a significant difference; overlappin
 ### Diagnosed reasons
 
 **Always-substitute appears to beat the rule and the agent**
-- **BPI 2012 D1: an artefact of mixed episode sets** (see above). On the same 16 episodes: always substitute 0.287, rule 0.207, agent 0.194.
+- **BPI 2012 D1: always substitute is the strongest baseline on 64 episodes** (0.346 vs rule 0.372, agent 0.359; all differences far from significant). On 16 episodes it had looked stronger still (0.287, rule 0.207, agent 0.194).
 - **In D1, substituting is the right action for almost every case**, so everything that substitutes a lot scores about the same. Waiting costs the whole remaining outage (in BPIC 2019 also the wait for the next weekly payment run); substituting removes the wait at once (online offer with 20% rework in the loan logs, manual payment in BPIC 2019). BPIC 2017: rule − always substitute +0.005 ± 0.007, agent − always substitute −0.009 ± 0.015. BPIC 2019: the agent substitutes every item, so its episodes equal always-substitute's exactly.
 - **The one real gap is BPIC 2019 D1**, where the rule beats both (+0.031 ± 0.008): it leaves non-urgent items for the next payment run and saves the substitute cost (κ = 0.20).
 
@@ -509,7 +533,7 @@ Non-overlapping separate intervals do imply a significant difference; overlappin
 - Seed 0 never retries; per episode it reassigns 56.9 cases and escalates 17.8. The rule retries 56.3 times and scores 0.054.
 - First explanation: the per-case reward ranks reassign above retry in this log (reward-level D3 check). **Contradicted by seed 1**, which retries 53.0 times, never reassigns and scores as badly (0.867).
 - Not a lack of data or training: D3 weighted 3× in training and 100k more steps at learning rate 1·10⁻⁴ left the D3 decisions unchanged.
-- **Most likely cause now: too many escalations.** All three seeds escalate about 17.5 times per episode (rule 6.9). BPI 2012 trains without an escalation shadow price (measured ≈ 0 under a heavily escalating agent; BPIC 2017 D3: 1.19), although always-escalate is worse than do-nothing in this shock (1.027). Seed 0's cost ratio, 0.210, is the highest in the cell, and it is worse even than always-reassign (+0.315 ± 0.289, 16 paired episodes).
+- **Most likely cause now: too many escalations.** All three seeds escalate about 17.5 times per episode (rule 6.9). BPI 2012 trains without an escalation shadow price (measured ≈ 0 under a heavily escalating agent; BPIC 2017 D3: 1.19), Weaker support since the 64-episode rerun: always-escalate is better than do-nothing in this shock (0.932; 1.027 on 16 episodes), and seed 0 is on par with always-reassign (+0.002 ± 0.201; +0.315 ± 0.289 on 16 episodes). Every always-x baseline scores 0.87–1.00 here, as poorly as the agents; only the rule's mix (retry most, escalate few) reaches 0.054. Seed 0's cost ratio, 0.210, is the highest in the cell.
 
 **The agent beats every baseline in BPIC 2017 D2**
 - It substitutes (written contact instead of a call) for 301.3 cases per episode, escalates 28.8 and leaves 599.1 waiting. The rule substitutes only urgent cases (30.1; objective 0.976); always-substitute is worse than do-nothing (1.102), because for many cases the written reply's 24–72 h delay is longer than the remaining outage, and each substitute costs 0.20.
@@ -529,4 +553,4 @@ Non-overlapping separate intervals do imply a significant difference; overlappin
 | What drives the agent's D2 choice in BPIC 2017? | Time since onset (early in a 72–120 h outage substituting pays, late waiting does); call type | Substitute share vs hours since onset; decision tree on the D2 decisions (Phase 10) |
 | Why does the D2 advantage not carry over to BPIC 2019 and BPI 2012? | — | Same analysis on those logs |
 | Why does avoiding the payment block not help in BPIC 2019 D3? | A successful retry or escalation sends the item to the stage's other exits by their mined probabilities: in the loan logs mostly *accepted* (median 0.7 d), in BPIC 2019 mostly the wait for payment (invoice → paid, median 42 d). **A:** measurement artefact: the payment-block stage has a looser deadline (136 d) than the invoice stage (124 d), so a blocked item stays on track longer; **B:** the re-routed item starts a fresh invoice → paid wait that is longer than the route through the block | Cycle times and on-track status of retried vs non-retried items; if A holds, it is a limitation of stage deadlines and also explains always-escalate (1.092) and greedy (1.249) |
-| The BPI 2012 always-* baselines | Run on 16 episodes only | Rerun on 64 episodes |
+| The BPI 2012 always-* baselines | **Done (2026-12-02):** rerun on 64 episodes; always substitute is the strongest D1 baseline, always escalate is better than do-nothing in D3 | — |
