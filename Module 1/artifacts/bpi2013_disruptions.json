@@ -1,0 +1,197 @@
+{
+ "_doc": "Disruption scenarios for loan_model/disruptions.py, BPI Challenge 2013 (Volvo IT incidents, top-3 pool, 9.1% scale), feasibility check (2026-12-02). Same three shock types as the other logs, mapped as for the incident log: D1 assignment outage, D2 telephony on user contact, D3 missing-information surge; same lengths, level, actions and costs.",
+ "episode": {
+  "warmup_days": 60,
+  "horizon_days": 50,
+  "_doc": "warm-up 60 d (user, Phase 4: open tickets settle at ~840 by then); horizon set from the harm curves (Phase 5)"
+ },
+ "observation": {
+  "open_cases_scale": 200,
+  "_doc": "divisor of the open-cases feature (~70 open incidents at the 9.1% scale)"
+ },
+ "sla_alert": {
+  "_doc": "as in the other logs",
+  "enabled": true,
+  "failure_type": "sla_risk",
+  "slack_threshold_h": 48
+ },
+ "recovery": {
+  "_doc": "Same actions, costs and generic parameters as the other logs; the meaning of each action per failure type is in its _doc. Times in working hours for handling/retry, wall-clock hours for user-side delays.",
+  "actions": [
+   "do_nothing",
+   "retry",
+   "reassign",
+   "substitute",
+   "escalate"
+  ],
+  "kappa": {
+   "do_nothing": 0.0,
+   "retry": 0.05,
+   "reassign": 0.15,
+   "substitute": 0.2,
+   "escalate": 0.3
+  },
+  "allowed": {
+   "assignment_outage": [
+    "do_nothing",
+    "substitute",
+    "escalate"
+   ],
+   "telephony_outage": [
+    "do_nothing",
+    "substitute",
+    "escalate"
+   ],
+   "user_info_missing": [
+    "do_nothing",
+    "retry",
+    "reassign",
+    "escalate"
+   ],
+   "_sla_risk": "an SLA-risk alert allows the actions of the failure that blocked the case",
+   "_retry": "as in the other logs: not offered in an outage (a waiting ticket resumes when the service is back); offered for the missing-information surge (automatic re-check)"
+  },
+  "retry": {
+   "_doc": "missing user information: an automatic re-check after delay_working_h finds the information (e.g. in the user's earlier tickets or the CMDB) with documents_success_p, so the ticket skips the awaiting-user detour. At most max_per_case retries per ticket.",
+   "delay_working_h": 1.0,
+   "documents_success_p": 0.4,
+   "max_per_case": 2
+  },
+  "substitute": {
+   "assignment_outage": {
+    "_doc": "manual dispatch: a pool worker assigns the incident by hand (work item Work queued); with rework_p it lands with the wrong team and is re-handled after rework_delay_h (in BPI 2013 incidents move back to Awaiting Assignment from In Progress 8,458 times)",
+    "replacement_item": "Work queued",
+    "rework_p": 0.2,
+    "rework_delay_h": {
+     "uniform": [
+      24,
+      72
+     ]
+    }
+   },
+   "telephony_outage": {
+    "_doc": "contact the user by e-mail / the self-service portal instead of by phone (both channels exist in the log's contact_type): the call is skipped but the user responds later",
+    "extra_delay_h": {
+     "uniform": [
+      24,
+      72
+     ]
+    }
+   }
+  },
+  "escalate": {
+   "_doc": "a backup worker does the blocked step by hand: routing outage -- a senior service-desk worker dispatches the ticket directly; telephony -- the user is called from another line; missing information -- a backup worker gets the information from the user directly. Backup workers are real workers of the log outside the top-3 pool (the next ranks for that work item); handling time and success are assumed, as in the other logs.",
+   "work_items": {
+    "assignment_outage": "Work queued",
+    "telephony_outage": "Work wait_user",
+    "user_info_missing": "Work wait_user"
+   },
+   "team_per_item": 2,
+   "handling_working_h": {
+    "uniform": [
+     0.5,
+     2.0
+    ]
+   },
+   "success_p": 0.95,
+   "chase_wait_factor": {
+    "uniform": [
+     0.3,
+     0.6
+    ]
+   }
+  },
+  "reassign": {
+   "_doc": "missing user information: the user is chased directly (the ticket skips the held-up reply) and the ticket's awaiting-user work goes to the front of the queue (fastest free qualified worker), ahead of other tickets"
+  }
+ },
+ "scenarios": {
+  "D1_assignment_outage": {
+   "mechanism": "outage",
+   "failure_type": "assignment_outage",
+   "blocks": {
+    "transitions": [
+     [
+      "queued",
+      "in_progress"
+     ]
+    ]
+   },
+   "_doc": "D1 (dispatch/system outage): the assignment to a support team is down, so queued incidents (Awaiting Assignment) cannot be picked up (queued -> in_progress, 99% of the queued visits).",
+   "levels": {
+    "2": {
+     "duration_h": {
+      "uniform": [
+       72,
+       120
+      ]
+     }
+    }
+   }
+  },
+  "D2_telephony_outage": {
+   "mechanism": "outage",
+   "failure_type": "telephony_outage",
+   "blocks": {
+    "work_items": [
+     "Work wait_user"
+    ]
+   },
+   "_doc": "D2 (contact outage): the telephony is down, so the user cannot be contacted while the incident waits for the user (Wait - User).",
+   "levels": {
+    "2": {
+     "duration_h": {
+      "uniform": [
+       72,
+       120
+      ]
+     }
+    }
+   }
+  },
+  "D3_user_info_surge": {
+   "mechanism": "routing_surge",
+   "failure_type": "user_info_missing",
+   "stage": "in_progress",
+   "exit": "wait_user",
+   "_doc": "D3 (missing-information surge): more incidents in progress need information from the user (in_progress -> wait_user, 7.2% normally, x1.5) and the reply is held up (upload_delay_h).",
+   "levels": {
+    "2": {
+     "magnitude": 0.5,
+     "duration_h": {
+      "uniform": [
+       72,
+       120
+      ]
+     },
+     "upload_delay_h": {
+      "uniform": [
+       72,
+       168
+      ]
+     }
+    }
+   }
+  }
+ },
+ "training_cycle": {
+  "_doc": "One cell per scenario, length drawn per episode (72-120 h), as for the other logs.",
+  "cells": [
+   [
+    "D1_assignment_outage",
+    "2",
+    null
+   ],
+   [
+    "D2_telephony_outage",
+    "2",
+    null
+   ],
+   [
+    "D3_user_info_surge",
+    "2",
+    null
+   ]
+  ]
+ }
+}

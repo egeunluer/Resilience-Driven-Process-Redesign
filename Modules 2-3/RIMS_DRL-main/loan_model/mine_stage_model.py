@@ -359,7 +359,11 @@ def mine(m, ev, cases):
     # open cases: daily sample at noon local time, full months away from the log edges
     st = np.array([a for a, _ in case_span]); en = np.array([b for _, b in case_span])
     grid = np.arange(st.min() + 45 * 86400, en.max() - 45 * 86400, 86400)
-    wip = [int(((st <= g) & (en > g)).sum()) for g in grid]
+    if not len(grid):
+        # logs shorter than 90 days (BPI 2013): the whole span; validation_overrides_file
+        # gives the measured target
+        grid = np.arange(st.min(), en.max(), 86400)
+    wip =[int(((st <= g) & (en > g)).sum()) for g in grid]
     attrs = {}
     for k in m['case_attributes']:
         col = cases[k]

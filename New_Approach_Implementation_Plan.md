@@ -1656,6 +1656,78 @@ Consulta explanation (small process, ~90 open cases) is a special case: the inci
 open tickets and fails for the same reason. Kept in the repo as evidence: preparation script, activity
 map, stage model (top-3), calibration, disruption config (D1 A, D1 B, D2, D3) and the Phase 5 logs.
 
+#### Fifth log: BPI Challenge 2013 (Volvo IT incidents), feasibility check passed (2026-12-02)
+
+`Event Logs/BPI_Challenge_2013_incidents.xes`: 7,554 incidents, 65,533 status changes (sub-statuses
+In Progress, Awaiting Assignment, Assigned, Wait – User / Implementation / Vendor / Customer, Resolved, In
+Call, Closed), 1,440 named people in 649 support teams (Sweden 32%, Poland 22%, India 13%, Brazil 10%, USA
+7% of the human events), `Siebel` = system (9.4% of the events). 96% of the incidents were opened 1 Apr –
+6 May 2012; every incident in the log is completed by 22 May 2012 (completed-only extract). Time to the
+first completion (Resolved or In Call): median 0.17 d, p90 12.8 d, mean 3.8 d.
+
+**Delay-shift test on the log (before building).** Because the incident log failed on the share-based
+Q, every case that passes the point a shock hits was shifted by 96 h (do-nothing) on the log itself, and
+the off-track share of the extra open time was compared with the normal off-track share (age against
+p90 exit-age stage deadlines). Validation on the incident log: 0.25 / 0.13 / 0.14 against 0.44 normal
+(the simulation had found 0.14–0.19, all below, i.e. the wrong sign). BPI 2013: normal 0.196; D1 at the
+assignment queue **0.251**, D2/D3 at Wait – User **0.222**, D1 option B at the end 0.165. D1 and D2/D3
+pass, narrowly (script `incident_phase5_checks/delay_shift.py`).
+
+**Build (as for the incident log, top-3 pool).**
+- `loan_model/prepare_bpi2013.py`: incidents opened from 1 Apr 2012, from the first event (synthetic
+  zero-length stage `opened`) to the first completion; stages queued (Awaiting Assignment), assigned,
+  in_progress, wait_user (D3 detour), wait_other (other waits, workerless); a status change by a person
+  is work in the stage before it, starts estimated (start-time repair with calendar from 6:00 Stockholm
+  time, the 5% quantile of human events, and batches); one step per incident, person and minute; zero-length
+  steps dropped (2,275); 40,780 work steps. Activity map `bpi2013_activity_map.json`, stage model
+  `bpi2013_stage_model.json` (816 people with ≥ 3 steps), `RIMS_LOG=bpi2013` in `logs.py`.
+- Miner: logs shorter than 90 days measure the open cases over the whole span (the override file gives the
+  target); other logs unchanged.
+- Routing (first visit): opened → in_progress 84%, → queued 15%; queued → in_progress 99%; in_progress →
+  queued 44% (back to the assignment queue: hand-over between teams), → completed 40%, → wait_user 7%,
+  → wait_other 5%, → assigned 4%; wait_user → completed 43%, → in_progress 36%, → queued 15%.
+- Deadlines (p90 age at stage exit): queued 7.3 d, in_progress 8.1 d, assigned 12.2 d, wait_other 14.9 d,
+  wait_user 16.0 d.
+- **Top-3 pool: 6 people (Brecht, Cezary, Krzysztof, Marcin, Marika, Pawel), 9.1% of the work steps →
+  scale 9.1%** (same rule as the incident log): ~19 incidents per day, ~70 open. The work is spread over
+  816 people, so the top-3 rule makes this a small process (Consulta ~90 open cases).
+
+**Validation** (`validate_loan_model.py --pool-k 3`, 3 seeds × 240 d): time to completion p90 12.4 vs
+12.8 d, p75 5.0 vs 5.1 d, median 0.34 vs 0.17 d (the off-hours effect of the incident log, calendar
+Mon–Fri 6–23 h), KS 0.114; arrivals 18.8 vs 19.3 per day; open incidents 69 against Little's law 73
+(the log's 90 is biased by the completed-only, five-week extract); stage visits close (wait_user p50 / p90
+1.04 / 9.75 vs 1.04 / 9.97 d); utilisation 0.41.
+
+**Q (Phase 4)** (`calibrate_loan_resilience.py --pool-k 3 --warmup 60`): Q mean **0.781**, daily sd 0.051,
+p1 0.655; baseline Loss 0.22 Q-day per day. As noisy as Consulta (one incident = 1.4 pp of Q).
+
+**Disruptions (Phase 5)** (`bpi2013_disruptions.json`, mapped as for the incident log): D1 assignment
+outage (queued → in_progress; substitute = manual dispatch by a pool worker with 20% rework; escalate =
+backup worker dispatches), D2 telephony outage on user contact (Work wait_user; substitute = e-mail,
++24–72 h), D3 missing-information surge (in_progress → wait_user × 1.5, reply held up 72–168 h); same
+actions, masks, costs and lengths; warm-up 60 d, horizon 50 d.
+
+| | Decisions / episode | Extra Loss at day 50 (Q-days) | Extra off-track ticket-days | Off-track share of the extra open time |
+|---|---|---|---|---|
+| D1 | 81 | **+0.342 ± 0.207** | +75 ± 30 | 0.32 |
+| D2 | 41 | **+0.196 ± 0.112** | +45 ± 17 | 0.30 |
+| D3 | 42 | **+0.323 ± 0.228** | +76 ± 25 | 0.29 |
+
+(16 seeds, do-nothing minus its zero-length twin; normal off-track share 0.22.) **All three shocks do
+measurable harm with the right sign**, and every recovery action reduces it (Loss at day 50 vs
+do-nothing): D1 substitute −0.272 ± 0.166, escalate −0.086 ± 0.057; D2 substitute −0.113 ± 0.071, escalate
+−0.131 ± 0.062; D3 retry −0.131 ± 0.123, reassign −0.219 ± 0.144, escalate −0.243 ± 0.147. The harm builds
+up by day 30–40 and stays flat to day 90, so the 50-day horizon holds it. In the first days D1–D3 still
+lower the Loss (the held-back incidents are young and dilute the share) before the delayed incidents
+cross their deadlines.
+
+**Weak points:** small process (~70 open incidents, 41–81 decisions per episode against hundreds in the
+other logs) and noisy Q (Loss_base intervals ± 50–70% on 16 seeds); five-week, completed-only extract
+(validation against the log is weaker); off-hours resolutions not modelled (median time to completion).
+
+Next (pending the user): Phase 7–8 (environment smoke test, Loss_base and N on 64 seeds, baselines), then
+training as for the other logs.
+
 ### Phase 10 — Distillation ⬜
 - **`distill_policy.py`:**
   - one decision tree per failure type (depth 3–5);

@@ -2,6 +2,7 @@
 ticket-days, sampled hourly over 50 days after onset), do-nothing vs zero-length twin.
 Run from Modules 2-3/RIMS_DRL-main with RIMS_LOG=incident."""
 import json
+import os
 import sys
 from multiprocessing import Pool
 
@@ -31,7 +32,7 @@ def run(a):
 
 
 if __name__ == '__main__':
-    n = 8
+    n = int(os.environ.get('N_SEEDS', 8))
     with Pool(4) as p:
         for sc in (sys.argv[1:] or ['D1_assignment_outage', 'D2_telephony_outage', 'D3_user_info_surge']):
             tw = p.map(run, [(sc, s, 0) for s in range(n)])

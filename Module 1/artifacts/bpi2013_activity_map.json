@@ -1,0 +1,73 @@
+{
+ "_doc": "Log-specific input for loan_model/mine_stage_model.py (schema: loan_model/STAGE_MODEL_SCHEMA.md). BPI Challenge 2013, Volvo IT incident management (incidents), feasibility check (2026-12-02). A case is an incident opened from 1 Apr 2012, from its first event to its first completion (Resolved / In Call). loan_model/prepare_bpi2013.py turns sub-status changes into stage-entry milestones (state:<stage>) and human status changes into work steps of the stage the incident was in before (Work <stage>), with estimated starts (start-time repair with calendar and simultaneous batches). 'Siebel' is the system. wait_other is a wait without workers.",
+ "log_name": "bpi2013",
+ "log_path": "Modules 2-3/RIMS_DRL-main/tmp_loan_training/bpi2013_events.parquet",
+ "source_log": "Event Logs/BPI_Challenge_2013_incidents.xes",
+ "timezone": "Europe/Stockholm",
+ "estimation_calendar": {
+  "hour_min": 6,
+  "_doc": "start of the working day for the start-time estimate: 5% quantile of the hour of human events (6:09 Stockholm time); the support teams work in several time zones (Sweden 32%, Poland 22%, India 13%, Brazil 10%, USA 7% of human events)"
+ },
+ "system_resources": [
+  "Siebel"
+ ],
+ "lifecycle": {
+  "open": [
+   "start"
+  ],
+  "close": [
+   "complete"
+  ]
+ },
+ "case_attributes": [],
+ "start_stage": "opened",
+ "stage_entry_milestones": {
+  "state:opened": "opened",
+  "state:queued": "queued",
+  "state:assigned": "assigned",
+  "state:in_progress": "in_progress",
+  "state:wait_user": "wait_user",
+  "state:wait_other": "wait_other",
+  "state:END_completed": "END_completed"
+ },
+ "end_stages": [
+  "END_completed"
+ ],
+ "first_end_stage_decides": true,
+ "stage_work_items": {
+  "opened": "Work opened",
+  "queued": "Work queued",
+  "assigned": "Work assigned",
+  "in_progress": "Work in_progress",
+  "wait_user": "Work wait_user",
+  "wait_other": "Work wait_other"
+ },
+ "optional_work_items": {},
+ "workerless_items": [
+  "Work opened",
+  "Work wait_other"
+ ],
+ "ignored_activities": [],
+ "case_flags": {},
+ "markers": {},
+ "timers": [],
+ "validation_overrides_file": "Modules 2-3/RIMS_DRL-main/tmp_loan_training/bpi2013_events_targets.json",
+ "visit_buckets": [
+  1,
+  2,
+  3
+ ],
+ "session_attach_tolerance_s": 60,
+ "min_worker_sessions": 3,
+ "deadline_quantile": 0.9,
+ "n_quantiles": 101,
+ "presence_window": [
+  "2012-04-01",
+  "2012-05-23"
+ ],
+ "_presence_window": "active_day_share over the weekdays of 1 Apr - 22 May 2012, where the incidents lie",
+ "mean_preserving_top_bin": true,
+ "_mean_preserving_top_bin": "as for the incident log: the top quantile bin keeps the log's own mean above p99",
+ "simulation_scale": 0.091,
+ "_simulation_scale": "top-3 pool as in the other logs (6 workers: Brecht, Cezary, Krzysztof, Marcin, Marika, Pawel); the simulator generates the share of the log's work steps these 6 did in the log (9.1%), so that each pool worker handles on average as many steps as in the log (same rule as the incident log)"
+}

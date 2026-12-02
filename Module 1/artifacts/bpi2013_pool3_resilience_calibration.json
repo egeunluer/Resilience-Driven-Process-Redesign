@@ -1,0 +1,47 @@
+{
+ "model": "bpi2013_stage_model.json",
+ "pool_k": 3,
+ "pool": [
+  "Brecht",
+  "Cezary",
+  "Krzysztof",
+  "Marcin",
+  "Marika",
+  "Pawel"
+ ],
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15
+ ],
+ "warmup_days": 60,
+ "measured_days_per_seed": 120,
+ "deadline_floor_s": 86400.0,
+ "deadlines_s": {
+  "opened": 86400.0,
+  "queued": 627065.6,
+  "in_progress": 698243.0,
+  "assigned": 1049902.0,
+  "wait_user": 1382427.6,
+  "wait_other": 1284597.6
+ },
+ "q_mean": 0.7807046006490388,
+ "q_daily_sd": 0.050458822386577985,
+ "q_daily_p1": 0.6548607032219224,
+ "baseline_loss_s_per_day": 18947.122503923038,
+ "baseline_delay_expiries_per_day": 0.0,
+ "loss_base_by_scenario": {}
+}

@@ -20,6 +20,9 @@ LOGS = {
     # incident management: top-3 pool as the other logs (2026-12-02), disruption config from Phase 5 on
     'incident': {'model': 'incident_stage_model.json', 'disruptions': 'incident_disruptions.json',
                  'calibration': 'incident_pool3_resilience_calibration.json'},
+    # BPI 2013 (Volvo IT incidents): feasibility check, top-3 pool
+    'bpi2013': {'model': 'bpi2013_stage_model.json', 'disruptions': 'bpi2013_disruptions.json',
+                'calibration': 'bpi2013_pool3_resilience_calibration.json'},
 }
 
 
