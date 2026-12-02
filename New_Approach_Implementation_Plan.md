@@ -1688,9 +1688,17 @@ pass, narrowly (script `incident_phase5_checks/delay_shift.py`).
   → wait_other 5%, → assigned 4%; wait_user → completed 43%, → in_progress 36%, → queued 15%.
 - Deadlines (p90 age at stage exit): queued 7.3 d, in_progress 8.1 d, assigned 12.2 d, wait_other 14.9 d,
   wait_user 16.0 d.
-- **Top-3 pool: 6 people (Brecht, Cezary, Krzysztof, Marcin, Marika, Pawel), 9.1% of the work steps →
-  scale 9.1%** (same rule as the incident log): ~19 incidents per day, ~70 open. The work is spread over
-  816 people, so the top-3 rule makes this a small process (Consulta ~90 open cases).
+- **Top-3 pool: 6 people (Brecht, Cezary, Krzysztof, Marcin, Marika, Pawel); scale 9.1%** (user,
+  2026-12-02): ~19 incidents per day, ~70 open. Rule for all logs: full volume unless the top-3 pool
+  cannot carry it; then reduce the volume until the pool's load is comparable to the other logs.
+  BPIC 2017 and BPI 2012 run at full volume (their top-3 pools did 28% / 48% of the logged work steps, so
+  they carry ~3.5× / ~2× their logged load; BPI 2012 utilisation 0.44); BPIC 2019 runs at 10% for speed
+  only (~53,000 open items; its pool then carries ~0.25× its logged load, utilisation 0.33). In BPI 2013
+  the work is spread over 816 people and the pool did only 9.1% of the work steps: at full volume it would
+  face ~11× its logged load (utilisation ~4.5, unbounded queues). At 9.1% each pool worker carries its
+  logged load and the utilisation is 0.41, as in BPI 2012 (0.44) and close to BPIC 2019 (0.33). A 19%
+  scale (twice the volume) was considered and not used: utilisation ~0.85, busier than any other log.
+  Consequence: a small process (Consulta ~90 open cases).
 
 **Validation** (`validate_loan_model.py --pool-k 3`, 3 seeds × 240 d): time to completion p90 12.4 vs
 12.8 d, p75 5.0 vs 5.1 d, median 0.34 vs 0.17 d (the off-hours effect of the incident log, calendar
@@ -1725,8 +1733,36 @@ cross their deadlines.
 other logs) and noisy Q (Loss_base intervals ± 50–70% on 16 seeds); five-week, completed-only extract
 (validation against the log is weaker); off-hours resolutions not modelled (median time to completion).
 
-Next (pending the user): Phase 7–8 (environment smoke test, Loss_base and N on 64 seeds, baselines), then
-training as for the other logs.
+**Phase 8 calibration (2026-12-02).** `RIMS_LOG=bpi2013 calibrate_loan_resilience.py --pool-k 3 --scenarios
+--seeds 0..63` (76 s; `tmp_loan_training/bpi2013_calibration_scenarios_64.log`): own Loss_base per shock,
+as for BPIC 2017 / BPIC 2019 (all three clearly positive, of similar size): D1 0.286 Q-days (sd 0.298,
+N 71), D2 0.131 (sd 0.165, N 35), D3 0.218 (sd 0.342, N 37); Loss_normal 10.82 Q-days per 50 d.
+
+**Phase 7 (environment), 2026-12-02.** `LoanEnv` runs unchanged in structure: 6 smoke episodes with random
+masked actions (twin on, β = 0.5) took ~1.5 s each including the twin (BPIC 2017 ~12 s), 44–132 decisions.
+One observation fixed without changing the other logs: the Q features are `(Q − 0.85) / 0.15`, built for
+Q ≈ 0.82–0.90; BPI 2013 runs at Q ≈ 0.78 (p1 0.65) and clipped at −1. The centre is now per log
+(disruption config `observation.q_center`, default 0.85; BPI 2013 0.78): `q` mean +0.07 (−0.58..+0.65),
+`rolling_q` −0.02, never clipped. `open_cases_scale` 200 (~70 open incidents): mean 0.39.
+
+**Phase 8 baselines** (64 episodes per shock, seeds 200–263, `tmp_loan_training/bpi2013_bench_baselines_s200x64.*`),
+objective (lower is better, do-nothing = 1):
+
+| Policy | D1 | D2 | D3 | Overall | vs do-nothing |
+|---|---|---|---|---|---|
+| do-nothing | 1.000 | 1.000 | 1.000 | 1.000 | — |
+| always retry | 1.000 | 1.000 | 0.548 | 0.849 | −0.151 ± 0.103 |
+| always reassign | 1.000 | 1.000 | 0.243 | 0.748 | −0.252 ± 0.105 |
+| always substitute | 0.498 | 0.597 | 1.000 | 0.698 | −0.302 ± 0.109 |
+| always escalate | 0.845 | 0.558 | 0.528 | 0.644 | −0.356 ± 0.148 |
+| greedy | 0.726 | 0.822 | 0.763 | 0.770 | −0.230 ± 0.075 |
+| **rule (urgent < 7 d)** | **0.167** | **0.146** | **−0.055** | **0.086** | **−0.914 ± 0.155** |
+
+- The rule is by far the strongest baseline in every shock (overall 0.086); every always-x baseline helps
+  (0.64–0.85), but far less. Unlike the incident log, every action reduces the harm.
+- Decisions per episode 46–51 (loan logs 225–595), so the agent learns from few decisions per episode.
+
+Next (pending the user): Phase 9, training (three seeds, 100k steps, as for BPIC 2017 / BPIC 2019).
 
 ### Phase 10 — Distillation ⬜
 - **`distill_policy.py`:**

@@ -127,6 +127,8 @@ class LoanEnv(Env):
         # observation scales per log (disruption config "observation"); defaults = the
         # loan logs' values, so their observations are unchanged
         self.open_scale = self.cfg.get('observation', {}).get('open_cases_scale', 4000)
+        # Q feature: (Q - centre) / 0.15; BPI 2013 runs at Q ~0.78 and would clip at -1
+        self.q_center = self.cfg.get('observation', {}).get('q_center', 0.85)
         pt = self.sm.m.get('payment_terms')
         self.due_grace = pt['grace_s'] if pt else 0.0
         self.action_space = spaces.Discrete(len(self.actions))
@@ -349,8 +351,8 @@ class LoanEnv(Env):
             min(1.0, len(tr.hits) / 500),
             float((slacks < 2 * DAY).sum()) / n_blk if len(slacks) else 0.0,
             float(((slacks >= 2 * DAY) & (slacks < 7 * DAY)).sum()) / n_blk if len(slacks) else 0.0,
-            (tr.q - 0.85) / 0.15,                       # Q in [0.7, 1] -> [-1, 1] (normal ~0.90)
-            (tr.rolling_q(now) - 0.85) / 0.15,
+            (tr.q - self.q_center) / 0.15,              # Q in [0.7, 1] -> [-1, 1] (normal ~0.90)
+            (tr.rolling_q(now) - self.q_center) / 0.15,
             min(1.0, tr.open / self.open_scale),
             # demand: arrivals of the last 24 h against 3x a normal day; work waiting for a worker
             min(1.0, sum(n for _, n in sim.arrival_log) / (3 * self.normal_daily_arrivals)),

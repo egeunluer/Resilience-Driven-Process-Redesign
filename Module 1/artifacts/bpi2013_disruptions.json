@@ -7,7 +7,8 @@
  },
  "observation": {
   "open_cases_scale": 200,
-  "_doc": "divisor of the open-cases feature (~70 open incidents at the 9.1% scale)"
+  "q_center": 0.78,
+  "_doc": "divisor of the open-cases feature (~70 open incidents at the 9.1% scale); Q feature centred on 0.78 (normal Q of this log; default 0.85) so that Q in [0.63, 0.93] maps to [-1, 1]"
  },
  "sla_alert": {
   "_doc": "as in the other logs",

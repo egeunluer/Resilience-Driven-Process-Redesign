@@ -69,5 +69,5 @@
  "mean_preserving_top_bin": true,
  "_mean_preserving_top_bin": "as for the incident log: the top quantile bin keeps the log's own mean above p99",
  "simulation_scale": 0.091,
- "_simulation_scale": "top-3 pool as in the other logs (6 workers: Brecht, Cezary, Krzysztof, Marcin, Marika, Pawel); the simulator generates the share of the log's work steps these 6 did in the log (9.1%), so that each pool worker handles on average as many steps as in the log (same rule as the incident log)"
+ "_simulation_scale": "top-3 pool as in the other logs (6 workers: Brecht, Cezary, Krzysztof, Marcin, Marika, Pawel). Rule for all logs: full volume unless the top-3 pool cannot carry it, then reduce until the pool's load is comparable to the other logs. Here the pool did 9.1% of the logged work steps (full volume ~11x its load, utilisation ~4.5); at 9.1% each pool worker carries its logged load, utilisation 0.41 (BPI 2012 0.44 at full volume, BPIC 2019 0.33). User, 2026-12-02; New_Approach_Implementation_Plan.md, fifth log"
 }

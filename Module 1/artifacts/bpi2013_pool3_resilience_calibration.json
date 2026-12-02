@@ -43,5 +43,59 @@
  "q_daily_p1": 0.6548607032219224,
  "baseline_loss_s_per_day": 18947.122503923038,
  "baseline_delay_expiries_per_day": 0.0,
- "loss_base_by_scenario": {}
+ "loss_base_by_scenario": {
+  "D1_assignment_outage:2": {
+   "loss_base": 24678.486546161843,
+   "loss_sd": 25756.01771221189,
+   "loss_normal": 934507.9293800325,
+   "loss_normal_sd": 83850.08808864918,
+   "n_decisions": 70.671875,
+   "n_seeds": 64,
+   "time_to_recover_d": 6.733072916666667
+  },
+  "D2_telephony_outage:2": {
+   "loss_base": 11339.14838474688,
+   "loss_sd": 14219.075836582548,
+   "loss_normal": 934507.9293800325,
+   "loss_normal_sd": 83850.08808864918,
+   "n_decisions": 35.34375,
+   "n_seeds": 64,
+   "time_to_recover_d": 5.275390625
+  },
+  "D3_user_info_surge:2": {
+   "loss_base": 18868.665970791295,
+   "loss_sd": 29527.68802883534,
+   "loss_normal": 934507.9293800325,
+   "loss_normal_sd": 83850.08808864918,
+   "n_decisions": 36.890625,
+   "n_seeds": 64,
+   "time_to_recover_d": 4.378255208333334
+  },
+  "D1_assignment_outage:2:cycle": {
+   "loss_base": 24678.486546161843,
+   "loss_normal": 934507.9293800325,
+   "n_decisions": 70.671875,
+   "cells": [
+    "D1_assignment_outage:2"
+   ]
+  },
+  "D2_telephony_outage:2:cycle": {
+   "loss_base": 11339.14838474688,
+   "loss_normal": 934507.9293800325,
+   "n_decisions": 35.34375,
+   "cells": [
+    "D2_telephony_outage:2"
+   ]
+  },
+  "D3_user_info_surge:2:cycle": {
+   "loss_base": 18868.665970791295,
+   "loss_normal": 934507.9293800325,
+   "n_decisions": 36.890625,
+   "cells": [
+    "D3_user_info_surge:2"
+   ]
+  }
+ },
+ "loss_base_common": false,
+ "loss_base_definition": "Loss = integral of (1 - Q) dt in seconds; loss_base: mean extra Loss of the do-nothing episode over its undisrupted twin (same seed, zero-length disruption); loss_normal: the twin's mean Loss; n_decisions per episode; seeds 0-63, warm-up/horizon of loan_model.episode"
 }
