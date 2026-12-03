@@ -474,6 +474,68 @@ Actions per episode:
 - **Agent selected across runs by evaluation score:** seed 2 (0.384). Its benchmark (0.360) is the best of the three.
 - Results: `tmp_loan_training/bpic2019_bench_seeds12_s200x64.json/.log`.
 
+### Escalation shadow price (measured 2026-12-03, not yet used)
+
+Measured under the seed 2 agent, 32 seeds (300–331): D1 +0.105 (95% −1.50..+2.32), **D2 +4.06 (+2.77..+5.59)**, D3 −7.93 (−58.1..+0.93). The agent hardly escalates in D1 and D3 (0.1 escalations forgone per episode), so only D2 is measurable; stored as D1 0, D2 4.06, D3 0. In D2 the price is about 13× the escalation cost κ (0.30): the backup team for invoice recording is a bottleneck, and the agent escalates 18.4 times per episode there. All three agents above were trained without a price.
+
+---
+
+## 4. BPI 2013 (Volvo IT incidents): per-case recovery agent, seed 0
+
+Worse than the rule, which is very strong in this log; the escalation shadow price halves the gap.
+
+| | |
+|---|---|
+| Event log | BPI Challenge 2013 (incidents), opened 1 Apr – 6 May 2012, top-3 worker pool (6 people), 9.1% volume scale (pool load as in BPI 2012) |
+| Shock types | D1 assignment outage (queued → in progress), D2 telephony outage on user contact, D3 missing-information surge (in progress → wait for user × 1.5); level 2, 72–120 h, same as entries 1–3 |
+| Episodes | warm-up 60 d, horizon 50 d; ~70 open incidents, 35–71 decisions per episode |
+| Calibration | own Loss_base per shock type (64 seeds): D1 0.286, D2 0.131, D3 0.218 Q-days |
+| Runs | `bpi2013_loan_ppo_w1_s0_case_b0.5_noprice_100k/` (no price, 105k steps), `bpi2013_loan_ppo_w1_s0_case_b0.5_price_70k/` (price D1 0.203, D2 0.620, D3 0.991; 74k steps) |
+| Model | `model_final.zip` (the 24-episode evaluation cannot rank checkpoints in this log, see below) |
+| Training | from scratch, training seed 0, learning rate 3·10⁻⁴, entropy 0.01, 6 environments, β = 0.5, twin on |
+| Benchmark | 64 episodes per shock type, seeds 200–263, deterministic policy |
+| Date | 2026-12-02/03 |
+
+### Objective per shock type
+
+| Policy | D1 | D2 | D3 | Overall |
+|---|---|---|---|---|
+| do-nothing | 1.000 | 1.000 | 1.000 | 1.000 |
+| always retry | 1.000 | 1.000 | 0.548 | 0.849 |
+| always reassign | 1.000 | 1.000 | 0.243 | 0.748 |
+| always substitute | 0.498 | 0.597 | 1.000 | 0.698 |
+| always escalate | 0.845 | 0.558 | 0.528 | 0.644 |
+| greedy | 0.726 | 0.822 | 0.763 | 0.770 |
+| **rule (urgent < 7 d)** | **0.167** | **0.146** | **−0.055** | **0.086** |
+| agent, no price (final) | 0.540 | 0.475 | 0.257 | 0.424 |
+| agent, with price (final) | 0.408 | 0.276 | 0.030 | 0.238 |
+
+### Agent minus the rule (same episodes; negative = agent better)
+
+| | D1 | D2 | D3 | Overall |
+|---|---|---|---|---|
+| no price | **+0.368 ± 0.100** | **+0.332 ± 0.209** | **+0.312 ± 0.242** | **+0.337 ± 0.111** |
+| with price | **+0.241 ± 0.081** | +0.130 ± 0.173 | +0.085 ± 0.328 | **+0.152 ± 0.126** |
+| with price − no price | **−0.132 ± 0.057** | **−0.198 ± 0.095** | −0.227 ± 0.314 | **−0.186 ± 0.111** |
+
+(No-price figures above for the best checkpoint, 92k, which equals the final model within 0.001 overall.)
+
+### Action mix per episode
+
+| Shock | Rule | Agent, no price | Agent, with price |
+|---|---|---|---|
+| D1 | do-nothing 29.9, escalate 21.2, substitute 19.5 | substitute 54.4, escalate 31.9, do-nothing 2.0 | substitute 72.2, escalate 12.2, do-nothing 0.5 |
+| D2 | do-nothing 20.2, escalate 6.9, substitute 1.7 | escalate 20.7, do-nothing 8.4, substitute 4.4 | do-nothing 15.1, escalate 14.1, substitute 2.8 |
+| D3 | retry 23.0, escalate 13.3, reassign 6.6 | escalate 25.1, reassign 20.8 | reassign 39.2, escalate 4.3 |
+
+### Notes
+- **Why the rule is so strong.** It leaves the incidents with large slack alone and acts only on the few close to their deadline, with the cheapest fitting action (retry in the surge). With 35–71 decisions per episode, every action weighs heavily in the cost ratio. The agent without a price acts on almost everything (cost ratio 0.260 vs 0.126) and still removes less Loss (Loss ratio 0.163 vs −0.040).
+- **Fair comparison.** Both get the same decision points: the SLA alert is part of the simulator, and the rule received none (it handles urgent cases at once; the others never reach 48 h of slack within the outage), the agent 1.9–2.2 per episode.
+- **The evaluation cannot rank checkpoints here.** Per-episode sd of the objective ≈ 1.2, so 24 evaluation episodes give ±0.48 (evaluation score 0.151 vs benchmark 0.423 for the same agent). All checkpoints of the unpriced run are equal on the benchmark (0.414–0.434); the priced run improved from 31k (0.319) to 61k (0.222), then stayed flat (final 0.238).
+- **The shadow price works where escalations were the problem** (D2, D3: no longer significantly worse than the rule; D3 escalations 25.1 → 4.3). D1 stays significantly worse: the agent substitutes nearly every incident instead of waiting, and substitute carries no price.
+- Shadow price measured under the unpriced final model, 64 seeds (300–363): D1 +0.203 (95% −0.011..+0.426), D2 +0.620 (+0.096..+1.220), D3 +0.991 (−0.038..+2.079); point estimates used, as in entry 1.
+- Results: `tmp_loan_training/bpi2013_bench_seed0_s200x64.*`, `bpi2013_bench_ckpts_s200x64.*`, `bpi2013_bench_eval_s1000x8.*`, `bpi2013_bench_price_s200x64.*`, `bpi2013_bench_baselines_s200x64.*`, `bpi2013_shadow_price_64.log`.
+
 ---
 
 ## Comparison across the three logs

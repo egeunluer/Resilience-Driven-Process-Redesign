@@ -1353,6 +1353,13 @@ objective (lower is better, do-nothing = 1):
   ≈ 1 ± 0.04, so the overall score is mostly D1's noise. (In BPI 2012 the common base was needed because
   the small shocks' own scores blew up, down to −2.6; here they do not.)
 
+**Escalation shadow price, measured afterwards (2026-12-03).** BPIC 2019 had been trained without a price
+(inherited from BPI 2012's setup, never measured). Measured with `measure_shadow_price.py --seeds 32`
+(seeds 300–331) under the seed 2 agent (`bpic2019_loan_ppo_w1_s2_case_b0.5_noprice_100k/best_model.zip`):
+D1 +0.105 (95% −1.50..+2.32; only 0.1 escalations forgone per episode, the agent hardly escalates:
+unmeasurable), **D2 +4.06 (+2.77..+5.59)**, D3 −7.93 (−58.1..+0.93; 0.1 forgone per episode). Stored in
+the calibration file as D1 0, D2 4.06, D3 0 (user). Not used for training yet.
+
 #### Fourth log: incident management (ServiceNow), dropped after Phase 5 (2026-12-02)
 
 Source: `Event Logs/incident_event_log.csv`, the UCI "Incident management process enriched event log"
@@ -1762,7 +1769,47 @@ objective (lower is better, do-nothing = 1):
   (0.64–0.85), but far less. Unlike the incident log, every action reduces the harm.
 - Decisions per episode 46–51 (loan logs 225–595), so the agent learns from few decisions per episode.
 
-Next (pending the user): Phase 9, training (three seeds, 100k steps, as for BPIC 2017 / BPIC 2019).
+**Phase 9 (training), 2026-12-02/03.**
+- *Seed 0 without a price* (`bpi2013_loan_ppo_w1_s0_case_b0.5_noprice_100k`, 105k steps, 50 min). Evaluation
+  0.153 (31k), 0.173 (62k), 0.151 (93k). Benchmark (64 episodes per shock, best checkpoint 92k): overall
+  0.423, **significantly worse than the rule in every shock** (D1 +0.368 ± 0.100, D2 +0.332 ± 0.209, D3
+  +0.312 ± 0.242, overall +0.337 ± 0.111), far better than do-nothing (−0.577 ± 0.169). Loss ratio 0.163 vs
+  the rule's −0.040, cost ratio 0.260 vs 0.126: it acts on almost every incident (D1 do-nothing 2.0 of 88)
+  and escalates 1.5–3× as often as the rule (D1 31.9 vs 21.2, D2 20.7 vs 6.9, D3 25.1 vs 13.3), never retries
+  in D3 (rule: retry 23.0).
+- *The evaluation cannot rank checkpoints in this log.* The objective varies by sd ≈ 1.2 per episode (rule
+  1.1), so 24 evaluation episodes give a 95% interval of ±0.48: on 8 evaluation seeds per shock with the
+  benchmark's computation the agent scores 0.695 and the rule 0.299 (benchmark 0.423 / 0.086). Paired
+  differences on 64 episodes stay usable (±0.10–0.11). All checkpoints are equal on the benchmark (31k
+  0.414, 61k 0.434, 92k 0.423, final 0.424; D3 identical, 0.257): the policy settled by 31k. For BPI 2013
+  the final model is used, as for BPIC 2017.
+- *Why the rule is so strong here.* The rule (slack < 7 d: escalate / substitute in an outage, escalate /
+  reassign in the surge; otherwise wait, or retry in the surge) leaves the incidents with large slack
+  alone and acts only on the few close to their deadline, with the cheapest fitting action. With 35–71
+  decisions per episode each action weighs heavily in the cost ratio (Σκ / N), so restraint pays. Both
+  policies get the same decision points: the SLA alert (second decision at 48 h slack) is part of the
+  simulator, and the rule received none (it acts on the urgent cases at once; the cases it leaves have too
+  much slack to reach 48 h within the outage), the agent 1.9–2.2 per episode.
+- *Shadow price* (`measure_shadow_price.py --seeds 64`, seeds 300–363, under the unpriced final model): D1
+  +0.203 (95% −0.011..+0.426), **D2 +0.620 (+0.096..+1.220)**, D3 +0.991 (−0.038..+2.079); stored as
+  point estimates (option A, user, as BPIC 2017).
+- *Seed 0 with the price* (`bpi2013_loan_ppo_w1_s0_case_b0.5_price_70k`, 74k steps, 40 min; 70k chosen by
+  the user since training had settled by ~30k). Evaluation 0.097 (31k), 0.041 (62k). Benchmark:
+
+  | | Rule | Without price (final) | With price (final) | Price − no price | Price − rule |
+  |---|---|---|---|---|---|
+  | D1 | 0.167 | 0.540 | 0.408 | **−0.132 ± 0.057** | **+0.241 ± 0.081** |
+  | D2 | 0.146 | 0.475 | 0.276 | **−0.198 ± 0.095** | +0.130 ± 0.173 |
+  | D3 | −0.055 | 0.257 | 0.030 | −0.227 ± 0.314 | +0.085 ± 0.328 |
+  | Overall | 0.086 | 0.424 | 0.238 | **−0.186 ± 0.111** | **+0.152 ± 0.126** |
+
+  Checkpoints: 31k 0.319, 61k 0.222, final 0.238 (improved from 31k to 61k, mostly in D2, then flat). The
+  price halves the gap to the rule; D2 and D3 are no longer significantly worse (D3 escalations 25.1 → 4.3
+  per episode, reassign instead), D1 stays significantly worse: its price is small and the agent now
+  substitutes nearly every incident (72.2 per episode, do-nothing 0.5; rule waits on 29.9), and substitute
+  carries no price. Loss ratio 0.043, cost ratio 0.195.
+
+Next (pending the user): seeds 1 and 2 with the price, as for the other logs.
 
 ### Phase 10 — Distillation ⬜
 - **`distill_policy.py`:**

@@ -97,5 +97,11 @@
   }
  },
  "loss_base_common": false,
- "loss_base_definition": "Loss = integral of (1 - Q) dt in seconds; loss_base: mean extra Loss of the do-nothing episode over its undisrupted twin (same seed, zero-length disruption); loss_normal: the twin's mean Loss; n_decisions per episode; seeds 0-63, warm-up/horizon of loan_model.episode"
+ "loss_base_definition": "Loss = integral of (1 - Q) dt in seconds; loss_base: mean extra Loss of the do-nothing episode over its undisrupted twin (same seed, zero-length disruption); loss_normal: the twin's mean Loss; n_decisions per episode; seeds 0-63, warm-up/horizon of loan_model.episode",
+ "escalation_shadow_price": {
+  "assignment_outage": 0.2029,
+  "telephony_outage": 0.6198,
+  "user_info_missing": 0.991
+ },
+ "escalation_shadow_price_definition": "per escalation, per-decision reward units: extra Loss of the process per escalation forgone when the backup team shrinks from 2 to 1 workers per step, under tmp_loan_training/bpi2013_loan_ppo_w1_s0_case_b0.5_noprice_100k/model_final.zip (trained without a price), seeds 300-363 (measure_shadow_price.py --seeds 64). Point estimates (option A, user 2026-12-02, as BPIC 2017): D1 0.203 (95% -0.011..0.426), D2 0.620 (0.096..1.220), D3 0.991 (-0.038..2.079)."
 }

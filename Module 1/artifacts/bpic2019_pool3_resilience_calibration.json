@@ -101,5 +101,11 @@
   }
  },
  "loss_base_common": false,
- "loss_base_definition": "Loss = integral of (1 - Q) dt in seconds; loss_base: mean extra Loss of the do-nothing episode over its undisrupted twin (same seed, zero-length disruption); loss_normal: the twin's mean Loss; n_decisions per episode; seeds 0-63, warm-up/horizon of loan_model.episode"
+ "loss_base_definition": "Loss = integral of (1 - Q) dt in seconds; loss_base: mean extra Loss of the do-nothing episode over its undisrupted twin (same seed, zero-length disruption); loss_normal: the twin's mean Loss; n_decisions per episode; seeds 0-63, warm-up/horizon of loan_model.episode",
+ "escalation_shadow_price": {
+  "payment_run_outage": 0.0,
+  "vendor_channel_outage": 4.064,
+  "invoice_mismatch": 0.0
+ },
+ "escalation_shadow_price_definition": "per escalation, per-decision reward units: extra Loss of the process per escalation forgone when the backup team shrinks from 2 to 1 workers per step, under tmp_loan_training/bpic2019_loan_ppo_w1_s2_case_b0.5_noprice_100k/best_model.zip (trained without a price), seeds 300-331 (measure_shadow_price.py --seeds 32). Measured: D1 +0.105 (95% -1.497..+2.321, 0.1 escalations forgone per episode: unmeasurable, set to 0), D2 +4.064 (+2.772..+5.593), D3 -7.932 (-58.1..+0.93, negative: set to 0). User, 2026-12-03."
 }
