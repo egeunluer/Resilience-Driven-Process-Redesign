@@ -179,11 +179,24 @@ def tree_rules(tt, units, stats=None):
     t = tt.clf.tree_
     classes = tt.clf.classes_
     rules = []
+    leaf_action = lambda node: units.actions[int(classes[int(np.argmax(t.value[node][0]))])]
+
+    def acts(node):
+        if t.children_left[node] == -1:
+            return {leaf_action(node)}
+        return acts(t.children_left[node]) | acts(t.children_right[node])
+
+    def leaves(node):
+        if t.children_left[node] == -1:
+            return [int(node)]
+        return leaves(t.children_left[node]) + leaves(t.children_right[node])
 
     def walk(node, conds):
-        if t.children_left[node] == -1:
-            a = units.actions[int(classes[int(np.argmax(t.value[node][0]))])]
-            rules.append({'conds': dict(conds), 'action': a, 'leaf': int(node)})
+        # a subtree whose leaves all give the same action is one rule (CART splits that
+        # only purify the class shares are dropped; the decisions are unchanged)
+        a = acts(node)
+        if len(a) == 1:
+            rules.append({'conds': dict(conds), 'action': a.pop(), 'leaf': leaves(node)})
             return
         f = tt.feats[t.feature[node]]
         thr = float(t.threshold[node])

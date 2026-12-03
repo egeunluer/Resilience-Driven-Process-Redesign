@@ -92,6 +92,9 @@ class TableTree:
         return 1 if self.clf is None else int(self.clf.get_n_leaves())
 
 
+TableTree.__module__ = 'distill_viper'      # pickles load from any entry point, not only __main__
+
+
 def weights(df, actions):
     """VIPER's l~(s): max - min log-probability over the valid actions."""
     lp = df[[f'logp_{a}' for a in actions]].to_numpy(float)
@@ -322,6 +325,8 @@ class Distiller:
         w = weights(r0, self.actions)
         rep = {}
         fts = [f for f in self.ftypes if (r0['ftype'] == f).any()]
+        # only tables that get a tree are judged (fewer records: a single-rule table)
+        judged = [f for f in fts if (r0['ftype'] == f).sum() >= MIN_RECORDS]
         fig, axes = plt.subplots(1, len(fts), figsize=(4 * len(fts), 3), squeeze=False)
         for ax, ft in zip(axes[0], fts):
             x = np.sort(w[(r0['ftype'] == ft).to_numpy()])[::-1]
@@ -329,7 +334,8 @@ class Distiller:
             top = float(x[:k].sum() / x.sum()) if x.sum() > 0 else 0.0
             rep[ft] = {'decisions': int(len(x)), 'zero_weight_share': float((x == 0).mean()),
                        **{f'p{q}': float(np.percentile(x, q)) for q in (50, 90, 95, 99)}, 'max': float(x.max()),
-                       'top1pct_weight_share': top, 'long_tail': top > LONG_TAIL[1]}
+                       'top1pct_weight_share': top, 'judged': ft in judged,
+                       'long_tail': ft in judged and top > LONG_TAIL[1]}
             pos = x[x > 0]
             if len(pos):
                 ax.hist(pos, bins=np.logspace(np.log10(pos.min()), np.log10(pos.max() + 1e-9), 40))
@@ -339,7 +345,8 @@ class Distiller:
         fig.tight_layout()
         fig.savefig(self.path('weights_round0.png'), dpi=120)
         rep['_verdict'] = {'long_tail': any(v['long_tail'] for v in rep.values()),
-                           'rule': f'top {LONG_TAIL[0]:.0%} of decisions carry > {LONG_TAIL[1]:.0%} of the weight'}
+                           'rule': f'top {LONG_TAIL[0]:.0%} of decisions carry > {LONG_TAIL[1]:.0%} of the weight '
+                                   f'(tables with at least {MIN_RECORDS} round-0 decisions)'}
         self.dump(rep, self.path('weights_round0.json'))
         return rep
 
@@ -377,7 +384,7 @@ class Distiller:
                        'rollout_violation_rate': float(new['violation'].mean()) if len(new) else 0.0,
                        'episodes': R}, ev)
             print(f'{self.log} K={K} cap={cap} round {r}: objective {np.mean([x["objective"] for x in R]):.3f} '
-                  f'(24 evaluation episodes), rules {sum(t.n_rules for t in trees.values())}', flush=True)
+                  f'({len(R)} evaluation episodes), rules {sum(t.n_rules for t in trees.values())}', flush=True)
         return self.final(K, cap)
 
     def final(self, K, cap):
@@ -488,7 +495,7 @@ class Distiller:
             leaf = tt.clf.apply(X[:, tt.idx]) if tt.clf is not None else np.zeros(len(X), int)
             notes = []
             for r in rules:
-                inl = leaf == r['leaf']
+                inl = np.isin(leaf, r['leaf'])
                 a = self.actions.index(r['action'])
                 agree = float(ww[inl][y[inl] == a].sum() / ww[inl].sum()) if ww[inl].sum() > 0 else float('nan')
                 notes.append(f'{inl.mean():.1%} of decisions; agrees with the agent on {agree:.0%} (weighted)')
@@ -588,10 +595,10 @@ def smoke(log):
         ref = next(r for r in json.load(open(os.path.join(RUNS, BENCH[log]['baselines'][0])))
                    if r['policy'] == 'do_nothing' and r['seed'] == 200 and r['scenario'].startswith(D.cells[0][0]))
         (mine, _), = D.run(D.jobs('do_nothing', [200])[:1])
-        pairing = {'benchmark_loss': ref['loss'], 'ours': mine['loss'], 'equal': mine['loss'] == ref['loss']}
+        pairing = {'benchmark_loss': ref['loss'], 'ours': mine['loss'], 'equal': bool(mine['loss'] == ref['loss'])}
         # the delivered DMN file plays exactly like the trees in the simulator
         (rd, _), (rt, _) = D.run(D.jobs('dmn', [200], keep=False, dmn=exp['dmn'])[:1] + D.jobs('tree', [200], trees, keep=False)[:1])
-        dmn_play = {'dmn_loss': rd['loss'], 'tree_loss': rt['loss'], 'equal': rd['loss'] == rt['loss']}
+        dmn_play = {'dmn_loss': rd['loss'], 'tree_loss': rt['loss'], 'equal': bool(rd['loss'] == rt['loss'])}
     finally:
         D.close()
     by = {}
