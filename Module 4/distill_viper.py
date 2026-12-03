@@ -92,8 +92,6 @@ class TableTree:
         return 1 if self.clf is None else int(self.clf.get_n_leaves())
 
 
-TableTree.__module__ = 'distill_viper'      # pickles load from any entry point, not only __main__
-
 
 def weights(df, actions):
     """VIPER's l~(s): max - min log-probability over the valid actions."""
@@ -643,4 +641,6 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    # run through the importable module, so the pickled trees refer to distill_viper.TableTree
+    import distill_viper
+    distill_viper.main()
