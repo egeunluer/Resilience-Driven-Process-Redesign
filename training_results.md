@@ -474,9 +474,25 @@ Actions per episode:
 - **Agent selected across runs by evaluation score:** seed 2 (0.384). Its benchmark (0.360) is the best of the three.
 - Results: `tmp_loan_training/bpic2019_bench_seeds12_s200x64.json/.log`.
 
-### Escalation shadow price (measured 2026-12-03, not yet used)
+### Escalation shadow price (measured and tested 2026-12-03)
 
 Measured under the seed 2 agent, 32 seeds (300–331): D1 +0.105 (95% −1.50..+2.32), **D2 +4.06 (+2.77..+5.59)**, D3 −7.93 (−58.1..+0.93). The agent hardly escalates in D1 and D3 (0.1 escalations forgone per episode), so only D2 is measurable; stored as D1 0, D2 4.06, D3 0. In D2 the price is about 13× the escalation cost κ (0.30): the backup team for invoice recording is a bottleneck, and the agent escalates 18.4 times per episode there. All three agents above were trained without a price.
+
+**Seed 0 retrained with the price** (`bpic2019_loan_ppo_w1_s0_case_b0.5_price_70k/`, 70k steps, `RIMS_SHADOW=1`, otherwise the setup of seed 0; evaluation 0.447 at 31k, **0.415 at 61k** (best, benchmarked), against 0.404 / 0.416 / 0.410 for the unpriced seed 0). 64-episode benchmark, same episodes; difference priced − comparator with 95% CI, negative = priced better:
+
+| Shock | Priced | vs rule | vs always-reassign | vs unpriced seed 0 | vs seed 2 | vs mean of 3 (unpriced) |
+|---|---|---|---|---|---|---|
+| D1 | 0.013 | **+0.027 ± 0.007** | — | **−0.004 ± 0.002** | **+0.021 ± 0.006** | **+0.014 ± 0.004** |
+| D2 | 0.480 | +0.001 ± 0.033 | — | +0.006 ± 0.036 | +0.016 ± 0.031 | +0.011 ± 0.030 |
+| D3 | 0.605 | **−0.700 ± 0.087** | **−0.096 ± 0.039** | −0.006 ± 0.038 | −0.019 ± 0.026 | **−0.042 ± 0.028** |
+| Overall | 0.366 | **−0.224 ± 0.057** | — | −0.001 ± 0.017 | +0.006 ± 0.014 | −0.006 ± 0.014 |
+
+Actions per episode in D2: escalate 11.1 (unpriced seed 0: 19.5, seed 2: 18.4), substitute 12.7 (10.8), do-nothing 184.5 (178.4); action cost 5.9 (8.0).
+
+- **The price changes behaviour but not the result.** The agent escalates about 40% less in D2, as the price asks, but the D2 objective does not move (+0.006 ± 0.036 against the unpriced seed 0): the freed backup capacity is not worth anything in this objective. D1 and D3 carry no price and stay within noise of the unpriced seed 0 (D1 differs by 0.004, the priced agent leaves 3.3 items per episode for the next payment run).
+- **Verdict against the baselines unchanged:** overall and D3 significantly better than the rule (and D3 than always-reassign), D2 equal to the rule, D1 slightly but significantly worse.
+- **The price is neutral for BPIC 2019**, unlike BPI 2013 (entry 4), where it reduced the gap to the rule from +0.337 to +0.152. The reported BPIC 2019 agents stay the unpriced ones (seed 2 selected); the priced run is kept as a check.
+- Results: `tmp_loan_training/bpic2019_bench_price_s200x64.json/.log`.
 
 ---
 
