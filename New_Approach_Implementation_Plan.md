@@ -17,7 +17,7 @@ White-box resilience engine on the original BPIC2017 log. Design rationale:
 | 7 | Environment | ✅ per-case reward, do-nothing twin, shadow price |
 | 8 | Calibration and baselines | ✅ BPIC2017; BPI2012 (common Loss_base) |
 | 9 | Training | 🔄 BPIC2017 model 1 done (training_results.md); BPI2012 in progress |
-| 10 | Distillation to BPMN + DMN | ⬜ |
+| 10 | Distillation to BPMN + DMN (Module 4, VIPER) | ⬜ planned 2026-12-03 |
 | 11 | Experiments | ⬜ |
 
 ---
@@ -1811,11 +1811,161 @@ objective (lower is better, do-nothing = 1):
 
 Next (pending the user): seeds 1 and 2 with the price, as for the other logs.
 
-### Phase 10 — Distillation ⬜
-- **`distill_policy.py`:**
-  - one decision tree per failure type (depth 3–5);
-  - fidelity, and performance when the tree itself is the policy;
-  - DMN 1.3 XML export plus a BPMN fragment.
+### Phase 10 — Distillation (Module 4) ⬜
+
+Method: **VIPER** (Bastani, Pu, Solar-Lezama, *Verifiable Reinforcement Learning via Policy
+Extraction*, NeurIPS 2018; `Module 4/docs/Bastani et al 2019 copy.pdf`), adapted as below.
+Decided with the user on 2026-12-03: one agent per log, verification checks included. BPI 2013 was
+given up on the same day and is not distilled.
+
+**Why VIPER and not plain imitation.** Copying the agent's decisions with a decision tree (behaviour
+cloning, or DAgger) treats every decision as equally important. In our process most decisions are
+uncritical (waiting or acting leads to about the same result), and a few are critical (escalating a
+case close to its deadline while a backup worker is free; paying by hand or waiting for the next
+payment run). VIPER weights each decision by how much a wrong action would cost there, so a small
+tree spends its few rules on the critical decisions. It also rolls out the tree itself, so the tree
+learns the states its own choices lead to (the agent never visits them). The paper's guarantee: the
+tree's cost is within T·ε of the agent's (DAgger: T²); its trees are about 10× smaller than DAgger's
+for the same reward.
+
+#### 10.1 Oracle (the agent to distil): one per log
+The agent selected across runs by evaluation score, the rule already used for reporting:
+
+| Log | Agent | Model |
+|---|---|---|
+| BPIC 2017 | seed 1 (evaluation 0.352, benchmark 0.319) | `loan_ppo_w1_s1_case_b0.5_seeds_100k/model_final.zip` |
+| BPI 2012 | seed 1, 31k checkpoint (evaluation 0.552, benchmark ≈ seed 0) | `bpi2012_loan_ppo_w1_s1_case_b0.5_protocol/best_model.zip` |
+| BPIC 2019 | seed 2 (evaluation 0.384, benchmark 0.360) | `bpic2019_loan_ppo_w1_s2_case_b0.5_noprice_100k/best_model.zip` |
+
+The agent is used deterministically (the action with the highest probability), as in the benchmark.
+
+#### 10.2 Data: decisions and their weight
+- One record per decision: the observation (38 features, `loan_env._obs_names()`), the failure type
+  (cause, or the SLA alert), the valid actions (`action_masks()`), the agent's action and the agent's
+  action probabilities.
+- **How critical a decision is** (VIPER's l̃(s)): the gap between the best and the worst valid action,
+  measured with the agent's own log probabilities: l̃(s) = max_a log π(a|s) − min_a log π(a|s) over
+  the valid actions (the paper's choice for policy-gradient agents, which have no Q-function).
+  - A decision with one valid action gets weight 0: it is forced and teaches the tree nothing.
+  - **Cap on the weights** (user, 2026-12-03): the agent is often near-certain, so a few decisions
+    could get very large weights and dominate the resampling. The cap is decided from the data, not
+    set beforehand:
+    1. after round 0 (the agent's own decisions), plot the distribution of l̃(s) per log and failure
+       type;
+    2. without a long tail: no cap, as in the paper;
+    3. with a long tail: compare no cap and caps at the 99th, 95th and 90th percentile of l̃(s)
+       (winsorising: larger weights are set to the percentile); the option whose selected tree scores
+       best on the evaluation episodes is kept; the comparison is reported as a sensitivity result.
+  - Fallback, only if all four options behave badly: the weight as the gap in probabilities,
+    max_a π(a|s) − min_a π(a|s), bounded in [0, 1] (a departure from the paper's formula).
+
+#### 10.3 VIPER loop (one tree per failure type)
+1. Round 0: roll out the **agent** on M = 24 episodes (8 per shock D1–D3, level 2, 72–120 h), record
+   every decision.
+2. Rounds i = 1..N (N = 10):
+   - draw a new training set: resample all records collected so far with probability ∝ l̃(s), as many
+     draws as records;
+   - fit one CART tree (scikit-learn `DecisionTreeClassifier`, Gini, best-first growth) **per failure
+     type** on its own records, with at most K rules (`max_leaf_nodes` = K) and at least 1% of the
+     type's records per leaf;
+   - roll out the **tree policy** (each decision goes to the tree of its failure type) on M = 24 new
+     episodes; the agent labels every decision the trees meet; add them to the records.
+3. Round selection: every round's set of trees is scored on the evaluation episodes (seeds
+   1000–1047, 48 episodes, 16 per shock); the best objective wins, ties go to the smaller tree. The
+   benchmark seeds 200–263 are never used for fitting or selection.
+- Rollout seeds: 5000+ (disjoint from evaluation 1000+ and benchmark 200+).
+- One tree per failure type, because each becomes one DMN table behind one BPMN error event. Failure
+  types per log: the three shock causes and the SLA alert. A type with fewer than 200 records over all
+  rounds gets a single-rule table (the agent's most frequent action).
+- **Tree size** (user, 2026-12-03), following the paper's Fig. 4a (reward vs tree size; the smallest
+  tree that plays as well as the network):
+  - size is measured in rules (leaves), the unit a DMN reader counts, not in depth;
+  - sweep K = 2, 4, 8, 12, 16, 24, 32 rules per table; one VIPER run per K; the selected round of each
+    K is scored on the 48 evaluation episodes, giving the curve of objective and agreement vs size
+    (the simplicity–fidelity–resilience curve for RQ3);
+  - **selection rule:** the smallest K whose trees are not significantly worse than the agent on the
+    48 evaluation episodes (paired difference tree − agent, 95% interval contains 0 or is below 0);
+  - if no K reaches the agent: the K where the curve flattens, at most 32 rules (readability
+    ceiling), and the remaining gap is reported;
+  - K is one limit for all tables of a log; CART uses fewer rules where a failure type is simpler
+    (e.g. the SLA alert).
+- Features: the agent's features without those constant within a failure type (its cause one-hot, its
+  scenario one-hot). No other feature is dropped beforehand.
+
+#### 10.4 Unavailable actions (no second rule)
+The tables get no fallback output. Availability is already an input: `esc_free` (share of backup
+workers free) and `retries_left` are features, so the tree can learn by itself that the agent never
+escalates without a free backup worker and never retries after the limit. Whether it does is measured,
+not assumed (user, 2026-12-03):
+- **mask violations:** share of decisions where the tree prescribes an action that is unavailable at
+  that moment, per failure type (target 0);
+- when it happens in a rollout, the case gets do-nothing (it waits, the default of the process and of
+  the always-x baselines) and the decision is counted as a violation;
+- V2 (10.7) checks the same thing on the table itself.
+
+#### 10.5 Readable rules
+Trees are fitted on the scaled features; when exported, every threshold is converted back to real units
+using the scaling in `loan_env._obs()`: slack as a share of the stage deadline and in days, share of
+backup workers free, hours since onset, number of blocked cases, Q in %, etc. A threshold that falls
+in a clipped part of a feature (e.g. above the cap of `blocked`) is written as "≥ cap".
+
+#### 10.6 Fidelity (both directions)
+- **Tree → agent (agreement):** share of decisions where the tree's action equals the agent's, on
+  held-out decisions (tree rollouts of the evaluation episodes, labelled by the agent); unweighted and
+  weighted by l̃(s); per failure type and overall. Target ≥ 90% weighted.
+- **Agent → tree (performance):** the selected trees, **executed from the exported DMN file** (not from
+  scikit-learn, so the tested artifact is the delivered one), on the 64-episode paired benchmark
+  (seeds 200–263, D1–D3). Paired differences with 95% intervals against the agent, the rule and the
+  strongest baseline per shock, in the format of `training_results.md`.
+
+#### 10.7 Verification checks (on the DMN tables)
+Following the paper's §3: properties that can be proved for a tree but not for a network. Each check is
+run per table and its result reported; a failed check is reported with its counterexample (as the
+paper's toy-Pong counterexample), not hidden.
+- **V1 completeness and uniqueness:** every input combination hits exactly one rule (DMN hit policy
+  UNIQUE). True for a tree by construction; checked independently on the exported rules (the rule boxes
+  must cover the input space without overlap).
+- **V2 availability learned:** is there any input with no backup worker free (`esc_free` = 0) that the
+  table maps to escalate, or any input with no retries left that it maps to retry? Checked with Z3 on
+  the rules; reported together with the mask violations observed in the rollouts (10.4).
+- **V3 urgency monotonicity:** lowering a case's slack, everything else equal, never changes escalate
+  (or substitute) to a weaker action. Checked with the Z3 solver (`z3-solver`, to be installed) as
+  "is there a pair of inputs that differ only in slack and violate this?". The rule baseline satisfies
+  it by construction; the agent need not.
+- **V4 robustness of each decision:** the paper's ε(s₀) linear program: how far a decision's features
+  can move before the action changes. Reported on the benchmark decisions in readable units (e.g.
+  hours of slack), as a distribution per failure type.
+
+#### 10.8 Export: the white-box resilience engine
+- **DMN 1.3 XML**, one decision table per failure type (inputs in readable units, output `action`,
+  hit policy UNIQUE, one annotation per rule with its share of decisions and its
+  agreement with the agent).
+- **BPMN 2.0 fragment** per log, generated: each step a shock can block gets a boundary error event
+  (the SLA alert a conditional event) → a business-rule task that calls the failure type's DMN table →
+  an exclusive gateway → the recovery paths (wait, retry, reassign, substitute, escalate) → back to
+  the step.
+- Check: both files open in Camunda Modeler or bpmn.io without errors.
+
+#### 10.9 Code and files
+- `Modules 2-3/RIMS_DRL-main/distill_viper.py`: data collection, VIPER loop, size sweep (K rules), weight cap, selection.
+- `Modules 2-3/RIMS_DRL-main/dmn_export.py`: DMN and BPMN export, and the DMN policy that the benchmark
+  runs (added to `baselines_loan.py` as a policy `dmn=<file>`).
+- `Modules 2-3/RIMS_DRL-main/verify_tree.py`: V1–V4.
+- Outputs in `Module 4/artifacts/<log>/`: the trees per round (pickled), the DMN and BPMN files, the
+  fidelity and verification reports. Results written to `training_results.md` (new Module 4 section).
+
+#### 10.10 Order of work and runs
+Every run below starts only on the user's go-ahead.
+1. Code, then a smoke test on BPIC 2019 (N = 2, M = 6, K = 8).
+2. Round 0 on BPIC 2019 and the weight distribution (cap decision), then VIPER for K = 2–32 (per K
+   about 10 × 24 rollout episodes plus 10 × 48 evaluation episodes; ~3–4 h per K at ~48 s per
+   episode on 6 workers; the small K first, stopping once the selection rule is met), then BPIC 2017
+   and BPI 2012.
+3. Benchmark of the selected tree (size and cap chosen as above) per log (64 episodes per shock), fidelity, V1–V4.
+4. DMN/BPMN export and viewer check.
+
+Not planned (user, 2026-12-03): distilling every seed; the VIPER vs plain behaviour cloning ablation
+(possible later, on the same data).
 
 ### Phase 11 — Experiments ⬜
 - **Strength sweeps:** curves of Loss vs disruption strength.
@@ -1835,4 +1985,5 @@ Next (pending the user): seeds 1 and 2 with the price, as for the other logs.
   - Loss equals a brute-force integral;
   - fixed seeds give identical episodes.
 - **Phases 8–9:** baseline ladder, then the agent on the paired benchmark.
-- **Phase 10:** fidelity ≥ 90%, tree-policy benchmark, the DMN loads in a viewer.
+- **Phase 10:** weighted agreement ≥ 90%; the DMN policy on the 64-episode benchmark against the
+  agent, the rule and the strongest baseline; V1–V4 reported; the DMN and BPMN load in a viewer.

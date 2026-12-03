@@ -418,22 +418,32 @@ against about 590.
 
 ## 8. From policy to white-box resilience engine
 
-1. **Roll out** the trained policy on many episodes and record (observation, action)
-   per decision.
-2. **Fit a shallow decision tree per failure type** (depth 3–5) that maps the
-   observation to the action.
-3. **Measure fidelity both ways:**
-   - **model → agent:** the share of decisions where tree and agent agree (target
-     ≥ 90%);
-   - **agent → model:** run the tree itself as the policy on the benchmark and compare
-     its resilience with the agent's.
-4. **Export DMN 1.3:** one decision table per failure type, with rows like "if slack
-   < x and backup worker free → escalate".
-5. **Embed in BPMN:** a boundary error event on each step a shock can block (or a
-   conditional event for the alert) leads to a business-rule task that calls the DMN
-   table, followed by the chosen recovery path.
-6. **Execute and evaluate the engine:** the BPMN + DMN artifact is run as the policy
-   in the simulator and benchmarked like every other policy.
+The trained agent is distilled with **VIPER** (Bastani et al., NeurIPS 2018), an imitation-learning
+method for extracting decision-tree policies from a neural policy. Details in
+`New_Approach_Implementation_Plan.md`, Phase 10.
+
+1. **Oracle:** one agent per log, the one selected across training seeds by evaluation score.
+2. **Weight decisions by how critical they are:** the gap between the agent's best and worst valid
+   action (from its action probabilities). A forced decision gets weight 0; a decision where a wrong
+   action is costly weighs most.
+3. **Iterate:** fit a small tree per failure type (at most K rules) on the weighted decisions, run the
+   tree itself in the simulator, let the agent label the decisions the tree meets, refit. The best
+   round on the evaluation episodes is kept. The size K is the smallest (2–32 rules) whose tree is not
+   significantly worse than the agent on 48 evaluation episodes; a cap on extreme weights is used only
+   if the weights have a long tail, and is chosen among percentile caps on evaluation.
+4. **Measure fidelity both ways:**
+   - **model → agent:** share of decisions where tree and agent agree (target ≥ 90%, weighted);
+   - **agent → model:** the tree, executed from the exported DMN file, on the paired benchmark against
+     the agent, the rule and the baselines.
+5. **Verify the tables:** complete and non-overlapping rules, availability learned (no escalation
+   without a free backup worker; measured, not enforced), monotonic in
+   urgency (checked with the Z3 solver), and how robust each decision is to small changes in its
+   inputs.
+6. **Export DMN 1.3:** one decision table per failure type, with thresholds in real units ("if slack
+   < 2 days and a backup worker is free → escalate").
+7. **Embed in BPMN:** a boundary error event on each step a shock can block (or a conditional event
+   for the alert) leads to a business-rule task that calls the DMN table, followed by the chosen
+   recovery path.
 
 ---
 
@@ -442,8 +452,8 @@ against about 590.
 | RQ | Question | Operationalised by |
 |---|---|---|
 | RQ1 | How can the DRL agent learn to increase the resilience of business processes in shock states, and does the agent enhance resilience after training? | The setup of §2–§5. Benchmark objective, Loss and recovery against do-nothing, single actions, greedy and the (tuned) rule, as paired differences with 95% intervals per shock type |
-| RQ2 | How can the decision-making of the trained DRL agent be transformed into an explainable and interpretable business process model, and does the generated process model accurately reflect the agent's decisions while the agent itself accurately mirrors the process model? | The distillation of §8. Fidelity (agreement rate per failure type); the performance gap between tree policy and agent; table size and depth as interpretability |
-| RQ3 | Are the resilience gains from the DRL policy and the accuracy of the BPMN + DMN artifact independent of each other? And does the promised white-box resilience engine increase resilience while also successfully integrating the agent's policy into the process model? | The relationship between tree depth (simplicity), fidelity and resilience across distillation settings; the executed engine benchmarked against do-nothing, rule and agent |
+| RQ2 | How can the decision-making of the trained DRL agent be transformed into an explainable and interpretable business process model, and does the generated process model accurately reflect the agent's decisions while the agent itself accurately mirrors the process model? | The distillation of §8. Fidelity (agreement rate per failure type); the performance gap between tree policy and agent; table size (number of rules) as interpretability |
+| RQ3 | Are the resilience gains from the DRL policy and the accuracy of the BPMN + DMN artifact independent of each other? And does the promised white-box resilience engine increase resilience while also successfully integrating the agent's policy into the process model? | The relationship between tree size in rules (simplicity), fidelity and resilience across distillation settings; the executed engine benchmarked against do-nothing, rule and agent |
 
 ---
 
