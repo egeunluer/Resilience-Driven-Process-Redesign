@@ -69,7 +69,9 @@ otherwise `d.cause`.
 
 ## Architecture (reuse first)
 
-Code lives in `Modules 2-3/RIMS_DRL-main/`, next to the scripts it imports. Outputs go to
+All Module 4 code lives in `Module 4/` (user, 2026-12-03: Modules 2–3 stay untouched). `Module 4/rims_path.py`
+puts `Modules 2-3/RIMS_DRL-main` on the import path and makes it the working directory, so the simulator,
+the log artifacts and the trained agents are used unchanged. Scripts are run from `Module 4/`. Outputs go to
 `Module 4/artifacts/<log>/`.
 
 **Reused unchanged:**
@@ -89,7 +91,7 @@ Code lives in `Modules 2-3/RIMS_DRL-main/`, next to the scripts it imports. Outp
 | `dmn_tables.py` | tree → rules (boxes), unit conversion, DMN 1.3 export, DMN parser + evaluator (the executable policy), BPMN 2.0 fragment with DI |
 | `verify_tables.py` | V1–V4 |
 | `distill_report.py` | paired comparison of the DMN policy vs agent / rule / strongest baseline on the benchmark JSONs (format of `training_results.md`) |
-| `baselines_loan.py` (edit) | `--dmn NAME=PATH`: a DMN policy played through LoanEnv, like `--agent` |
+| `rims_path.py` | path bootstrap (Modules 2–3 on the import path, working directory) |
 
 ## 1. Decision records (`distill_viper.py`)
 
@@ -230,7 +232,7 @@ The inverse of `loan_env._obs`, per log, from the env attributes:
   compared. This shows both distributions.
 - **Output:** `fidelity.json`.
 
-## 7. Verification (`verify_tables.py --dmn <file>`)
+## 7. Verification (`verify_tables.py --log L`)
 
 Works on the exported DMN (the delivered artifact). Each rule is a box over the readable inputs, and the
 domain is the feature ranges after conversion. Results go to `verification.json` and a readable
@@ -257,17 +259,13 @@ domain is the feature ranges after conversion. Results go to `verification.json`
     rule box with a different action. This is closed form for boxes and equivalent to the paper's LP.
   - Also reported: the slack-only flip distance in hours.
   - Distribution per table: median, p10, share with ε < 0.05.
-- **Dependency:** `z3-solver` (pip, installed at implementation step 3 after the user's OK).
+- **Dependency:** `z3-solver` (installed by the user, 2026-12-03; 5.4.1).
 
 ## 8. Benchmark and report
 
-- `baselines_loan.py --dmn tree=<file>` plays the DMN policy through LoanEnv, like `_agent_episode`.
-  Masked → do_nothing, counted in the record (`violations`).
-- **Command:**
-  ```
-  RIMS_LOG=L python3 baselines_loan.py --seeds 64 --seed0 200 --policies do_nothing --dmn tree=<dmn> \
-      --out tmp_loan_training/<log>_bench_dmn_s200x64.json
-  ```
+- `distill_viper.py bench --log L` plays the delivered DMN file through LoanEnv on every shock × seeds
+  200–263, with do-nothing on the same episodes, in the record format of `baselines_loan.py`. Masked →
+  do_nothing, counted in the record (`violations`). Output: `artifacts/<log>/bench_dmn_s200x64.json`.
 - `distill_report.py`: pairs with the existing benchmark JSONs (do-nothing reproduces exactly) and gives
   per shock and overall the tree's objective and its paired CI against:
   - the oracle agent;
@@ -284,11 +282,11 @@ domain is the feature ranges after conversion. Results go to `verification.json`
    - Align Phase 10 in `New_Approach_Implementation_Plan.md`: seeds 1000–1015 per cell, round scoring on
      24, cap test at K = 8, file names.
    - Commit.
-2. **Write the code.** `distill_viper.py`, `dmn_tables.py`, `verify_tables.py`, `distill_report.py`, the
-   `--dmn` option.
+2. **Write the code** in `Module 4/`: `distill_viper.py` (with the `bench` command), `dmn_tables.py`,
+   `verify_tables.py`, `distill_report.py`, `rims_path.py`.
    - Offline self-tests, no simulation: a synthetic tree on random data goes through export → parse →
      evaluate (100% agreement), thresholds and units round-trip, and the BPMN XML is well-formed.
-3. **Install `z3-solver`** (pip, user OK). Self-test V1–V4 on toy tables with a known overlap, gap,
+3. **`z3-solver`** (installed by the user). Self-test V1–V4 on toy tables with a known overlap, gap,
    violation and monotonicity counterexample. Commit the code.
 4. ⏸ **Gate A: smoke run** (BPIC 2019; round 0 with 6 episodes, 2 VIPER rounds at K = 8, 6 evaluation
    episodes). Checks the pipeline end to end and measures the time per episode, so the budget can be

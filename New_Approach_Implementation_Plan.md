@@ -1952,11 +1952,12 @@ paper's toy-Pong counterexample), not hidden.
 - Check: both files open in Camunda Modeler or bpmn.io without errors.
 
 #### 10.9 Code and files
-- `Modules 2-3/RIMS_DRL-main/distill_viper.py`: data collection, VIPER loop, size sweep (K rules), weight cap, selection.
-- `Modules 2-3/RIMS_DRL-main/dmn_tables.py`: DMN and BPMN export, and the DMN policy that the benchmark
-  runs (`baselines_loan.py --dmn NAME=<file>`).
-- `Modules 2-3/RIMS_DRL-main/verify_tables.py`: V1–V4.
-- `Modules 2-3/RIMS_DRL-main/distill_report.py`: paired comparison of the DMN policy on the benchmark.
+All Module 4 code is in `Module 4/` (Modules 2–3 untouched; `rims_path.py` uses their simulator and agents):
+- `distill_viper.py`: data collection, VIPER loop, size sweep (K rules), weight cap, selection, export,
+  fidelity, and the benchmark of the delivered DMN file (`bench`).
+- `dmn_tables.py`: DMN and BPMN export, and the DMN policy the benchmark plays.
+- `verify_tables.py`: V1–V4.
+- `distill_report.py`: paired comparison of the DMN policy on the benchmark.
 - Outputs in `Module 4/artifacts/<log>/`: the trees per round (pickled), the DMN and BPMN files, the
   fidelity and verification reports. Results written to `training_results.md` (new Module 4 section).
 
