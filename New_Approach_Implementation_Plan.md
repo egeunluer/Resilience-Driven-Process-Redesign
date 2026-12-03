@@ -1854,8 +1854,10 @@ The agent is used deterministically (the action with the highest probability), a
        type;
     2. without a long tail: no cap, as in the paper;
     3. with a long tail: compare no cap and caps at the 99th, 95th and 90th percentile of l̃(s)
-       (winsorising: larger weights are set to the percentile); the option whose selected tree scores
-       best on the evaluation episodes is kept; the comparison is reported as a sensitivity result.
+       (winsorising: larger weights are set to the percentile); run once at K = 8 (user, 2026-12-03);
+       the option whose selected tree scores best on the 48 evaluation episodes is kept and fixed for
+       the size sweep; the comparison is reported as a sensitivity result.
+    - "Long tail": the top 1% of decisions carry more than 10% of the total weight.
   - Fallback, only if all four options behave badly: the weight as the gap in probabilities,
     max_a π(a|s) − min_a π(a|s), bounded in [0, 1] (a departure from the paper's formula).
 
@@ -1870,10 +1872,13 @@ The agent is used deterministically (the action with the highest probability), a
      type's records per leaf;
    - roll out the **tree policy** (each decision goes to the tree of its failure type) on M = 24 new
      episodes; the agent labels every decision the trees meet; add them to the records.
-3. Round selection: every round's set of trees is scored on the evaluation episodes (seeds
-   1000–1047, 48 episodes, 16 per shock); the best objective wins, ties go to the smaller tree. The
-   benchmark seeds 200–263 are never used for fitting or selection.
-- Rollout seeds: 5000+ (disjoint from evaluation 1000+ and benchmark 200+).
+3. Round selection: every round's set of trees is scored on 24 evaluation episodes (every shock ×
+   seeds 1000–1007); the best objective wins, ties go to the smaller tree; the chosen round is then
+   scored on all 48 evaluation episodes (every shock × seeds 1000–1015) for the size rule (user,
+   2026-12-03: lighter round scoring). The benchmark seeds 200–263 are never used for fitting or
+   selection.
+- Rollout seeds: round r, every shock × seeds 5000 + 8r .. 5000 + 8r + 7 (disjoint from evaluation and
+  benchmark).
 - One tree per failure type, because each becomes one DMN table behind one BPMN error event. Failure
   types per log: the three shock causes and the SLA alert. A type with fewer than 200 records over all
   rounds gets a single-rule table (the agent's most frequent action).
@@ -1948,21 +1953,24 @@ paper's toy-Pong counterexample), not hidden.
 
 #### 10.9 Code and files
 - `Modules 2-3/RIMS_DRL-main/distill_viper.py`: data collection, VIPER loop, size sweep (K rules), weight cap, selection.
-- `Modules 2-3/RIMS_DRL-main/dmn_export.py`: DMN and BPMN export, and the DMN policy that the benchmark
-  runs (added to `baselines_loan.py` as a policy `dmn=<file>`).
-- `Modules 2-3/RIMS_DRL-main/verify_tree.py`: V1–V4.
+- `Modules 2-3/RIMS_DRL-main/dmn_tables.py`: DMN and BPMN export, and the DMN policy that the benchmark
+  runs (`baselines_loan.py --dmn NAME=<file>`).
+- `Modules 2-3/RIMS_DRL-main/verify_tables.py`: V1–V4.
+- `Modules 2-3/RIMS_DRL-main/distill_report.py`: paired comparison of the DMN policy on the benchmark.
 - Outputs in `Module 4/artifacts/<log>/`: the trees per round (pickled), the DMN and BPMN files, the
   fidelity and verification reports. Results written to `training_results.md` (new Module 4 section).
 
 #### 10.10 Order of work and runs
 Every run below starts only on the user's go-ahead.
 1. Code, then a smoke test on BPIC 2019 (N = 2, M = 6, K = 8).
-2. Round 0 on BPIC 2019 and the weight distribution (cap decision), then VIPER for K = 2–32 (per K
-   about 10 × 24 rollout episodes plus 10 × 48 evaluation episodes; ~3–4 h per K at ~48 s per
-   episode on 6 workers; the small K first, stopping once the selection rule is met), then BPIC 2017
+2. Round 0 on BPIC 2019 and the weight distribution (cap decision), the cap test at K = 8, then VIPER
+   for K = 2–32 (per K about 10 × (24 rollout + 24 evaluation) + 48 episodes, ~2 h at ~250 episodes
+   per hour on 7 workers; the small K first, stopping once the selection rule is met), then BPIC 2017
    and BPI 2012.
 3. Benchmark of the selected tree (size and cap chosen as above) per log (64 episodes per shock), fidelity, V1–V4.
 4. DMN/BPMN export and viewer check.
+
+Full implementation detail and the run gates: `Module 4/module4_implementation_plan.md`.
 
 Not planned (user, 2026-12-03): distilling every seed; the VIPER vs plain behaviour cloning ablation
 (possible later, on the same data).
