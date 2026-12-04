@@ -1,0 +1,42 @@
+bpic2019 K=8 cap=none round 1: objective 0.355 (24 evaluation episodes), rules 7
+bpic2019 K=8 cap=none round 2: objective 0.336 (24 evaluation episodes), rules 8
+{
+ "round0_s": 54.238309144973755,
+ "total_s": 133.35484910011292,
+ "workers": 7,
+ "wall_s_per_episode": {
+  "agent": 11.175700922807058,
+  "do_nothing": 14.063993334770203,
+  "tree": 8.774795995818245
+ },
+ "pairing": {
+  "benchmark_loss": 1185527.0976973253,
+  "ours": 1185527.0976973253,
+  "equal": "True"
+ },
+ "dmn_plays_like_trees": {
+  "dmn_loss": 1164429.2587560255,
+  "tree_loss": 1164429.2587560255,
+  "equal": "True"
+ },
+ "deterministic": true,
+ "weights": {
+  "long_tail": true,
+  "rule": "top 1% of decisions carry > 10% of the weight"
+ },
+ "final_objective": 0.33578164809663985,
+ "export": {
+  "run": "K8_capnone",
+  "dmn": "/Users/egeunluer/Desktop/altinci-donem/Thesis/Resilience-Driven-Process-Redesign/Module 4/artifacts/bpic2019/smoke/bpic2019_recovery.dmn",
+  "bpmn": "/Users/egeunluer/Desktop/altinci-donem/Thesis/Resilience-Driven-Process-Redesign/Module 4/artifacts/bpic2019/smoke/bpic2019_recovery.bpmn",
+  "rules": {
+   "payment_run_outage": 2,
+   "vendor_channel_outage": 4,
+   "invoice_mismatch": 1,
+   "sla_risk": 1
+  },
+  "dmn_vs_trees_mismatches": 0,
+  "checked_decisions": 1309
+ },
+ "fidelity_overall_weighted": 0.9712484542187397
+}

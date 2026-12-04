@@ -1,0 +1,188 @@
+<?xml version="1.0" ?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" id="bpic2019_recovery" name="Recovery decisions (bpic2019)" namespace="http://thesis/resilience/bpic2019">
+  <decision id="decide_payment_run_outage" name="Recovery action: payment_run_outage">
+    <decisionTable id="decide_payment_run_outage_table" hitPolicy="UNIQUE">
+      <input id="decide_payment_run_outage_in0" label="Days to the offer expiry / payment due date (31 = 31 or more, or none)">
+        <inputExpression id="decide_payment_run_outage_ex0" typeRef="number">
+          <text>days_to_external_deadline</text>
+        </inputExpression>
+      </input>
+      <output id="decide_payment_run_outage_out" name="action" label="Recovery action" typeRef="string">
+        <outputValues>
+          <text>&quot;do_nothing&quot;,&quot;substitute&quot;,&quot;escalate&quot;</text>
+        </outputValues>
+      </output>
+      <rule id="decide_payment_run_outage_r0">
+        <description>92.4% of decisions; agrees with the agent on 100% (weighted)</description>
+        <inputEntry id="decide_payment_run_outage_r0_i0">
+          <text>&lt;= 14.2055</text>
+        </inputEntry>
+        <outputEntry id="decide_payment_run_outage_r0_o">
+          <text>&quot;substitute&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_payment_run_outage_r1">
+        <description>7.6% of decisions; agrees with the agent on 87% (weighted)</description>
+        <inputEntry id="decide_payment_run_outage_r1_i0">
+          <text>&gt; 14.2055</text>
+        </inputEntry>
+        <outputEntry id="decide_payment_run_outage_r1_o">
+          <text>&quot;do_nothing&quot;</text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="decide_vendor_channel_outage" name="Recovery action: vendor_channel_outage">
+    <decisionTable id="decide_vendor_channel_outage_table" hitPolicy="UNIQUE">
+      <input id="decide_vendor_channel_outage_in0" label="Free backup workers">
+        <inputExpression id="decide_vendor_channel_outage_ex0" typeRef="number">
+          <text>free_backup_workers</text>
+        </inputExpression>
+      </input>
+      <input id="decide_vendor_channel_outage_in1" label="Days to the offer expiry / payment due date (31 = 31 or more, or none)">
+        <inputExpression id="decide_vendor_channel_outage_ex1" typeRef="number">
+          <text>days_to_external_deadline</text>
+        </inputExpression>
+      </input>
+      <output id="decide_vendor_channel_outage_out" name="action" label="Recovery action" typeRef="string">
+        <outputValues>
+          <text>&quot;do_nothing&quot;,&quot;substitute&quot;,&quot;escalate&quot;</text>
+        </outputValues>
+      </output>
+      <rule id="decide_vendor_channel_outage_r0">
+        <description>8.2% of decisions; agrees with the agent on 76% (weighted)</description>
+        <inputEntry id="decide_vendor_channel_outage_r0_i0">
+          <text>&lt;= 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r0_i1">
+          <text>&lt;= 13.0172</text>
+        </inputEntry>
+        <outputEntry id="decide_vendor_channel_outage_r0_o">
+          <text>&quot;do_nothing&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_vendor_channel_outage_r1">
+        <description>8.0% of decisions; agrees with the agent on 100% (weighted)</description>
+        <inputEntry id="decide_vendor_channel_outage_r1_i0">
+          <text>&gt; 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r1_i1">
+          <text>&lt;= 13.0172</text>
+        </inputEntry>
+        <outputEntry id="decide_vendor_channel_outage_r1_o">
+          <text>&quot;escalate&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_vendor_channel_outage_r2">
+        <description>83.8% of decisions; agrees with the agent on 99% (weighted)</description>
+        <inputEntry id="decide_vendor_channel_outage_r2_i0">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r2_i1">
+          <text>&gt; 13.0172</text>
+        </inputEntry>
+        <outputEntry id="decide_vendor_channel_outage_r2_o">
+          <text>&quot;do_nothing&quot;</text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="decide_invoice_mismatch" name="Recovery action: invoice_mismatch">
+    <decisionTable id="decide_invoice_mismatch_table" hitPolicy="UNIQUE">
+      <input id="decide_invoice_mismatch_in0" label="Free backup workers">
+        <inputExpression id="decide_invoice_mismatch_ex0" typeRef="number">
+          <text>free_backup_workers</text>
+        </inputExpression>
+      </input>
+      <input id="decide_invoice_mismatch_in1" label="Days to the offer expiry / payment due date (31 = 31 or more, or none)">
+        <inputExpression id="decide_invoice_mismatch_ex1" typeRef="number">
+          <text>days_to_external_deadline</text>
+        </inputExpression>
+      </input>
+      <output id="decide_invoice_mismatch_out" name="action" label="Recovery action" typeRef="string">
+        <outputValues>
+          <text>&quot;do_nothing&quot;,&quot;retry&quot;,&quot;reassign&quot;,&quot;escalate&quot;</text>
+        </outputValues>
+      </output>
+      <rule id="decide_invoice_mismatch_r0">
+        <description>24.4% of decisions; agrees with the agent on 99% (weighted)</description>
+        <inputEntry id="decide_invoice_mismatch_r0_i0">
+          <text>&lt;= 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r0_i1">
+          <text>&lt;= 11.6868</text>
+        </inputEntry>
+        <outputEntry id="decide_invoice_mismatch_r0_o">
+          <text>&quot;reassign&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_invoice_mismatch_r1">
+        <description>2.8% of decisions; agrees with the agent on 81% (weighted)</description>
+        <inputEntry id="decide_invoice_mismatch_r1_i0">
+          <text>&gt; 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r1_i1">
+          <text>&lt;= -8.73534</text>
+        </inputEntry>
+        <outputEntry id="decide_invoice_mismatch_r1_o">
+          <text>&quot;reassign&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_invoice_mismatch_r2">
+        <description>1.6% of decisions; agrees with the agent on 82% (weighted)</description>
+        <inputEntry id="decide_invoice_mismatch_r2_i0">
+          <text>&gt; 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r2_i1">
+          <text>(-8.73534..11.6868]</text>
+        </inputEntry>
+        <outputEntry id="decide_invoice_mismatch_r2_o">
+          <text>&quot;escalate&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_invoice_mismatch_r3">
+        <description>71.2% of decisions; agrees with the agent on 98% (weighted)</description>
+        <inputEntry id="decide_invoice_mismatch_r3_i0">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r3_i1">
+          <text>&gt; 11.6868</text>
+        </inputEntry>
+        <outputEntry id="decide_invoice_mismatch_r3_o">
+          <text>&quot;do_nothing&quot;</text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="decide_sla_risk" name="Recovery action: sla_risk">
+    <decisionTable id="decide_sla_risk_table" hitPolicy="UNIQUE">
+      <output id="decide_sla_risk_out" name="action" label="Recovery action" typeRef="string">
+        <outputValues>
+          <text>&quot;do_nothing&quot;,&quot;retry&quot;,&quot;reassign&quot;,&quot;substitute&quot;,&quot;escalate&quot;</text>
+        </outputValues>
+      </output>
+      <rule id="decide_sla_risk_r0">
+        <description>100.0% of decisions; agrees with the agent on 92% (weighted)</description>
+        <outputEntry id="decide_sla_risk_r0_o">
+          <text>&quot;substitute&quot;</text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="drd">
+      <dmndi:DMNShape id="decide_payment_run_outage_di" dmnElementRef="decide_payment_run_outage">
+        <dc:Bounds x="160" y="100" width="180" height="80"/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="decide_vendor_channel_outage_di" dmnElementRef="decide_vendor_channel_outage">
+        <dc:Bounds x="380" y="100" width="180" height="80"/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="decide_invoice_mismatch_di" dmnElementRef="decide_invoice_mismatch">
+        <dc:Bounds x="600" y="100" width="180" height="80"/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="decide_sla_risk_di" dmnElementRef="decide_sla_risk">
+        <dc:Bounds x="820" y="100" width="180" height="80"/>
+      </dmndi:DMNShape>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>

@@ -1,0 +1,480 @@
+{
+ "run": "K4_capnone",
+ "round": 5,
+ "tree_distribution": {
+  "weighted": {
+   "payment_run_outage": 0.9929190813885317,
+   "sla_risk": 0.9507053589589238,
+   "vendor_channel_outage": 0.9889991746197587,
+   "invoice_mismatch": 0.9826919534650496,
+   "overall": 0.9903341127566808
+  },
+  "unweighted": {
+   "payment_run_outage": 0.9897114739431895,
+   "sla_risk": 0.9090909090909091,
+   "vendor_channel_outage": 0.9606725562838415,
+   "invoice_mismatch": 0.94148244473342,
+   "overall": 0.9732608203036484
+  },
+  "violation_rate": {
+   "payment_run_outage": 0.0,
+   "sla_risk": 0.0,
+   "vendor_channel_outage": 0.0,
+   "invoice_mismatch": 0.0,
+   "overall": 0.0
+  },
+  "classification": {
+   "payment_run_outage": {
+    "decisions": 4471,
+    "accuracy": 0.9897114739431895,
+    "majority_baseline": 0.9396108253187206,
+    "kappa": 0.9147175344358442,
+    "macro_f1": 0.6408992336730036,
+    "per_action": {
+     "do_nothing": {
+      "precision": 0.8660130718954249,
+      "recall": 1.0,
+      "f1": 0.9281961471103327,
+      "support": 265
+     },
+     "substitute": {
+      "precision": 0.9987995198079231,
+      "recall": 0.9902404189478695,
+      "f1": 0.994501553908678,
+      "support": 4201
+     },
+     "escalate": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 5
+     }
+    },
+    "confusion": {
+     "labels": [
+      "do_nothing",
+      "substitute",
+      "escalate"
+     ],
+     "matrix": [
+      [
+       265,
+       0,
+       0
+      ],
+      [
+       41,
+       4160,
+       0
+      ],
+      [
+       0,
+       5,
+       0
+      ]
+     ]
+    }
+   },
+   "sla_risk": {
+    "decisions": 77,
+    "accuracy": 0.9090909090909091,
+    "majority_baseline": 0.9090909090909091,
+    "kappa": 0.0,
+    "macro_f1": 0.31746031746031744,
+    "per_action": {
+     "do_nothing": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 6
+     },
+     "substitute": {
+      "precision": 0.9090909090909091,
+      "recall": 1.0,
+      "f1": 0.9523809523809523,
+      "support": 70
+     },
+     "escalate": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1
+     }
+    },
+    "confusion": {
+     "labels": [
+      "do_nothing",
+      "substitute",
+      "escalate"
+     ],
+     "matrix": [
+      [
+       0,
+       6,
+       0
+      ],
+      [
+       0,
+       70,
+       0
+      ],
+      [
+       0,
+       1,
+       0
+      ]
+     ]
+    }
+   },
+   "vendor_channel_outage": {
+    "decisions": 3509,
+    "accuracy": 0.9606725562838415,
+    "majority_baseline": 0.8734682245654033,
+    "kappa": 0.7975964468341764,
+    "macro_f1": 0.6427646555972629,
+    "per_action": {
+     "do_nothing": {
+      "precision": 0.9569153918201686,
+      "recall": 1.0,
+      "f1": 0.9779834077855776,
+      "support": 3065
+     },
+     "substitute": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 106
+     },
+     "escalate": {
+      "precision": 1.0,
+      "recall": 0.9053254437869822,
+      "f1": 0.9503105590062112,
+      "support": 338
+     }
+    },
+    "confusion": {
+     "labels": [
+      "do_nothing",
+      "substitute",
+      "escalate"
+     ],
+     "matrix": [
+      [
+       3065,
+       0,
+       0
+      ],
+      [
+       106,
+       0,
+       0
+      ],
+      [
+       32,
+       0,
+       306
+      ]
+     ]
+    }
+   },
+   "invoice_mismatch": {
+    "decisions": 769,
+    "accuracy": 0.94148244473342,
+    "majority_baseline": 0.6710013003901171,
+    "kappa": 0.8704281991373113,
+    "macro_f1": 0.6695053391249265,
+    "per_action": {
+     "do_nothing": {
+      "precision": 0.9485294117647058,
+      "recall": 1.0,
+      "f1": 0.9735849056603774,
+      "support": 516
+     },
+     "retry": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 37
+     },
+     "reassign": {
+      "precision": 0.9299065420560748,
+      "recall": 0.9802955665024631,
+      "f1": 0.9544364508393285,
+      "support": 203
+     },
+     "escalate": {
+      "precision": 0.8181818181818182,
+      "recall": 0.6923076923076923,
+      "f1": 0.75,
+      "support": 13
+     }
+    },
+    "confusion": {
+     "labels": [
+      "do_nothing",
+      "retry",
+      "reassign",
+      "escalate"
+     ],
+     "matrix": [
+      [
+       516,
+       0,
+       0,
+       0
+      ],
+      [
+       24,
+       0,
+       12,
+       1
+      ],
+      [
+       3,
+       0,
+       199,
+       1
+      ],
+      [
+       1,
+       0,
+       3,
+       9
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "agent_distribution": {
+  "weighted": {
+   "payment_run_outage": 0.9929249014144851,
+   "sla_risk": 0.9677887565224421,
+   "vendor_channel_outage": 0.9883827535081361,
+   "invoice_mismatch": 0.9807880466099305,
+   "overall": 0.9900829904965843
+  },
+  "unweighted": {
+   "payment_run_outage": 0.9897114739431895,
+   "sla_risk": 0.8846153846153846,
+   "vendor_channel_outage": 0.9578107183580388,
+   "invoice_mismatch": 0.9388816644993498,
+   "overall": 0.9719318181818182
+  },
+  "violation_rate": {
+   "payment_run_outage": 0.0,
+   "sla_risk": 0.0,
+   "vendor_channel_outage": 0.0,
+   "invoice_mismatch": 0.0,
+   "overall": 0.0
+  },
+  "classification": {
+   "payment_run_outage": {
+    "decisions": 4471,
+    "accuracy": 0.9897114739431895,
+    "majority_baseline": 0.9396108253187206,
+    "kappa": 0.9147175344358442,
+    "macro_f1": 0.6408992336730036,
+    "per_action": {
+     "do_nothing": {
+      "precision": 0.8660130718954249,
+      "recall": 1.0,
+      "f1": 0.9281961471103327,
+      "support": 265
+     },
+     "substitute": {
+      "precision": 0.9987995198079231,
+      "recall": 0.9902404189478695,
+      "f1": 0.994501553908678,
+      "support": 4201
+     },
+     "escalate": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 5
+     }
+    },
+    "confusion": {
+     "labels": [
+      "do_nothing",
+      "substitute",
+      "escalate"
+     ],
+     "matrix": [
+      [
+       265,
+       0,
+       0
+      ],
+      [
+       41,
+       4160,
+       0
+      ],
+      [
+       0,
+       5,
+       0
+      ]
+     ]
+    }
+   },
+   "sla_risk": {
+    "decisions": 52,
+    "accuracy": 0.8846153846153846,
+    "majority_baseline": 0.8846153846153846,
+    "kappa": 0.0,
+    "macro_f1": 0.46938775510204084,
+    "per_action": {
+     "do_nothing": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 6
+     },
+     "substitute": {
+      "precision": 0.8846153846153846,
+      "recall": 1.0,
+      "f1": 0.9387755102040817,
+      "support": 46
+     }
+    },
+    "confusion": {
+     "labels": [
+      "do_nothing",
+      "substitute"
+     ],
+     "matrix": [
+      [
+       0,
+       6
+      ],
+      [
+       0,
+       46
+      ]
+     ]
+    }
+   },
+   "vendor_channel_outage": {
+    "decisions": 3508,
+    "accuracy": 0.9578107183580388,
+    "majority_baseline": 0.8748574686431014,
+    "kappa": 0.7780133204663745,
+    "macro_f1": 0.6409323596894893,
+    "per_action": {
+     "do_nothing": {
+      "precision": 0.9539944047248989,
+      "recall": 1.0,
+      "f1": 0.9764556156538339,
+      "support": 3069
+     },
+     "substitute": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 115
+     },
+     "escalate": {
+      "precision": 1.0,
+      "recall": 0.8981481481481481,
+      "f1": 0.9463414634146341,
+      "support": 324
+     }
+    },
+    "confusion": {
+     "labels": [
+      "do_nothing",
+      "substitute",
+      "escalate"
+     ],
+     "matrix": [
+      [
+       3069,
+       0,
+       0
+      ],
+      [
+       115,
+       0,
+       0
+      ],
+      [
+       33,
+       0,
+       291
+      ]
+     ]
+    }
+   },
+   "invoice_mismatch": {
+    "decisions": 769,
+    "accuracy": 0.9388816644993498,
+    "majority_baseline": 0.6710013003901171,
+    "kappa": 0.8646821192300924,
+    "macro_f1": 0.6547193418358013,
+    "per_action": {
+     "do_nothing": {
+      "precision": 0.9485294117647058,
+      "recall": 1.0,
+      "f1": 0.9735849056603774,
+      "support": 516
+     },
+     "retry": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 38
+     },
+     "reassign": {
+      "precision": 0.9209302325581395,
+      "recall": 0.9801980198019802,
+      "f1": 0.9496402877697842,
+      "support": 202
+     },
+     "escalate": {
+      "precision": 0.8,
+      "recall": 0.6153846153846154,
+      "f1": 0.6956521739130435,
+      "support": 13
+     }
+    },
+    "confusion": {
+     "labels": [
+      "do_nothing",
+      "retry",
+      "reassign",
+      "escalate"
+     ],
+     "matrix": [
+      [
+       516,
+       0,
+       0,
+       0
+      ],
+      [
+       24,
+       0,
+       13,
+       1
+      ],
+      [
+       3,
+       0,
+       198,
+       1
+      ],
+      [
+       1,
+       0,
+       4,
+       8
+      ]
+     ]
+    }
+   }
+  }
+ }
+}

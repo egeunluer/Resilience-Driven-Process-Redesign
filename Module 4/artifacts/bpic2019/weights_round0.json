@@ -1,0 +1,54 @@
+{
+ "payment_run_outage": {
+  "decisions": 1143,
+  "zero_weight_share": 0.0,
+  "p50": 4.735102891921997,
+  "p90": 6.211538207530973,
+  "p95": 6.892532914876937,
+  "p99": 7.39082342505455,
+  "max": 7.625054180622101,
+  "top1pct_weight_share": 0.015491040742021185,
+  "judged": true,
+  "long_tail": false
+ },
+ "vendor_channel_outage": {
+  "decisions": 1537,
+  "zero_weight_share": 0.0,
+  "p50": 5.414055824279785,
+  "p90": 6.244601903855801,
+  "p95": 6.356137063354254,
+  "p99": 6.6413044130802135,
+  "max": 6.863647758960724,
+  "top1pct_weight_share": 0.013166138874294199,
+  "judged": true,
+  "long_tail": false
+ },
+ "invoice_mismatch": {
+  "decisions": 314,
+  "zero_weight_share": 0.0,
+  "p50": 4.546544194221497,
+  "p90": 6.733839845657348,
+  "p95": 6.9874879032373425,
+  "p99": 7.228710281252861,
+  "max": 7.419182240962982,
+  "top1pct_weight_share": 0.015642897128116885,
+  "judged": true,
+  "long_tail": false
+ },
+ "sla_risk": {
+  "decisions": 17,
+  "zero_weight_share": 0.0,
+  "p50": 2.338589370250702,
+  "p90": 3.8800515592098237,
+  "p95": 4.010254287719727,
+  "p99": 4.069668655395508,
+  "max": 4.084522247314453,
+  "top1pct_weight_share": 0.09221866238735565,
+  "judged": false,
+  "long_tail": false
+ },
+ "_verdict": {
+  "long_tail": false,
+  "rule": "top 1% of decisions carry > 10% of the weight (tables with at least 200 round-0 decisions)"
+ }
+}

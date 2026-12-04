@@ -1,0 +1,86 @@
+bpic2019 K=2 cap=none round 1: objective 0.408 (24 evaluation episodes), rules 7
+bpic2019 K=2 cap=none round 2: objective 0.417 (24 evaluation episodes), rules 7
+bpic2019 K=2 cap=none round 3: objective 0.416 (24 evaluation episodes), rules 7
+bpic2019 K=2 cap=none round 4: objective 0.417 (24 evaluation episodes), rules 7
+bpic2019 K=2 cap=none round 5: objective 0.406 (24 evaluation episodes), rules 7
+bpic2019 K=2 cap=none round 6: objective 0.406 (24 evaluation episodes), rules 8
+bpic2019 K=2 cap=none round 7: objective 0.407 (24 evaluation episodes), rules 8
+bpic2019 K=2 cap=none round 8: objective 0.410 (24 evaluation episodes), rules 8
+bpic2019 K=2 cap=none round 9: objective 0.407 (24 evaluation episodes), rules 8
+bpic2019 K=2 cap=none round 10: objective 0.406 (24 evaluation episodes), rules 8
+{
+ "K": 2,
+ "cap": "none",
+ "round": 5,
+ "rules": {
+  "payment_run_outage": 2,
+  "vendor_channel_outage": 2,
+  "invoice_mismatch": 2,
+  "sla_risk": 1
+ },
+ "objective": 0.38235449634110297
+}
+K=2 objective 0.382 vs agent -0.002 ± 0.037 rules 7 weighted agreement 0.984
+bpic2019 K=4 cap=none round 1: objective 0.419 (24 evaluation episodes), rules 13
+bpic2019 K=4 cap=none round 2: objective 0.423 (24 evaluation episodes), rules 13
+bpic2019 K=4 cap=none round 3: objective 0.416 (24 evaluation episodes), rules 13
+bpic2019 K=4 cap=none round 4: objective 0.418 (24 evaluation episodes), rules 13
+bpic2019 K=4 cap=none round 5: objective 0.406 (24 evaluation episodes), rules 13
+bpic2019 K=4 cap=none round 6: objective 0.434 (24 evaluation episodes), rules 16
+bpic2019 K=4 cap=none round 7: objective 0.408 (24 evaluation episodes), rules 16
+bpic2019 K=4 cap=none round 8: objective 0.418 (24 evaluation episodes), rules 16
+bpic2019 K=4 cap=none round 9: objective 0.440 (24 evaluation episodes), rules 16
+bpic2019 K=4 cap=none round 10: objective 0.434 (24 evaluation episodes), rules 16
+{
+ "K": 4,
+ "cap": "none",
+ "round": 5,
+ "rules": {
+  "payment_run_outage": 4,
+  "vendor_channel_outage": 4,
+  "invoice_mismatch": 4,
+  "sla_risk": 1
+ },
+ "objective": 0.3767196638057118
+}
+K=4 objective 0.377 vs agent -0.008 ± 0.034 rules 13 weighted agreement 0.990
+{
+ "cap": "none",
+ "agent_objective_48": 0.3848109000187349,
+ "curve": [
+  {
+   "K": 2,
+   "round": 5,
+   "objective": 0.38235449634110297,
+   "vs_agent": -0.0024564036776319373,
+   "ci": 0.0367833181271872,
+   "rules": {
+    "payment_run_outage": 2,
+    "vendor_channel_outage": 2,
+    "invoice_mismatch": 2,
+    "sla_risk": 1
+   },
+   "total_rules": 7,
+   "weighted_agreement": 0.9840466729035415,
+   "agreement": 0.952866530704736
+  },
+  {
+   "K": 4,
+   "round": 5,
+   "objective": 0.3767196638057118,
+   "vs_agent": -0.008091236213023045,
+   "ci": 0.033635173175351786,
+   "rules": {
+    "payment_run_outage": 4,
+    "vendor_channel_outage": 4,
+    "invoice_mismatch": 4,
+    "sla_risk": 1
+   },
+   "total_rules": 13,
+   "weighted_agreement": 0.9903341127566808,
+   "agreement": 0.9732608203036484
+  }
+ ],
+ "chosen_K": 2,
+ "rule": "smallest K not significantly worse than the agent (48 evaluation episodes)"
+}

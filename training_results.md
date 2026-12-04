@@ -632,3 +632,71 @@ Non-overlapping separate intervals do imply a significant difference; overlappin
 | Why does the D2 advantage not carry over to BPIC 2019 and BPI 2012? | — | Same analysis on those logs |
 | Why does avoiding the payment block not help in BPIC 2019 D3? | A successful retry or escalation sends the item to the stage's other exits by their mined probabilities: in the loan logs mostly *accepted* (median 0.7 d), in BPIC 2019 mostly the wait for payment (invoice → paid, median 42 d). **A:** measurement artefact: the payment-block stage has a looser deadline (136 d) than the invoice stage (124 d), so a blocked item stays on track longer; **B:** the re-routed item starts a fresh invoice → paid wait that is longer than the route through the block | Cycle times and on-track status of retried vs non-retried items; if A holds, it is a limitation of stage deadlines and also explains always-escalate (1.092) and greedy (1.249) |
 | The BPI 2012 always-* baselines | **Done (2026-12-02):** rerun on 64 episodes; always substitute is the strongest D1 baseline, always escalate is better than do-nothing in D3 | — |
+
+---
+
+## Module 4: distilled DMN tables (VIPER)
+
+Method and gates: `Module 4/module4_implementation_plan.md`. One agent per log (the one selected by evaluation score) is distilled with VIPER (Bastani et al., NeurIPS 2018) into one decision tree per failure type, exported as DMN 1.3 decision tables inside a BPMN 2.0 fragment, verified (V1–V4) and benchmarked by playing the delivered DMN file. Tree size K = maximum rules per table; the size rule is still open (user, 2026-12-03); per log the size is chosen by the user.
+
+### 5. BPIC 2019 (oracle: seed 2), K = 4, 2026-12-03
+
+| | |
+|---|---|
+| Oracle | `bpic2019_loan_ppo_w1_s2_case_b0.5_noprice_100k/best_model.zip` (agent: 0.385 on the 48 evaluation episodes, 0.360 on the benchmark) |
+| Weights | no long tail (top 1% of decisions carry 1.3–1.6% of the weight), so no cap; the SLA-alert table stays one rule (17 alerts in round 0, < 200; user: option 1) |
+| VIPER | 10 rounds × 24 rollout episodes, round scoring on 24 evaluation episodes, chosen round on 48 |
+| Files | `Module 4/artifacts/bpic2019/`: `bpic2019_recovery.dmn`, `bpic2019_recovery.bpmn` (render in Camunda Modeler / bpmn.io, user), `size_curve.json`, `fidelity.json`, `verification.json/.md`, `bench_dmn_s200x64.json`, `benchmark.md` |
+
+**Size curve** (48 evaluation episodes; tree − agent with 95% interval):
+
+| K | Rules (after merging same-action splits) | Objective | vs agent | Mask violations per episode | Weighted agreement |
+|---|---|---|---|---|---|
+| 2 | 7 | 0.382 | −0.002 ± 0.037 | 5.75 (vendor channel: escalates without a free backup worker) | 98.4% |
+| **4** | **10** | **0.377** | −0.008 ± 0.034 | **0** | 99.0% |
+| 8 | 18 | 0.380 | −0.004 ± 0.037 | 0.06 (the alert table becomes a tree fitted on noise, κ −0.03) | 99.0% |
+
+K = 8 − K = 4: +0.004 ± 0.008. K = 4 chosen by the user: the smallest size as good as the agent that learned availability by itself (the original rule, smallest K not significantly worse than the agent, gives K = 2).
+
+**The tables** (days = days to the payment due date + grace; n = decisions on the 48 evaluation episodes, with the agent's agreement):
+
+| Table | If | Then | n | Agent agrees |
+|---|---|---|---|---|
+| Payment run outage | ≤ 14.2 days | substitute (pay by hand) | 4,165 | 100% |
+| | otherwise | wait for the next run | 306 | 87% |
+| Vendor channel outage | ≤ 13.0 days, no backup worker free | wait | 276 | 62% |
+| | ≤ 13.0 days, backup worker free | escalate | 306 | 100% |
+| | otherwise | wait | 2,927 | 99% |
+| Invoice mismatch | ≤ 11.7 days, no backup worker free | reassign | 206 | 94% |
+| | ≤ −8.7 days, backup worker free | reassign | 8 | 62% |
+| | −8.7 to 11.7 days, backup worker free | escalate | 11 | 82% |
+| | otherwise | wait (normal loop) | 544 | 95% |
+| SLA alert | always | substitute | 77 | 91% |
+
+**Benchmark** (the DMN file on 64 episodes per shock, seeds 200–263; difference tables − comparator, negative = tables better, bold = significant):
+
+| Shock | Tables | Agent | vs agent | Rule | vs rule | vs strongest baseline |
+|---|---|---|---|---|---|---|
+| D1 payment run | −0.015 | −0.008 | **−0.007 ± 0.003** | −0.014 | **−0.001 ± 0.001** | rule |
+| D2 vendor channel | 0.522 | 0.464 | **+0.058 ± 0.037** | 0.478 | **+0.043 ± 0.043** | rule |
+| D3 mismatch | 0.615 | 0.623 | −0.008 ± 0.025 | 1.304 | **−0.689 ± 0.093** | always reassign 0.701: **−0.085 ± 0.025** |
+| Overall | 0.374 | 0.360 | +0.014 ± 0.016 | 0.589 | **−0.215 ± 0.058** | rule |
+
+**Fidelity** (the tables as classifiers of the agent's action; on the tables' own decisions of the 48 evaluation episodes): weighted agreement 99.0%, unweighted 97.3%, mask violations 0.
+
+| Table | Accuracy | Majority class | Cohen's κ | Macro-F1 |
+|---|---|---|---|---|
+| Payment run outage | 0.990 | 0.940 | 0.915 | 0.641 |
+| Vendor channel outage | 0.961 | 0.873 | 0.798 | 0.643 |
+| Invoice mismatch | 0.941 | 0.671 | 0.870 | 0.670 |
+| SLA alert | 0.909 | 0.909 | 0 | 0.317 |
+
+Main actions are reproduced with precision and recall ≥ 0.87 (escalate in the vendor channel: precision 1.00, recall 0.90); rare actions are dropped (retry in the mismatch 38, substitute in the vendor channel 115, escalate in the payment run 5 decisions in 48 episodes: recall 0). Per-action figures and confusion matrices in `fidelity.json`.
+
+**Verification:** payment run, vendor channel and invoice mismatch pass V1–V3 (complete, unique, no escalation without a free backup worker, no retry without retries left, only allowed actions, monotone in urgency). The one-rule SLA-alert table fails "only allowed actions": substitute is not allowed when an invoice mismatch blocked the case (too few alerts in this log to learn from; reported as a finding). V4: median L∞ distance to the nearest rule with another action 0.37–0.62 (scaled inputs); no table uses the stage slack, so no slack-flip distance.
+
+**Reading:**
+- 10 rules reproduce the agent: overall equal to the agent and significantly better than the rule (−0.215), D3 significantly better than every baseline.
+- D1: the tables are slightly but significantly better than the agent and the rule; the agent was significantly worse than the rule there.
+- D2 is the price of simplicity: dropping the agent's occasional substitution in the vendor channel makes the tables significantly worse than the agent (+0.058) and borderline worse than the rule. It did not show on the 48 evaluation episodes (tables 0.527, agent 0.551), only on the independent benchmark.
+- The whole policy reads off one input, the days to the payment due date, plus the availability of a backup worker.

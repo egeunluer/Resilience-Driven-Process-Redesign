@@ -1,0 +1,5 @@
+{
+ "run": "K4_capnone",
+ "K": 4,
+ "chosen_by": "user, 2026-12-03 (smallest K not significantly worse than the agent with no mask violations; K = 8 no better than K = 4); size rule still to be fixed"
+}

@@ -542,10 +542,12 @@ class Distiller:
         out = {'run': run, 'round': fe['round'],
                'tree_distribution': {'weighted': agreement(fr, self.actions, True),
                                      'unweighted': agreement(fr, self.actions, False),
-                                     'violation_rate': violation_rates(fr)},
+                                     'violation_rate': violation_rates(fr),
+                                     'classification': classification(fr, self.actions)},
                'agent_distribution': {'weighted': agreement(ag, self.actions, True),
                                       'unweighted': agreement(ag, self.actions, False),
-                                      'violation_rate': violation_rates(ag)}}
+                                      'violation_rate': violation_rates(ag),
+                                      'classification': classification(ag, self.actions)}}
         self.dump(out, self.path('fidelity.json'))
         return out
 
@@ -563,6 +565,31 @@ def agreement(df, actions, weighted):
     out = {ft: float((ok * w)[(df['ftype'] == ft).to_numpy()].sum() / max(w[(df['ftype'] == ft).to_numpy()].sum(), 1e-12))
            for ft in df['ftype'].unique()}
     out['overall'] = float((ok * w).sum() / max(w.sum(), 1e-12))
+    return out
+
+
+def classification(df, actions):
+    """The tree as a classifier of the agent's action, per failure type: accuracy, the
+    majority-class baseline, Cohen's kappa, per-action precision / recall / F1, macro-F1
+    and the confusion matrix (rows: agent, columns: tree; a masked tree action counts as
+    the tree's choice)."""
+    from sklearn.metrics import cohen_kappa_score, confusion_matrix, precision_recall_fscore_support
+    out = {}
+    for ft in df['ftype'].unique():
+        sub = df[df['ftype'] == ft]
+        y, p = sub['agent'].to_numpy(int), sub['act'].to_numpy(int)
+        if 'violation' in sub:                 # the played action was do_nothing; the tree chose a masked one
+            p = np.where(sub['violation'].to_numpy(bool), -1, p)
+        labs = sorted(set(y) | set(p) - {-1})
+        P, R, F, S = precision_recall_fscore_support(y, p, labels=labs, zero_division=0)
+        out[ft] = {'decisions': int(len(y)), 'accuracy': float(np.mean(y == p)),
+                   'majority_baseline': float(np.bincount(y).max() / len(y)),
+                   'kappa': float(cohen_kappa_score(y, p)) if len(set(y) | set(p)) > 1 else float('nan'),
+                   'macro_f1': float(F.mean()),
+                   'per_action': {actions[l]: {'precision': float(a), 'recall': float(b), 'f1': float(c), 'support': int(d)}
+                                  for l, a, b, c, d in zip(labs, P, R, F, S)},
+                   'confusion': {'labels': [actions[l] for l in labs],
+                                 'matrix': confusion_matrix(y, p, labels=labs).tolist()}}
     return out
 
 

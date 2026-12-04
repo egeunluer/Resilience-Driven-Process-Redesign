@@ -1,0 +1,56 @@
+{
+ "cap": "none",
+ "agent_objective_48": 0.3848109000187349,
+ "curve": [
+  {
+   "K": 2,
+   "round": 5,
+   "objective": 0.38235449634110297,
+   "vs_agent": -0.0024564036776319373,
+   "ci": 0.0367833181271872,
+   "rules": {
+    "payment_run_outage": 2,
+    "vendor_channel_outage": 2,
+    "invoice_mismatch": 2,
+    "sla_risk": 1
+   },
+   "total_rules": 7,
+   "weighted_agreement": 0.9840466729035415,
+   "agreement": 0.952866530704736
+  },
+  {
+   "K": 4,
+   "round": 5,
+   "objective": 0.3767196638057118,
+   "vs_agent": -0.008091236213023045,
+   "ci": 0.033635173175351786,
+   "rules": {
+    "payment_run_outage": 4,
+    "vendor_channel_outage": 4,
+    "invoice_mismatch": 4,
+    "sla_risk": 1
+   },
+   "total_rules": 13,
+   "weighted_agreement": 0.9903341127566808,
+   "agreement": 0.9732608203036484
+  },
+  {
+   "K": 8,
+   "round": 7,
+   "objective": 0.3804118792043018,
+   "vs_agent": -0.0043990208144330965,
+   "ci": 0.036832124788594246,
+   "rules": {
+    "payment_run_outage": 5,
+    "vendor_channel_outage": 8,
+    "invoice_mismatch": 8,
+    "sla_risk": 8
+   },
+   "total_rules": 29,
+   "weighted_agreement": 0.9897128339177849,
+   "agreement": 0.9725592470801678
+  }
+ ],
+ "chosen_K": 2,
+ "rule": "smallest K not significantly worse than the agent (48 evaluation episodes)"
+}

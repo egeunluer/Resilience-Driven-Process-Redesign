@@ -1,0 +1,157 @@
+{
+ "payment_run_outage": {
+  "complete": {
+   "status": "pass"
+  },
+  "unique": {
+   "status": "pass"
+  },
+  "no_escalation_without_free_backup_worker": {
+   "status": "pass"
+  },
+  "no_retry_without_retries_left": {
+   "status": "pass"
+  },
+  "only_allowed_actions": {
+   "status": "pass"
+  },
+  "escalate_monotone": {
+   "status": "pass",
+   "note": "slack not used"
+  },
+  "waiting_monotone": {
+   "status": "pass",
+   "note": "slack not used"
+  },
+  "robustness": {
+   "decisions": 8942,
+   "never_flips_share": 0.0,
+   "eps_median": 0.37178242206573486,
+   "eps_p10": 0.258578896522522,
+   "share_eps_lt_0.05": 0.00022366360993066427,
+   "slack_flip_hours_median": null,
+   "slack_flip_hours_p10": null,
+   "slack_flip_decisions": 0
+  }
+ },
+ "vendor_channel_outage": {
+  "complete": {
+   "status": "pass"
+  },
+  "unique": {
+   "status": "pass"
+  },
+  "no_escalation_without_free_backup_worker": {
+   "status": "pass"
+  },
+  "no_retry_without_retries_left": {
+   "status": "pass"
+  },
+  "only_allowed_actions": {
+   "status": "pass"
+  },
+  "escalate_monotone": {
+   "status": "pass",
+   "note": "slack not used"
+  },
+  "waiting_monotone": {
+   "status": "pass",
+   "note": "slack not used"
+  },
+  "robustness": {
+   "decisions": 7017,
+   "never_flips_share": 0.0,
+   "eps_median": 0.5800902843475342,
+   "eps_p10": 0.25,
+   "share_eps_lt_0.05": 0.009975773122416987,
+   "slack_flip_hours_median": null,
+   "slack_flip_hours_p10": null,
+   "slack_flip_decisions": 0
+  }
+ },
+ "invoice_mismatch": {
+  "complete": {
+   "status": "pass"
+  },
+  "unique": {
+   "status": "pass"
+  },
+  "no_escalation_without_free_backup_worker": {
+   "status": "pass"
+  },
+  "no_retry_without_retries_left": {
+   "status": "pass"
+  },
+  "only_allowed_actions": {
+   "status": "pass"
+  },
+  "escalate_monotone": {
+   "status": "pass",
+   "note": "slack not used"
+  },
+  "waiting_monotone": {
+   "status": "pass",
+   "note": "slack not used"
+  },
+  "robustness": {
+   "decisions": 1538,
+   "never_flips_share": 0.0,
+   "eps_median": 0.6230064630508423,
+   "eps_p10": 0.23344969749450684,
+   "share_eps_lt_0.05": 0.02600780234070221,
+   "slack_flip_hours_median": null,
+   "slack_flip_hours_p10": null,
+   "slack_flip_decisions": 0
+  }
+ },
+ "sla_risk": {
+  "complete": {
+   "status": "pass"
+  },
+  "unique": {
+   "status": "pass"
+  },
+  "no_escalation_without_free_backup_worker": {
+   "status": "pass"
+  },
+  "no_retry_without_retries_left": {
+   "status": "pass"
+  },
+  "only_allowed_actions": {
+   "status": "fail",
+   "cases": [
+    {
+     "rule": 0,
+     "action": "substitute",
+     "cause": "invoice_mismatch"
+    }
+   ]
+  },
+  "escalate_monotone": {
+   "status": "pass",
+   "note": "slack not used"
+  },
+  "waiting_monotone": {
+   "status": "pass",
+   "note": "slack not used"
+  },
+  "robustness": {
+   "decisions": 129,
+   "never_flips_share": 1.0,
+   "eps_median": null,
+   "eps_p10": null,
+   "share_eps_lt_0.05": 0.0,
+   "slack_flip_hours_median": null,
+   "slack_flip_hours_p10": null,
+   "slack_flip_decisions": 0
+  }
+ },
+ "_source": {
+  "dmn": "/Users/egeunluer/Desktop/altinci-donem/Thesis/Resilience-Driven-Process-Redesign/Module 4/artifacts/bpic2019/bpic2019_recovery.dmn",
+  "records": [
+   "/Users/egeunluer/Desktop/altinci-donem/Thesis/Resilience-Driven-Process-Redesign/Module 4/artifacts/bpic2019/eval_agent_records.parquet",
+   "/Users/egeunluer/Desktop/altinci-donem/Thesis/Resilience-Driven-Process-Redesign/Module 4/artifacts/bpic2019/K4_capnone/final_records.parquet"
+  ],
+  "note": "V4 on the 48 evaluation episodes (agent and tree decisions)"
+ }
+}
