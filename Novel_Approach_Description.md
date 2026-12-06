@@ -78,7 +78,11 @@ Mined from the log, with no assumptions:
 
 ### 2.3 Resources
 - **Constrained pool:** for each work item, the 3 most active workers in the log,
-  16 workers in total.
+  16 workers in total. Why: with all 145 workers the staff is busy 4% of the time, so
+  a shock leaves no backlog and escalation or reassignment have no effect; top 3 is the
+  smallest pool that still passes all validation checks (36% utilisation), and it leaves
+  the next-ranked workers free to form the escalation team. The same rule is used for
+  every log.
 - **Fixed dispatcher:** each work session goes to the fastest free qualified worker,
   otherwise into a first-in-first-out queue per work item. The dispatcher never
   changes; the agent does not allocate resources.

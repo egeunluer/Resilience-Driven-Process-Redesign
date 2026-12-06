@@ -367,6 +367,22 @@ evaluation (Phase 8) if it matters.
   | top 2 per work item | 10 | 63% | 21.2 / 36.9 d | 8/9 |
 
   With the top-3 pool, queues start to form (8–9% of requests wait over an hour).
+
+  **Why a constrained pool (the reason for the top-3 rule).** With all 145 workers of BPIC 2017 the
+  simulated staff is busy 4% of the time, so cases almost never wait for a worker. Then a shock leaves
+  no backlog (the held-back cases are cleared at once after the restore), the actions that work
+  through capacity have nothing to act on (escalate sends the case to a backup worker, reassign moves
+  it to the front of the queue), and the trade-off the agent should learn (spend scarce help on this
+  case or keep it for a more urgent one) does not exist. The pool was therefore shrunk step by step
+  (the k most active workers per work item) while checking the validation: **top 3 is the smallest
+  pool that still passes all 9 checks** (36% utilisation, cycle times as in the log); top 2 fails one.
+  The constrained pool also defines the escalation team: the next-ranked real workers just outside the
+  pool, who only take escalations (Phase 6). For consistency the same top-3 rule is used for every log
+  (BPI 2012, BPIC 2019, BPI 2013); where the pool cannot carry the full volume, the volume is scaled
+  instead (BPIC 2019 10%, BPI 2013 9.1%). For a log without a resource column (e.g. `sp2020.csv`) the
+  rule cannot be applied: a pool of 3 + 2 anonymous workers would be an assumption for consistency
+  only, and the check that justifies the size (smallest pool that still reproduces the log) is not
+  available, because the processing times would themselves be calibrated to the assumed pool.
   Q_ref is still from the full pool and must be recalibrated for the chosen pool.
 - `Module 1/artifacts/bpic2017_disruptions.json`: log-specific scenarios, 2 levels each.
   - **D1 offer dispatch outage:** blocks the complete → await_customer transition.
@@ -1810,6 +1826,58 @@ objective (lower is better, do-nothing = 1):
   carries no price. Loss ratio 0.043, cost ratio 0.195.
 
 Next (pending the user): seeds 1 and 2 with the price, as for the other logs.
+
+**BPI 2013 given up (user, 2026-12-03).** The agent stays worse than the rule; kept as a documented
+negative case (results in `training_results.md`, entry 4).
+
+#### Candidate logs considered and rejected (2026-12-06)
+
+**BPI Challenge 2018 (EU direct payments, Germany).** 43,809 applications, 2.51 M events, application
+years 2015–2017. Rejected on the profile alone, without building:
+- one arrival wave per year (99% of the applications start in April–May), not a continuous stream;
+- cases last 9 months (median 267 d, p90 622 d), so a 72–120 h shock is negligible;
+- payment is one batch run per year (2015 paid in Feb 2016, 2016 in Jan 2017, 2017 in Jan 2018), so
+  lateness is decided per year, not per case;
+- user `727350` has 749k events (30% of the log, ~5,600 per day): a batch account under a human-looking
+  id; 57% of the remaining human-looking events are marked automatic;
+- strongly seasonal human work (≈1k events in May, 47–67k in December).
+
+**sp2020.csv (device repair).** 23,906 repair cases, 178k events, Jan 2018 – Jun 2019, ~44 devices
+received per day; columns case, activity, timestamp, `REPAIR_IN_TIME_5D`, device type, service point;
+**no resource column**.
+- Mined: `REPAIR_IN_TIME_5D` is exactly InDelivery − DeviceReceived ≤ 5 calendar days (100% agreement),
+  a real per-case deadline; 35% of the cases meet it. Two paths: 63% received → repaired → shipped;
+  37% received → diagnosed → quote sent (Transmission) → customer approves (median 20 h) → repaired →
+  shipped (14% in time). StockEntry happens on the shipping day (outgoing stock, not a wait for parts).
+  InDelivery, Letter and StockEntry carry only a date. Workshop calendar Mon–Sat 7–16 h.
+- Without workers the start-time repair used for BPIC 2019 (start = max(enablement, availability)) loses
+  its availability part and falls back to the naive estimate (on BPI 2012: 17× too long). Processing
+  times can only be **calibrated through simulation** (Fracca et al., CAiSE 2022).
+- **Calibration test** (`Module 1/sp2020_feasibility/calibrate_sp2020.py`, outputs `calibration.json/.md`;
+  standalone SimPy model, not the pipeline): 3 anonymous workers per pool (pool A: repair without quote
+  and diagnosis; pool B: repair after approval), lognormal processing times (cv 1), arrivals and customer
+  approval times replayed from the log, starting guess p10 of the task times, 1-D search per pool and
+  volume scale, validation against the log.
+
+  | Scale | Mean processing A / B (h) | Utilisation A / B | Without quote: days to ship (p10/p25/p50/p75/p90) | In time |
+  |---|---|---|---|---|
+  | log | – | – | 0 / 1 / 6 / 15 / 29 | 0.35 |
+  | 1.0 | 0.48 / 1.12 | 0.91 / 0.79 | 0 / 0 / 1 / 11 / 17 | 0.56 |
+  | 0.5 | 0.84 / 1.96 | 0.80 / 0.69 | 0 / 0 / 1 / 2 / 5 | 0.84 |
+  | 0.25 | 1.96 / 4.55 | 0.93 / 0.79 | 0 / 1 / 3 / 12 / 19 | 0.50 |
+  | 0.1 | 4.55 / 10.57 | 0.89 / 0.74 | 1 / 1 / 4 / 10 / 14 | 0.44 |
+
+  1. The processing time follows the assumed staffing, not the data: from 0.5 h at full volume to 4.6 h
+     at 10%, utilisation ~0.8–0.9 every time (the fit saturates 3 workers at any volume).
+  2. No scale reproduces the log (median 1–4 d against 6 d, in time 44–84% against 35%): a 3-worker
+     queue gives short waits or bursty backlogs near saturation, not the log's moderate median with a
+     long tail.
+  3. Most of the delay is probably time without any worker and nothing logged (external repair, parts,
+     devices set aside). A workerless wait replayed from the log would fit, but then the processing
+     time is not identified at all.
+- **Rejected (user, 2026-12-06):** processing times, staffing and volume scale would all be fitted
+  assumptions, the queueing model still does not reproduce the delays, and every other log mines its
+  workers and their work times. Reported as considered: an explicit per-case SLA, but no resources.
 
 ### Phase 10 — Distillation (Module 4) ⬜
 
