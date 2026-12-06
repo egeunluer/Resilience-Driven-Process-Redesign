@@ -2,8 +2,58 @@
 <definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" id="bpic2019_recovery" name="Recovery decisions (bpic2019)" namespace="http://thesis/resilience/bpic2019">
   <decision id="decide_payment_run_outage" name="Recovery action: payment_run_outage">
     <decisionTable id="decide_payment_run_outage_table" hitPolicy="UNIQUE">
-      <input id="decide_payment_run_outage_in0" label="Days to the offer expiry / payment due date (31 = 31 or more, or none)">
+      <input id="decide_payment_run_outage_in0" label="Hours since the shock began (168 = a week or more)">
         <inputExpression id="decide_payment_run_outage_ex0" typeRef="number">
+          <text>hours_since_onset</text>
+        </inputExpression>
+      </input>
+      <input id="decide_payment_run_outage_in1" label="Hour of the day">
+        <inputExpression id="decide_payment_run_outage_ex1" typeRef="number">
+          <text>hour_of_day</text>
+        </inputExpression>
+      </input>
+      <input id="decide_payment_run_outage_in2" label="Recovery decisions waiting (100 = 100 or more)">
+        <inputExpression id="decide_payment_run_outage_ex2" typeRef="number">
+          <text>decisions_waiting</text>
+        </inputExpression>
+      </input>
+      <input id="decide_payment_run_outage_in3" label="Cases hit by the shock so far (500 = 500 or more)">
+        <inputExpression id="decide_payment_run_outage_ex3" typeRef="number">
+          <text>cases_hit</text>
+        </inputExpression>
+      </input>
+      <input id="decide_payment_run_outage_in4" label="Open cases on track, rolling mean (%)">
+        <inputExpression id="decide_payment_run_outage_ex4" typeRef="number">
+          <text>on_track_pct_rolling</text>
+        </inputExpression>
+      </input>
+      <input id="decide_payment_run_outage_in5" label="Open cases (10000 = 10000 or more)">
+        <inputExpression id="decide_payment_run_outage_ex5" typeRef="number">
+          <text>open_cases</text>
+        </inputExpression>
+      </input>
+      <input id="decide_payment_run_outage_in6" label="Work items waiting for a worker (200 = 200 or more)">
+        <inputExpression id="decide_payment_run_outage_ex6" typeRef="number">
+          <text>work_items_queued</text>
+        </inputExpression>
+      </input>
+      <input id="decide_payment_run_outage_in7" label="Stage of the case">
+        <inputExpression id="decide_payment_run_outage_ex7" typeRef="string">
+          <text>stage</text>
+        </inputExpression>
+      </input>
+      <input id="decide_payment_run_outage_in8" label="Slack: time left to the stage deadline (% of the deadline; 100 = no deadline)">
+        <inputExpression id="decide_payment_run_outage_ex8" typeRef="number">
+          <text>slack_pct_of_deadline</text>
+        </inputExpression>
+      </input>
+      <input id="decide_payment_run_outage_in9" label="Case age (days; 60 = 60 or more)">
+        <inputExpression id="decide_payment_run_outage_ex9" typeRef="number">
+          <text>case_age_days</text>
+        </inputExpression>
+      </input>
+      <input id="decide_payment_run_outage_in10" label="Days to the offer expiry / payment due date (31 = 31 or more, or none)">
+        <inputExpression id="decide_payment_run_outage_ex10" typeRef="number">
           <text>days_to_external_deadline</text>
         </inputExpression>
       </input>
@@ -13,20 +63,626 @@
         </outputValues>
       </output>
       <rule id="decide_payment_run_outage_r0">
-        <description>92.4% of decisions; agrees with the agent on 100% (weighted)</description>
+        <description>92.6% of decisions; agrees with the agent on 100% (weighted)</description>
         <inputEntry id="decide_payment_run_outage_r0_i0">
-          <text>&lt;= 14.2055</text>
+          <text>&lt;= 93.5667</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r0_i1">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r0_i2">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r0_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r0_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r0_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r0_i6">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r0_i7">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r0_i8">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r0_i9">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r0_i10">
+          <text>&lt;= 16.9516</text>
         </inputEntry>
         <outputEntry id="decide_payment_run_outage_r0_o">
           <text>&quot;substitute&quot;</text>
         </outputEntry>
       </rule>
       <rule id="decide_payment_run_outage_r1">
-        <description>7.6% of decisions; agrees with the agent on 87% (weighted)</description>
+        <description>0.0% of decisions; agrees with the agent on 84% (weighted)</description>
         <inputEntry id="decide_payment_run_outage_r1_i0">
-          <text>&gt; 14.2055</text>
+          <text>&gt; 93.5667</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r1_i1">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r1_i2">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r1_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r1_i4">
+          <text>&lt;= 86.7895</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r1_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r1_i6">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r1_i7">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r1_i8">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r1_i9">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r1_i10">
+          <text>&lt;= 16.9516</text>
         </inputEntry>
         <outputEntry id="decide_payment_run_outage_r1_o">
+          <text>&quot;substitute&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_payment_run_outage_r2">
+        <description>0.1% of decisions; agrees with the agent on 95% (weighted)</description>
+        <inputEntry id="decide_payment_run_outage_r2_i0">
+          <text>&gt; 93.5667</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r2_i1">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r2_i2">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r2_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r2_i4">
+          <text>&gt; 86.7895</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r2_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r2_i6">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r2_i7">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r2_i8">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r2_i9">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r2_i10">
+          <text>&lt;= 16.9516</text>
+        </inputEntry>
+        <outputEntry id="decide_payment_run_outage_r2_o">
+          <text>&quot;escalate&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_payment_run_outage_r3">
+        <description>0.0% of decisions; agrees with the agent on 100% (weighted)</description>
+        <inputEntry id="decide_payment_run_outage_r3_i0">
+          <text>&lt;= 21.2875</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r3_i1">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r3_i2">
+          <text>&lt;= 63.5</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r3_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r3_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r3_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r3_i6">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r3_i7">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r3_i8">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r3_i9">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r3_i10">
+          <text>(16.9516..25.2033]</text>
+        </inputEntry>
+        <outputEntry id="decide_payment_run_outage_r3_o">
+          <text>&quot;substitute&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_payment_run_outage_r4">
+        <description>0.5% of decisions; agrees with the agent on 91% (weighted)</description>
+        <inputEntry id="decide_payment_run_outage_r4_i0">
+          <text>&lt;= 21.2875</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r4_i1">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r4_i2">
+          <text>&lt;= 63.5</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r4_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r4_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r4_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r4_i6">
+          <text>&lt;= 112.5</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r4_i7">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r4_i8">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r4_i9">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r4_i10">
+          <text>&gt; 25.2033</text>
+        </inputEntry>
+        <outputEntry id="decide_payment_run_outage_r4_o">
+          <text>&quot;do_nothing&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_payment_run_outage_r5">
+        <description>0.0% of decisions; agrees with the agent on 32% (weighted)</description>
+        <inputEntry id="decide_payment_run_outage_r5_i0">
+          <text>&lt;= 21.2875</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r5_i1">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r5_i2">
+          <text>&lt;= 63.5</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r5_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r5_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r5_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r5_i6">
+          <text>&gt; 112.5</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r5_i7">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r5_i8">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r5_i9">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r5_i10">
+          <text>&gt; 25.2033</text>
+        </inputEntry>
+        <outputEntry id="decide_payment_run_outage_r5_o">
+          <text>&quot;substitute&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_payment_run_outage_r6">
+        <description>0.0% of decisions; agrees with the agent on 87% (weighted)</description>
+        <inputEntry id="decide_payment_run_outage_r6_i0">
+          <text>&lt;= 21.2875</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r6_i1">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r6_i2">
+          <text>&gt; 63.5</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r6_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r6_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r6_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r6_i6">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r6_i7">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r6_i8">
+          <text>&lt;= -16.9384</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r6_i9">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r6_i10">
+          <text>&gt; 16.9516</text>
+        </inputEntry>
+        <outputEntry id="decide_payment_run_outage_r6_o">
+          <text>&quot;do_nothing&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_payment_run_outage_r7">
+        <description>1.2% of decisions; agrees with the agent on 88% (weighted)</description>
+        <inputEntry id="decide_payment_run_outage_r7_i0">
+          <text>&lt;= 21.2875</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r7_i1">
+          <text>&lt;= 14.8</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r7_i2">
+          <text>&gt; 63.5</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r7_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r7_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r7_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r7_i6">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r7_i7">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r7_i8">
+          <text>&gt; -16.9384</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r7_i9">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r7_i10">
+          <text>&gt; 16.9516</text>
+        </inputEntry>
+        <outputEntry id="decide_payment_run_outage_r7_o">
+          <text>&quot;substitute&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_payment_run_outage_r8">
+        <description>0.0% of decisions; agrees with the agent on 100% (weighted)</description>
+        <inputEntry id="decide_payment_run_outage_r8_i0">
+          <text>&lt;= 21.2875</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r8_i1">
+          <text>&gt; 14.8</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r8_i2">
+          <text>&gt; 63.5</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r8_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r8_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r8_i5">
+          <text>&lt;= 5379</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r8_i6">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r8_i7">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r8_i8">
+          <text>&gt; -16.9384</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r8_i9">
+          <text>&lt;= 32.2215</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r8_i10">
+          <text>&gt; 16.9516</text>
+        </inputEntry>
+        <outputEntry id="decide_payment_run_outage_r8_o">
+          <text>&quot;do_nothing&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_payment_run_outage_r9">
+        <description>0.1% of decisions; agrees with the agent on 91% (weighted)</description>
+        <inputEntry id="decide_payment_run_outage_r9_i0">
+          <text>&lt;= 21.2875</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r9_i1">
+          <text>&gt; 14.8</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r9_i2">
+          <text>&gt; 63.5</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r9_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r9_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r9_i5">
+          <text>&lt;= 5379</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r9_i6">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r9_i7">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r9_i8">
+          <text>&gt; -16.9384</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r9_i9">
+          <text>&gt; 32.2215</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r9_i10">
+          <text>&gt; 16.9516</text>
+        </inputEntry>
+        <outputEntry id="decide_payment_run_outage_r9_o">
+          <text>&quot;substitute&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_payment_run_outage_r10">
+        <description>0.1% of decisions; agrees with the agent on 89% (weighted)</description>
+        <inputEntry id="decide_payment_run_outage_r10_i0">
+          <text>&lt;= 21.2875</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r10_i1">
+          <text>&gt; 14.8</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r10_i2">
+          <text>&gt; 63.5</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r10_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r10_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r10_i5">
+          <text>&gt; 5379</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r10_i6">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r10_i7">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r10_i8">
+          <text>&gt; -16.9384</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r10_i9">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r10_i10">
+          <text>&gt; 16.9516</text>
+        </inputEntry>
+        <outputEntry id="decide_payment_run_outage_r10_o">
+          <text>&quot;do_nothing&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_payment_run_outage_r11">
+        <description>0.7% of decisions; agrees with the agent on 91% (weighted)</description>
+        <inputEntry id="decide_payment_run_outage_r11_i0">
+          <text>(21.2875..28.6314]</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r11_i1">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r11_i2">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r11_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r11_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r11_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r11_i6">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r11_i7">
+          <text>not(&quot;payment_block&quot;)</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r11_i8">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r11_i9">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r11_i10">
+          <text>&gt; 16.9516</text>
+        </inputEntry>
+        <outputEntry id="decide_payment_run_outage_r11_o">
+          <text>&quot;do_nothing&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_payment_run_outage_r12">
+        <description>0.1% of decisions; agrees with the agent on 81% (weighted)</description>
+        <inputEntry id="decide_payment_run_outage_r12_i0">
+          <text>(21.2875..28.6314]</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r12_i1">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r12_i2">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r12_i3">
+          <text>&lt;= 150.5</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r12_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r12_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r12_i6">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r12_i7">
+          <text>&quot;payment_block&quot;</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r12_i8">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r12_i9">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r12_i10">
+          <text>&gt; 16.9516</text>
+        </inputEntry>
+        <outputEntry id="decide_payment_run_outage_r12_o">
+          <text>&quot;do_nothing&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_payment_run_outage_r13">
+        <description>0.1% of decisions; agrees with the agent on 91% (weighted)</description>
+        <inputEntry id="decide_payment_run_outage_r13_i0">
+          <text>(21.2875..28.6314]</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r13_i1">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r13_i2">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r13_i3">
+          <text>&gt; 150.5</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r13_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r13_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r13_i6">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r13_i7">
+          <text>&quot;payment_block&quot;</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r13_i8">
+          <text>&lt;= 38.2173</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r13_i9">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r13_i10">
+          <text>&gt; 16.9516</text>
+        </inputEntry>
+        <outputEntry id="decide_payment_run_outage_r13_o">
+          <text>&quot;do_nothing&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_payment_run_outage_r14">
+        <description>0.1% of decisions; agrees with the agent on 65% (weighted)</description>
+        <inputEntry id="decide_payment_run_outage_r14_i0">
+          <text>(21.2875..28.6314]</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r14_i1">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r14_i2">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r14_i3">
+          <text>&gt; 150.5</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r14_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r14_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r14_i6">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r14_i7">
+          <text>&quot;payment_block&quot;</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r14_i8">
+          <text>&gt; 38.2173</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r14_i9">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r14_i10">
+          <text>&gt; 16.9516</text>
+        </inputEntry>
+        <outputEntry id="decide_payment_run_outage_r14_o">
+          <text>&quot;substitute&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_payment_run_outage_r15">
+        <description>4.3% of decisions; agrees with the agent on 100% (weighted)</description>
+        <inputEntry id="decide_payment_run_outage_r15_i0">
+          <text>&gt; 28.6314</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r15_i1">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r15_i2">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r15_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r15_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r15_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r15_i6">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r15_i7">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r15_i8">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r15_i9">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_payment_run_outage_r15_i10">
+          <text>&gt; 16.9516</text>
+        </inputEntry>
+        <outputEntry id="decide_payment_run_outage_r15_o">
           <text>&quot;do_nothing&quot;</text>
         </outputEntry>
       </rule>
@@ -34,13 +690,38 @@
   </decision>
   <decision id="decide_vendor_channel_outage" name="Recovery action: vendor_channel_outage">
     <decisionTable id="decide_vendor_channel_outage_table" hitPolicy="UNIQUE">
-      <input id="decide_vendor_channel_outage_in0" label="Free backup workers">
+      <input id="decide_vendor_channel_outage_in0" label="Hours since the shock began (168 = a week or more)">
         <inputExpression id="decide_vendor_channel_outage_ex0" typeRef="number">
+          <text>hours_since_onset</text>
+        </inputExpression>
+      </input>
+      <input id="decide_vendor_channel_outage_in1" label="Free backup workers">
+        <inputExpression id="decide_vendor_channel_outage_ex1" typeRef="number">
           <text>free_backup_workers</text>
         </inputExpression>
       </input>
-      <input id="decide_vendor_channel_outage_in1" label="Days to the offer expiry / payment due date (31 = 31 or more, or none)">
-        <inputExpression id="decide_vendor_channel_outage_ex1" typeRef="number">
+      <input id="decide_vendor_channel_outage_in2" label="Cases hit by the shock so far (500 = 500 or more)">
+        <inputExpression id="decide_vendor_channel_outage_ex2" typeRef="number">
+          <text>cases_hit</text>
+        </inputExpression>
+      </input>
+      <input id="decide_vendor_channel_outage_in3" label="Open cases on track, Q (%)">
+        <inputExpression id="decide_vendor_channel_outage_ex3" typeRef="number">
+          <text>on_track_pct</text>
+        </inputExpression>
+      </input>
+      <input id="decide_vendor_channel_outage_in4" label="Slack: time left to the stage deadline (% of the deadline; 100 = no deadline)">
+        <inputExpression id="decide_vendor_channel_outage_ex4" typeRef="number">
+          <text>slack_pct_of_deadline</text>
+        </inputExpression>
+      </input>
+      <input id="decide_vendor_channel_outage_in5" label="Case age (days; 60 = 60 or more)">
+        <inputExpression id="decide_vendor_channel_outage_ex5" typeRef="number">
+          <text>case_age_days</text>
+        </inputExpression>
+      </input>
+      <input id="decide_vendor_channel_outage_in6" label="Days to the offer expiry / payment due date (31 = 31 or more, or none)">
+        <inputExpression id="decide_vendor_channel_outage_ex6" typeRef="number">
           <text>days_to_external_deadline</text>
         </inputExpression>
       </input>
@@ -50,38 +731,434 @@
         </outputValues>
       </output>
       <rule id="decide_vendor_channel_outage_r0">
-        <description>8.2% of decisions; agrees with the agent on 76% (weighted)</description>
+        <description>2.6% of decisions; agrees with the agent on 99% (weighted)</description>
         <inputEntry id="decide_vendor_channel_outage_r0_i0">
-          <text>&lt;= 0.5</text>
+          <text>&lt;= 71.4191</text>
         </inputEntry>
         <inputEntry id="decide_vendor_channel_outage_r0_i1">
-          <text>&lt;= 13.0172</text>
+          <text>&lt;= 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r0_i2">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r0_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r0_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r0_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r0_i6">
+          <text>&lt;= -18.5196</text>
         </inputEntry>
         <outputEntry id="decide_vendor_channel_outage_r0_o">
-          <text>&quot;do_nothing&quot;</text>
+          <text>&quot;substitute&quot;</text>
         </outputEntry>
       </rule>
       <rule id="decide_vendor_channel_outage_r1">
-        <description>8.0% of decisions; agrees with the agent on 100% (weighted)</description>
+        <description>0.8% of decisions; agrees with the agent on 85% (weighted)</description>
         <inputEntry id="decide_vendor_channel_outage_r1_i0">
-          <text>&gt; 0.5</text>
+          <text>&gt; 71.4191</text>
         </inputEntry>
         <inputEntry id="decide_vendor_channel_outage_r1_i1">
-          <text>&lt;= 13.0172</text>
+          <text>&lt;= 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r1_i2">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r1_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r1_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r1_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r1_i6">
+          <text>&lt;= -18.5196</text>
         </inputEntry>
         <outputEntry id="decide_vendor_channel_outage_r1_o">
-          <text>&quot;escalate&quot;</text>
+          <text>&quot;do_nothing&quot;</text>
         </outputEntry>
       </rule>
       <rule id="decide_vendor_channel_outage_r2">
-        <description>83.8% of decisions; agrees with the agent on 99% (weighted)</description>
+        <description>0.2% of decisions; agrees with the agent on 65% (weighted)</description>
         <inputEntry id="decide_vendor_channel_outage_r2_i0">
-          <text>-</text>
+          <text>&lt;= 7.17364</text>
         </inputEntry>
         <inputEntry id="decide_vendor_channel_outage_r2_i1">
-          <text>&gt; 13.0172</text>
+          <text>&lt;= 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r2_i2">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r2_i3">
+          <text>&lt;= 87.4935</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r2_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r2_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r2_i6">
+          <text>(-18.5196..13.1394]</text>
         </inputEntry>
         <outputEntry id="decide_vendor_channel_outage_r2_o">
+          <text>&quot;substitute&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_vendor_channel_outage_r3">
+        <description>0.2% of decisions; agrees with the agent on 72% (weighted)</description>
+        <inputEntry id="decide_vendor_channel_outage_r3_i0">
+          <text>&lt;= 7.17364</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r3_i1">
+          <text>&lt;= 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r3_i2">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r3_i3">
+          <text>&gt; 87.4935</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r3_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r3_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r3_i6">
+          <text>(-18.5196..13.1394]</text>
+        </inputEntry>
+        <outputEntry id="decide_vendor_channel_outage_r3_o">
+          <text>&quot;do_nothing&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_vendor_channel_outage_r4">
+        <description>4.6% of decisions; agrees with the agent on 97% (weighted)</description>
+        <inputEntry id="decide_vendor_channel_outage_r4_i0">
+          <text>&gt; 7.17364</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r4_i1">
+          <text>&lt;= 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r4_i2">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r4_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r4_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r4_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r4_i6">
+          <text>(-18.5196..13.1394]</text>
+        </inputEntry>
+        <outputEntry id="decide_vendor_channel_outage_r4_o">
+          <text>&quot;do_nothing&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_vendor_channel_outage_r5">
+        <description>7.7% of decisions; agrees with the agent on 100% (weighted)</description>
+        <inputEntry id="decide_vendor_channel_outage_r5_i0">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r5_i1">
+          <text>&gt; 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r5_i2">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r5_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r5_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r5_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r5_i6">
+          <text>&lt;= 13.1394</text>
+        </inputEntry>
+        <outputEntry id="decide_vendor_channel_outage_r5_o">
+          <text>&quot;escalate&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_vendor_channel_outage_r6">
+        <description>1.1% of decisions; agrees with the agent on 100% (weighted)</description>
+        <inputEntry id="decide_vendor_channel_outage_r6_i0">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r6_i1">
+          <text>&lt;= 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r6_i2">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r6_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r6_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r6_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r6_i6">
+          <text>(13.1394..17.0299]</text>
+        </inputEntry>
+        <outputEntry id="decide_vendor_channel_outage_r6_o">
+          <text>&quot;do_nothing&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_vendor_channel_outage_r7">
+        <description>0.2% of decisions; agrees with the agent on 82% (weighted)</description>
+        <inputEntry id="decide_vendor_channel_outage_r7_i0">
+          <text>&lt;= 33.5278</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r7_i1">
+          <text>&gt; 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r7_i2">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r7_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r7_i4">
+          <text>&lt;= 84.5906</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r7_i5">
+          <text>&lt;= 50.66</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r7_i6">
+          <text>(13.1394..17.0299]</text>
+        </inputEntry>
+        <outputEntry id="decide_vendor_channel_outage_r7_o">
+          <text>&quot;escalate&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_vendor_channel_outage_r8">
+        <description>0.1% of decisions; agrees with the agent on 76% (weighted)</description>
+        <inputEntry id="decide_vendor_channel_outage_r8_i0">
+          <text>&lt;= 33.5278</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r8_i1">
+          <text>&gt; 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r8_i2">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r8_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r8_i4">
+          <text>&gt; 84.5906</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r8_i5">
+          <text>&lt;= 50.66</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r8_i6">
+          <text>(13.1394..17.0299]</text>
+        </inputEntry>
+        <outputEntry id="decide_vendor_channel_outage_r8_o">
+          <text>&quot;do_nothing&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_vendor_channel_outage_r9">
+        <description>0.4% of decisions; agrees with the agent on 84% (weighted)</description>
+        <inputEntry id="decide_vendor_channel_outage_r9_i0">
+          <text>&gt; 33.5278</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r9_i1">
+          <text>&gt; 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r9_i2">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r9_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r9_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r9_i5">
+          <text>&lt;= 50.66</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r9_i6">
+          <text>(13.1394..17.0299]</text>
+        </inputEntry>
+        <outputEntry id="decide_vendor_channel_outage_r9_o">
+          <text>&quot;do_nothing&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_vendor_channel_outage_r10">
+        <description>0.4% of decisions; agrees with the agent on 98% (weighted)</description>
+        <inputEntry id="decide_vendor_channel_outage_r10_i0">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r10_i1">
+          <text>&gt; 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r10_i2">
+          <text>&lt;= 175</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r10_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r10_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r10_i5">
+          <text>&gt; 50.66</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r10_i6">
+          <text>(13.1394..17.0299]</text>
+        </inputEntry>
+        <outputEntry id="decide_vendor_channel_outage_r10_o">
+          <text>&quot;escalate&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_vendor_channel_outage_r11">
+        <description>0.0% of decisions; agrees with the agent on 100% (weighted)</description>
+        <inputEntry id="decide_vendor_channel_outage_r11_i0">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r11_i1">
+          <text>&gt; 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r11_i2">
+          <text>&gt; 175</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r11_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r11_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r11_i5">
+          <text>&gt; 50.66</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r11_i6">
+          <text>(13.1394..14.4954]</text>
+        </inputEntry>
+        <outputEntry id="decide_vendor_channel_outage_r11_o">
+          <text>&quot;escalate&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_vendor_channel_outage_r12">
+        <description>0.0% of decisions; agrees with the agent on 81% (weighted)</description>
+        <inputEntry id="decide_vendor_channel_outage_r12_i0">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r12_i1">
+          <text>&gt; 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r12_i2">
+          <text>&gt; 175</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r12_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r12_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r12_i5">
+          <text>&gt; 50.66</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r12_i6">
+          <text>(14.4954..17.0299]</text>
+        </inputEntry>
+        <outputEntry id="decide_vendor_channel_outage_r12_o">
+          <text>&quot;do_nothing&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_vendor_channel_outage_r13">
+        <description>0.1% of decisions; agrees with the agent on 65% (weighted)</description>
+        <inputEntry id="decide_vendor_channel_outage_r13_i0">
+          <text>&lt;= 4.40229</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r13_i1">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r13_i2">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r13_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r13_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r13_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r13_i6">
+          <text>(17.0299..20.4114]</text>
+        </inputEntry>
+        <outputEntry id="decide_vendor_channel_outage_r13_o">
+          <text>&quot;escalate&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_vendor_channel_outage_r14">
+        <description>1.8% of decisions; agrees with the agent on 94% (weighted)</description>
+        <inputEntry id="decide_vendor_channel_outage_r14_i0">
+          <text>&gt; 4.40229</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r14_i1">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r14_i2">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r14_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r14_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r14_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r14_i6">
+          <text>(17.0299..20.4114]</text>
+        </inputEntry>
+        <outputEntry id="decide_vendor_channel_outage_r14_o">
+          <text>&quot;do_nothing&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_vendor_channel_outage_r15">
+        <description>79.8% of decisions; agrees with the agent on 100% (weighted)</description>
+        <inputEntry id="decide_vendor_channel_outage_r15_i0">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r15_i1">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r15_i2">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r15_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r15_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r15_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_vendor_channel_outage_r15_i6">
+          <text>&gt; 20.4114</text>
+        </inputEntry>
+        <outputEntry id="decide_vendor_channel_outage_r15_o">
           <text>&quot;do_nothing&quot;</text>
         </outputEntry>
       </rule>
@@ -89,13 +1166,38 @@
   </decision>
   <decision id="decide_invoice_mismatch" name="Recovery action: invoice_mismatch">
     <decisionTable id="decide_invoice_mismatch_table" hitPolicy="UNIQUE">
-      <input id="decide_invoice_mismatch_in0" label="Free backup workers">
+      <input id="decide_invoice_mismatch_in0" label="Hours since the shock began (168 = a week or more)">
         <inputExpression id="decide_invoice_mismatch_ex0" typeRef="number">
+          <text>hours_since_onset</text>
+        </inputExpression>
+      </input>
+      <input id="decide_invoice_mismatch_in1" label="Hour of the day">
+        <inputExpression id="decide_invoice_mismatch_ex1" typeRef="number">
+          <text>hour_of_day</text>
+        </inputExpression>
+      </input>
+      <input id="decide_invoice_mismatch_in2" label="Free backup workers">
+        <inputExpression id="decide_invoice_mismatch_ex2" typeRef="number">
           <text>free_backup_workers</text>
         </inputExpression>
       </input>
-      <input id="decide_invoice_mismatch_in1" label="Days to the offer expiry / payment due date (31 = 31 or more, or none)">
-        <inputExpression id="decide_invoice_mismatch_ex1" typeRef="number">
+      <input id="decide_invoice_mismatch_in3" label="Open cases on track, Q (%)">
+        <inputExpression id="decide_invoice_mismatch_ex3" typeRef="number">
+          <text>on_track_pct</text>
+        </inputExpression>
+      </input>
+      <input id="decide_invoice_mismatch_in4" label="Slack: time left to the stage deadline (% of the deadline; 100 = no deadline)">
+        <inputExpression id="decide_invoice_mismatch_ex4" typeRef="number">
+          <text>slack_pct_of_deadline</text>
+        </inputExpression>
+      </input>
+      <input id="decide_invoice_mismatch_in5" label="Case age (days; 60 = 60 or more)">
+        <inputExpression id="decide_invoice_mismatch_ex5" typeRef="number">
+          <text>case_age_days</text>
+        </inputExpression>
+      </input>
+      <input id="decide_invoice_mismatch_in6" label="Days to the offer expiry / payment due date (31 = 31 or more, or none)">
+        <inputExpression id="decide_invoice_mismatch_ex6" typeRef="number">
           <text>days_to_external_deadline</text>
         </inputExpression>
       </input>
@@ -105,66 +1207,408 @@
         </outputValues>
       </output>
       <rule id="decide_invoice_mismatch_r0">
-        <description>24.4% of decisions; agrees with the agent on 99% (weighted)</description>
+        <description>22.3% of decisions; agrees with the agent on 100% (weighted)</description>
         <inputEntry id="decide_invoice_mismatch_r0_i0">
-          <text>&lt;= 0.5</text>
+          <text>-</text>
         </inputEntry>
         <inputEntry id="decide_invoice_mismatch_r0_i1">
-          <text>&lt;= 11.6868</text>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r0_i2">
+          <text>&lt;= 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r0_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r0_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r0_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r0_i6">
+          <text>&lt;= 7.3245</text>
         </inputEntry>
         <outputEntry id="decide_invoice_mismatch_r0_o">
           <text>&quot;reassign&quot;</text>
         </outputEntry>
       </rule>
       <rule id="decide_invoice_mismatch_r1">
-        <description>2.8% of decisions; agrees with the agent on 81% (weighted)</description>
+        <description>2.0% of decisions; agrees with the agent on 93% (weighted)</description>
         <inputEntry id="decide_invoice_mismatch_r1_i0">
-          <text>&gt; 0.5</text>
+          <text>&lt;= 63.9226</text>
         </inputEntry>
         <inputEntry id="decide_invoice_mismatch_r1_i1">
-          <text>&lt;= -8.73534</text>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r1_i2">
+          <text>&lt;= 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r1_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r1_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r1_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r1_i6">
+          <text>(7.3245..11.9097]</text>
         </inputEntry>
         <outputEntry id="decide_invoice_mismatch_r1_o">
           <text>&quot;reassign&quot;</text>
         </outputEntry>
       </rule>
       <rule id="decide_invoice_mismatch_r2">
-        <description>1.6% of decisions; agrees with the agent on 82% (weighted)</description>
+        <description>0.7% of decisions; agrees with the agent on 69% (weighted)</description>
         <inputEntry id="decide_invoice_mismatch_r2_i0">
-          <text>&gt; 0.5</text>
+          <text>&gt; 63.9226</text>
         </inputEntry>
         <inputEntry id="decide_invoice_mismatch_r2_i1">
-          <text>(-8.73534..11.6868]</text>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r2_i2">
+          <text>&lt;= 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r2_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r2_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r2_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r2_i6">
+          <text>(7.3245..11.9097]</text>
         </inputEntry>
         <outputEntry id="decide_invoice_mismatch_r2_o">
-          <text>&quot;escalate&quot;</text>
+          <text>&quot;retry&quot;</text>
         </outputEntry>
       </rule>
       <rule id="decide_invoice_mismatch_r3">
-        <description>71.2% of decisions; agrees with the agent on 98% (weighted)</description>
+        <description>1.6% of decisions; agrees with the agent on 61% (weighted)</description>
         <inputEntry id="decide_invoice_mismatch_r3_i0">
           <text>-</text>
         </inputEntry>
         <inputEntry id="decide_invoice_mismatch_r3_i1">
-          <text>&gt; 11.6868</text>
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r3_i2">
+          <text>&lt;= 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r3_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r3_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r3_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r3_i6">
+          <text>(11.9097..15.3779]</text>
         </inputEntry>
         <outputEntry id="decide_invoice_mismatch_r3_o">
+          <text>&quot;retry&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_invoice_mismatch_r4">
+        <description>0.2% of decisions; agrees with the agent on 82% (weighted)</description>
+        <inputEntry id="decide_invoice_mismatch_r4_i0">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r4_i1">
+          <text>&lt;= 6.84167</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r4_i2">
+          <text>&gt; 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r4_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r4_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r4_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r4_i6">
+          <text>&lt;= -9.1643</text>
+        </inputEntry>
+        <outputEntry id="decide_invoice_mismatch_r4_o">
+          <text>&quot;escalate&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_invoice_mismatch_r5">
+        <description>0.0% of decisions; agrees with the agent on 100% (weighted)</description>
+        <inputEntry id="decide_invoice_mismatch_r5_i0">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r5_i1">
+          <text>&gt; 6.84167</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r5_i2">
+          <text>&gt; 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r5_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r5_i4">
+          <text>&lt;= -25.3187</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r5_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r5_i6">
+          <text>&lt;= -21.4921</text>
+        </inputEntry>
+        <outputEntry id="decide_invoice_mismatch_r5_o">
+          <text>&quot;escalate&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_invoice_mismatch_r6">
+        <description>1.5% of decisions; agrees with the agent on 93% (weighted)</description>
+        <inputEntry id="decide_invoice_mismatch_r6_i0">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r6_i1">
+          <text>&gt; 6.84167</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r6_i2">
+          <text>&gt; 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r6_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r6_i4">
+          <text>&gt; -25.3187</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r6_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r6_i6">
+          <text>&lt;= -21.4921</text>
+        </inputEntry>
+        <outputEntry id="decide_invoice_mismatch_r6_o">
+          <text>&quot;reassign&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_invoice_mismatch_r7">
+        <description>0.0% of decisions; agrees with the agent on 100% (weighted)</description>
+        <inputEntry id="decide_invoice_mismatch_r7_i0">
+          <text>&lt;= 57.6968</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r7_i1">
+          <text>&gt; 6.84167</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r7_i2">
+          <text>&gt; 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r7_i3">
+          <text>&lt;= 82.4807</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r7_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r7_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r7_i6">
+          <text>(-21.4921..-9.1643]</text>
+        </inputEntry>
+        <outputEntry id="decide_invoice_mismatch_r7_o">
+          <text>&quot;escalate&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_invoice_mismatch_r8">
+        <description>0.6% of decisions; agrees with the agent on 94% (weighted)</description>
+        <inputEntry id="decide_invoice_mismatch_r8_i0">
+          <text>&lt;= 57.6968</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r8_i1">
+          <text>&gt; 6.84167</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r8_i2">
+          <text>&gt; 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r8_i3">
+          <text>&gt; 82.4807</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r8_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r8_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r8_i6">
+          <text>(-21.4921..-9.1643]</text>
+        </inputEntry>
+        <outputEntry id="decide_invoice_mismatch_r8_o">
+          <text>&quot;reassign&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_invoice_mismatch_r9">
+        <description>0.2% of decisions; agrees with the agent on 100% (weighted)</description>
+        <inputEntry id="decide_invoice_mismatch_r9_i0">
+          <text>&gt; 57.6968</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r9_i1">
+          <text>&gt; 6.84167</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r9_i2">
+          <text>&gt; 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r9_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r9_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r9_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r9_i6">
+          <text>(-21.4921..-9.1643]</text>
+        </inputEntry>
+        <outputEntry id="decide_invoice_mismatch_r9_o">
+          <text>&quot;escalate&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_invoice_mismatch_r10">
+        <description>0.2% of decisions; agrees with the agent on 83% (weighted)</description>
+        <inputEntry id="decide_invoice_mismatch_r10_i0">
+          <text>&lt;= 10.3141</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r10_i1">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r10_i2">
+          <text>&gt; 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r10_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r10_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r10_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r10_i6">
+          <text>(-9.1643..15.3779]</text>
+        </inputEntry>
+        <outputEntry id="decide_invoice_mismatch_r10_o">
+          <text>&quot;reassign&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_invoice_mismatch_r11">
+        <description>1.5% of decisions; agrees with the agent on 89% (weighted)</description>
+        <inputEntry id="decide_invoice_mismatch_r11_i0">
+          <text>&gt; 10.3141</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r11_i1">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r11_i2">
+          <text>&gt; 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r11_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r11_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r11_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r11_i6">
+          <text>(-9.1643..15.3779]</text>
+        </inputEntry>
+        <outputEntry id="decide_invoice_mismatch_r11_o">
+          <text>&quot;escalate&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_invoice_mismatch_r12">
+        <description>1.0% of decisions; agrees with the agent on 85% (weighted)</description>
+        <inputEntry id="decide_invoice_mismatch_r12_i0">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r12_i1">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r12_i2">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r12_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r12_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r12_i5">
+          <text>&lt;= 50.034</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r12_i6">
+          <text>(15.3779..18.55]</text>
+        </inputEntry>
+        <outputEntry id="decide_invoice_mismatch_r12_o">
           <text>&quot;do_nothing&quot;</text>
         </outputEntry>
       </rule>
-    </decisionTable>
-  </decision>
-  <decision id="decide_sla_risk" name="Recovery action: sla_risk">
-    <decisionTable id="decide_sla_risk_table" hitPolicy="UNIQUE">
-      <output id="decide_sla_risk_out" name="action" label="Recovery action" typeRef="string">
-        <outputValues>
-          <text>&quot;do_nothing&quot;,&quot;retry&quot;,&quot;reassign&quot;,&quot;substitute&quot;,&quot;escalate&quot;</text>
-        </outputValues>
-      </output>
-      <rule id="decide_sla_risk_r0">
-        <description>100.0% of decisions; agrees with the agent on 92% (weighted)</description>
-        <outputEntry id="decide_sla_risk_r0_o">
-          <text>&quot;substitute&quot;</text>
+      <rule id="decide_invoice_mismatch_r13">
+        <description>1.5% of decisions; agrees with the agent on 81% (weighted)</description>
+        <inputEntry id="decide_invoice_mismatch_r13_i0">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r13_i1">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r13_i2">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r13_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r13_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r13_i5">
+          <text>&gt; 50.034</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r13_i6">
+          <text>(15.3779..18.55]</text>
+        </inputEntry>
+        <outputEntry id="decide_invoice_mismatch_r13_o">
+          <text>&quot;retry&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_invoice_mismatch_r14">
+        <description>66.5% of decisions; agrees with the agent on 100% (weighted)</description>
+        <inputEntry id="decide_invoice_mismatch_r14_i0">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r14_i1">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r14_i2">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r14_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r14_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r14_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_invoice_mismatch_r14_i6">
+          <text>&gt; 18.55</text>
+        </inputEntry>
+        <outputEntry id="decide_invoice_mismatch_r14_o">
+          <text>&quot;do_nothing&quot;</text>
         </outputEntry>
       </rule>
     </decisionTable>
@@ -179,9 +1623,6 @@
       </dmndi:DMNShape>
       <dmndi:DMNShape id="decide_invoice_mismatch_di" dmnElementRef="decide_invoice_mismatch">
         <dc:Bounds x="600" y="100" width="180" height="80"/>
-      </dmndi:DMNShape>
-      <dmndi:DMNShape id="decide_sla_risk_di" dmnElementRef="decide_sla_risk">
-        <dc:Bounds x="820" y="100" width="180" height="80"/>
       </dmndi:DMNShape>
     </dmndi:DMNDiagram>
   </dmndi:DMNDI>

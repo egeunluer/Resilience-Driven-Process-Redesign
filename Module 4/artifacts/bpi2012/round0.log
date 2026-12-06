@@ -1,0 +1,42 @@
+{
+ "offer_dispatch_outage": {
+  "decisions": 1038,
+  "zero_weight_share": 0.0,
+  "p50": 1.3659851551055908,
+  "p90": 1.99296635389328,
+  "p95": 2.1573812305927276,
+  "p99": 2.3960404342412946,
+  "max": 2.6680434942245483,
+  "top1pct_weight_share": 0.017355803768632206,
+  "judged": true,
+  "long_tail": false
+ },
+ "telephony_outage": {
+  "decisions": 3792,
+  "zero_weight_share": 0.0,
+  "p50": 1.0479335188865662,
+  "p90": 1.8961665272712709,
+  "p95": 2.1196013391017914,
+  "p99": 2.383498870730402,
+  "max": 2.7593188285827637,
+  "top1pct_weight_share": 0.023126438638720753,
+  "judged": true,
+  "long_tail": false
+ },
+ "documents_missing": {
+  "decisions": 553,
+  "zero_weight_share": 0.0,
+  "p50": 1.9315685033798218,
+  "p90": 2.4908929944038394,
+  "p95": 2.6269414901733397,
+  "p99": 2.7186064791679385,
+  "max": 2.7789060473442078,
+  "top1pct_weight_share": 0.015118132591934402,
+  "judged": true,
+  "long_tail": false
+ },
+ "_verdict": {
+  "long_tail": false,
+  "rule": "top 1% of decisions carry > 10% of the weight (tables with at least 200 round-0 decisions)"
+ }
+}

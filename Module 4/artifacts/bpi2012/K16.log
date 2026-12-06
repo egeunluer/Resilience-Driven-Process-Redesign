@@ -1,0 +1,21 @@
+bpi2012 K=16 cap=none round 1: objective 0.410 (24 evaluation episodes), rules 32
+bpi2012 K=16 cap=none round 2: objective 0.390 (24 evaluation episodes), rules 34
+bpi2012 K=16 cap=none round 3: objective 0.374 (24 evaluation episodes), rules 32
+bpi2012 K=16 cap=none round 4: objective 0.379 (24 evaluation episodes), rules 34
+bpi2012 K=16 cap=none round 5: objective 0.457 (24 evaluation episodes), rules 34
+bpi2012 K=16 cap=none round 6: objective 0.372 (24 evaluation episodes), rules 34
+bpi2012 K=16 cap=none round 7: objective 0.369 (24 evaluation episodes), rules 34
+bpi2012 K=16 cap=none round 8: objective 0.405 (24 evaluation episodes), rules 34
+bpi2012 K=16 cap=none round 9: objective 0.376 (24 evaluation episodes), rules 34
+bpi2012 K=16 cap=none round 10: objective 0.327 (24 evaluation episodes), rules 34
+{
+ "K": 16,
+ "cap": "none",
+ "round": 10,
+ "rules": {
+  "offer_dispatch_outage": 16,
+  "telephony_outage": 16,
+  "documents_missing": 2
+ },
+ "objective": 0.36547079552861717
+}

@@ -1,24 +1,28 @@
 {
- "run": "K4_capnone",
+ "run": "K16_capnone",
  "dmn": "/Users/egeunluer/Desktop/altinci-donem/Thesis/Resilience-Driven-Process-Redesign/Module 4/artifacts/bpic2019/bpic2019_recovery.dmn",
  "bpmn": "/Users/egeunluer/Desktop/altinci-donem/Thesis/Resilience-Driven-Process-Redesign/Module 4/artifacts/bpic2019/bpic2019_recovery.bpmn",
  "rules": {
-  "payment_run_outage": 2,
-  "vendor_channel_outage": 3,
-  "invoice_mismatch": 4,
-  "sla_risk": 1
+  "payment_run_outage": 16,
+  "vendor_channel_outage": 16,
+  "invoice_mismatch": 15
  },
  "dmn_vs_trees_mismatches": 0,
- "checked_decisions": 8826
+ "checked_decisions": 8748
 }
 | Table | complete | unique | no_escalation_without_free_backup_worker | no_retry_without_retries_left | only_allowed_actions | escalate_monotone | waiting_monotone | robustness ε median / p10 | slack change that flips (h, median) |
 |---|---|---|---|---|---|---|---|---|---|
-| payment_run_outage | pass | pass | pass | pass | pass | pass | pass | 0.372 / 0.259 | – |
-| vendor_channel_outage | pass | pass | pass | pass | pass | pass | pass | 0.580 / 0.250 | – |
-| invoice_mismatch | pass | pass | pass | pass | pass | pass | pass | 0.623 / 0.233 | – |
-| sla_risk | pass | pass | pass | pass | fail | pass | pass | – / – | – |
+| payment_run_outage | pass | pass | fail | pass | pass | pass | fail | 0.336 / 0.131 | 1390.308 |
+| vendor_channel_outage | pass | pass | fail | pass | pass | pass | pass | 0.342 / 0.184 | 543.504 |
+| invoice_mismatch | pass | pass | pass | fail | pass | pass | pass | 0.402 / 0.124 | 469.740 |
 
-**sla_risk, only_allowed_actions: counterexample** `{"cases": [{"rule": 0, "action": "substitute", "cause": "invoice_mismatch"}]}`
+**payment_run_outage, no_escalation_without_free_backup_worker: counterexample** `{"input": {"hours_since_onset": 94.5667, "hour_of_day": 0.0, "decisions_waiting": 0.0, "cases_hit": 0.0, "on_track_pct_rolling": 87.7895, "open_cases": 0.0, "work_items_queued": 0.0, "stage": "order", "slack_pct_of_deadline": 0.0, "case_age_days": 0.0, "days_to_external_deadline": 0.0}, "rules": [2], "note": "the table does not test the input, so the escalate rules apply at 0 too", "observed_decisions_in_rules": {"2": 2}}`
+
+**payment_run_outage, waiting_monotone: counterexample** `{"higher_slack": {"hours_since_onset": 21.7875, "hour_of_day": 0.0, "decisions_waiting": 0.0, "cases_hit": 151.0, "on_track_pct_rolling": 70.0, "open_cases": 0.0, "work_items_queued": 113.0, "stage": "payment_block", "slack_pct_of_deadline": 38.7173, "case_age_days": 0.0, "days_to_external_deadline": 17.4516}, "lower_slack_value": 38.2173, "rules": [14, 13], "observed_decisions_in_rules": {"14": 18, "13": 18}}`
+
+**vendor_channel_outage, no_escalation_without_free_backup_worker: counterexample** `{"input": {"hours_since_onset": 0.0, "free_backup_workers": 0.0, "cases_hit": 0.0, "on_track_pct": 70.0, "slack_pct_of_deadline": 0.0, "case_age_days": 0.0, "days_to_external_deadline": 18.0299}, "rules": [13], "note": "", "observed_decisions_in_rules": {"13": 2}}`
+
+**invoice_mismatch, no_retry_without_retries_left: counterexample** `{"input": {"hours_since_onset": 64.9226, "hour_of_day": 0.0, "free_backup_workers": 1.5, "on_track_pct": 70.0, "slack_pct_of_deadline": 0.0, "case_age_days": 51.034, "days_to_external_deadline": 16.3779}, "rules": [13], "note": "the table does not test the input, so the retry rules apply at 0 too", "observed_decisions_in_rules": {"13": 20}}`
 {
  "file": "/Users/egeunluer/Desktop/altinci-donem/Thesis/Resilience-Driven-Process-Redesign/Module 4/artifacts/bpic2019/bench_dmn_s200x64.json"
 }
@@ -26,13 +30,13 @@ DMN tables of bpic2019 on the benchmark (64 episodes per shock, seeds 200–263)
 
 | Shock | Tree | Agent | vs agent | Rule | vs rule | Strongest baseline | vs strongest | Mask violations per episode |
 |---|---|---|---|---|---|---|---|---|
-| D1_payment_run_outage | -0.015 | -0.008 | **-0.007 ± 0.003** | -0.014 | **-0.001 ± 0.001** | rule -0.014 | **-0.001 ± 0.001** | 0.00 |
-| D2_vendor_channel_outage | 0.522 | 0.464 | **+0.058 ± 0.037** | 0.478 | **+0.043 ± 0.043** | rule 0.478 | **+0.043 ± 0.043** | 0.00 |
-| D3_mismatch_surge | 0.615 | 0.623 | -0.008 ± 0.025 | 1.304 | **-0.689 ± 0.093** | always_reassign 0.701 | **-0.085 ± 0.025** | 0.00 |
-| Overall | 0.374 | 0.360 | +0.014 ± 0.016 | 0.589 | **-0.215 ± 0.058** | rule 0.589 | **-0.215 ± 0.058** | 0.00 |
+| D1_payment_run_outage | -0.009 | -0.008 | -0.000 ± 0.001 | -0.014 | **+0.005 ± 0.004** | rule -0.014 | **+0.005 ± 0.004** | 0.08 |
+| D2_vendor_channel_outage | 0.468 | 0.464 | +0.004 ± 0.021 | 0.478 | -0.011 ± 0.035 | rule 0.478 | -0.011 ± 0.035 | 0.12 |
+| D3_mismatch_surge | 0.619 | 0.623 | -0.004 ± 0.023 | 1.304 | **-0.685 ± 0.089** | always_reassign 0.701 | **-0.082 ± 0.031** | 0.00 |
+| Overall | 0.359 | 0.360 | -0.000 ± 0.010 | 0.589 | **-0.230 ± 0.056** | rule 0.589 | **-0.230 ± 0.056** | 0.07 |
 
-Rules per table: payment_run_outage 2, vendor_channel_outage 3, invoice_mismatch 4, sla_risk 1
+Rules per table: payment_run_outage 16, vendor_channel_outage 16, invoice_mismatch 15
 
-Fidelity (weighted agreement with the agent): on the tree's own decisions 99.0%, on the agent's 99.0%; mask violations 0.00%
+Fidelity (weighted agreement with the agent): on the tree's own decisions 99.5%, on the agent's 99.5%; mask violations 0.01%
 
-Verification: payment_run_outage: complete pass, unique pass, no_escalation_without_free_backup_worker pass, no_retry_without_retries_left pass, only_allowed_actions pass, escalate_monotone pass, waiting_monotone pass; vendor_channel_outage: complete pass, unique pass, no_escalation_without_free_backup_worker pass, no_retry_without_retries_left pass, only_allowed_actions pass, escalate_monotone pass, waiting_monotone pass; invoice_mismatch: complete pass, unique pass, no_escalation_without_free_backup_worker pass, no_retry_without_retries_left pass, only_allowed_actions pass, escalate_monotone pass, waiting_monotone pass; sla_risk: complete pass, unique pass, no_escalation_without_free_backup_worker pass, no_retry_without_retries_left pass, only_allowed_actions fail, escalate_monotone pass, waiting_monotone pass; _source: 
+Verification: payment_run_outage: complete pass, unique pass, no_escalation_without_free_backup_worker fail, no_retry_without_retries_left pass, only_allowed_actions pass, escalate_monotone pass, waiting_monotone fail; vendor_channel_outage: complete pass, unique pass, no_escalation_without_free_backup_worker fail, no_retry_without_retries_left pass, only_allowed_actions pass, escalate_monotone pass, waiting_monotone pass; invoice_mismatch: complete pass, unique pass, no_escalation_without_free_backup_worker pass, no_retry_without_retries_left fail, only_allowed_actions pass, escalate_monotone pass, waiting_monotone pass; _source: 

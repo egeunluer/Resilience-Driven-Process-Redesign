@@ -26,7 +26,7 @@ explicit go-ahead. Implementation stops at each ⏸ gate below. Offline self-tes
 |---|---|
 | Method | VIPER (Q-DAgger with resampling ∝ l̃(s), CART, best round on held-out rollouts) |
 | Agents | one per log, the one selected by evaluation score (table below) |
-| Trees | one per failure type: the shock causes plus the SLA alert |
+| Trees | one per shock cause. The SLA alert is not distilled (user, 2026-12-05): the simulation keeps it unchanged, the agent answers it in every episode, it gets no table and no metrics |
 | Size | measured in rules (`max_leaf_nodes` = K); sweep K ∈ {2, 4, 8, 12, 16, 24, 32}, ascending |
 | Size rule | smallest K whose tree is not significantly worse than the agent on 48 evaluation episodes (paired 95% CI of tree − agent contains 0 or is below 0); if none, the K where the curve flattens, max 32 |
 | Unavailable actions | no fallback output; availability is an input; mask violations are measured (case gets do-nothing, counted) and checked (V2) |
@@ -48,10 +48,10 @@ The agent is always played deterministically: argmax over valid actions, as `mod
 deterministic=True)` does.
 
 ### Failure types (one table each)
-These come from the disruption configs. The table key is `sla_risk` if `d.failure_type == cfg['sla_alert']['failure_type']`,
-otherwise `d.cause`.
-- **BPIC 2017 / BPI 2012:** `offer_dispatch_outage`, `telephony_outage`, `documents_missing`, `sla_risk`.
-- **BPIC 2019:** `payment_run_outage`, `vendor_channel_outage`, `invoice_mismatch`, `sla_risk`.
+These come from the disruption configs. The table key is `d.cause`; SLA-alert decisions (`d.failure_type == cfg['sla_alert']['failure_type']`)
+are answered by the agent and dropped from the records when read (user, 2026-12-05).
+- **BPIC 2017 / BPI 2012:** `offer_dispatch_outage`, `telephony_outage`, `documents_missing`.
+- **BPIC 2019:** `payment_run_outage`, `vendor_channel_outage`, `invoice_mismatch`.
 - **Allowed actions** (`cfg['recovery']['allowed']`):
   - outages: do_nothing / substitute / escalate;
   - surge: do_nothing / retry / reassign / escalate;
@@ -141,8 +141,8 @@ Saved per round as `records_rXX.parquet`.
 2. **Round r = 1..10:**
    - **Resample:** for each table, draw n_type records from all records so far, with replacement, p ∝
      capped l̃;
-   - **Fit:** `DecisionTreeClassifier(criterion='gini', max_leaf_nodes=K, min_samples_leaf=ceil(0.01·n_type),
-     random_state=0)` on the features below, target `agent_action`;
+   - **Fit:** `DecisionTreeClassifier(criterion='gini', max_leaf_nodes=K, random_state=0)`, no minimum per
+     leaf, as in the paper (user, 2026-12-05; the earlier 1% minimum was not in the paper and blocked rare actions) on the features below, target `agent_action`;
    - **Roll out** the trees on the round's 24 seeds; every decision is labelled by the agent; the records
      are added;
    - **Score** the round's trees on the 24 evaluation episodes (seeds 1000–1007 × 3 cells): objective,
@@ -218,7 +218,6 @@ The inverse of `loan_env._obs`, per log, from the env attributes:
   - a boundary error event (error code = cause) → a business-rule task `Decide recovery (<cause>)` that
     references the DMN decision → an exclusive gateway → the cause's allowed recovery tasks (wait, retry,
     reassign, substitute, escalate) → a merge → back to the step;
-  - one conditional boundary event "slack ≤ 48 h" on the waiting step → the `sla_risk` table.
 - **File:** `<log>_recovery.bpmn`.
 - **Viewer check:** the user opens both files in Camunda Modeler or demo.bpmn.io. I check that the XML is
   well-formed and every reference resolves.

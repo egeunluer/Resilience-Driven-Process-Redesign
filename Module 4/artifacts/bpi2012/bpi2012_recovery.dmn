@@ -1,0 +1,1000 @@
+<?xml version="1.0" ?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" id="bpi2012_recovery" name="Recovery decisions (bpi2012)" namespace="http://thesis/resilience/bpi2012">
+  <decision id="decide_offer_dispatch_outage" name="Recovery action: offer_dispatch_outage">
+    <decisionTable id="decide_offer_dispatch_outage_table" hitPolicy="UNIQUE">
+      <input id="decide_offer_dispatch_outage_in0" label="Hours since the shock began (168 = a week or more)">
+        <inputExpression id="decide_offer_dispatch_outage_ex0" typeRef="number">
+          <text>hours_since_onset</text>
+        </inputExpression>
+      </input>
+      <input id="decide_offer_dispatch_outage_in1" label="Hour of the day">
+        <inputExpression id="decide_offer_dispatch_outage_ex1" typeRef="number">
+          <text>hour_of_day</text>
+        </inputExpression>
+      </input>
+      <input id="decide_offer_dispatch_outage_in2" label="Free backup workers">
+        <inputExpression id="decide_offer_dispatch_outage_ex2" typeRef="number">
+          <text>free_backup_workers</text>
+        </inputExpression>
+      </input>
+      <input id="decide_offer_dispatch_outage_in3" label="Open cases on track, Q (%)">
+        <inputExpression id="decide_offer_dispatch_outage_ex3" typeRef="number">
+          <text>on_track_pct</text>
+        </inputExpression>
+      </input>
+      <input id="decide_offer_dispatch_outage_in4" label="Open cases on track, rolling mean (%)">
+        <inputExpression id="decide_offer_dispatch_outage_ex4" typeRef="number">
+          <text>on_track_pct_rolling</text>
+        </inputExpression>
+      </input>
+      <input id="decide_offer_dispatch_outage_in5" label="New cases in the last 24 h">
+        <inputExpression id="decide_offer_dispatch_outage_ex5" typeRef="number">
+          <text>arrivals_24h</text>
+        </inputExpression>
+      </input>
+      <input id="decide_offer_dispatch_outage_in6" label="Slack: time left to the stage deadline (% of the deadline; 100 = no deadline)">
+        <inputExpression id="decide_offer_dispatch_outage_ex6" typeRef="number">
+          <text>slack_pct_of_deadline</text>
+        </inputExpression>
+      </input>
+      <output id="decide_offer_dispatch_outage_out" name="action" label="Recovery action" typeRef="string">
+        <outputValues>
+          <text>&quot;do_nothing&quot;,&quot;substitute&quot;,&quot;escalate&quot;</text>
+        </outputValues>
+      </output>
+      <rule id="decide_offer_dispatch_outage_r0">
+        <description>64.0% of decisions; agrees with the agent on 100% (weighted)</description>
+        <inputEntry id="decide_offer_dispatch_outage_r0_i0">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r0_i1">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r0_i2">
+          <text>&lt;= 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r0_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r0_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r0_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r0_i6">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="decide_offer_dispatch_outage_r0_o">
+          <text>&quot;substitute&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_offer_dispatch_outage_r1">
+        <description>18.4% of decisions; agrees with the agent on 99% (weighted)</description>
+        <inputEntry id="decide_offer_dispatch_outage_r1_i0">
+          <text>&lt;= 41.6474</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r1_i1">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r1_i2">
+          <text>(0.5..1.5]</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r1_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r1_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r1_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r1_i6">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="decide_offer_dispatch_outage_r1_o">
+          <text>&quot;substitute&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_offer_dispatch_outage_r2">
+        <description>0.5% of decisions; agrees with the agent on 70% (weighted)</description>
+        <inputEntry id="decide_offer_dispatch_outage_r2_i0">
+          <text>&lt;= 41.6474</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r2_i1">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r2_i2">
+          <text>&gt; 1.5</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r2_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r2_i4">
+          <text>&lt;= 82.9953</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r2_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r2_i6">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="decide_offer_dispatch_outage_r2_o">
+          <text>&quot;escalate&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_offer_dispatch_outage_r3">
+        <description>2.0% of decisions; agrees with the agent on 100% (weighted)</description>
+        <inputEntry id="decide_offer_dispatch_outage_r3_i0">
+          <text>&lt;= 34.4272</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r3_i1">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r3_i2">
+          <text>&gt; 1.5</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r3_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r3_i4">
+          <text>&gt; 82.9953</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r3_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r3_i6">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="decide_offer_dispatch_outage_r3_o">
+          <text>&quot;substitute&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_offer_dispatch_outage_r4">
+        <description>0.1% of decisions; agrees with the agent on 100% (weighted)</description>
+        <inputEntry id="decide_offer_dispatch_outage_r4_i0">
+          <text>(34.4272..41.6474]</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r4_i1">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r4_i2">
+          <text>&gt; 1.5</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r4_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r4_i4">
+          <text>&gt; 82.9953</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r4_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r4_i6">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="decide_offer_dispatch_outage_r4_o">
+          <text>&quot;escalate&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_offer_dispatch_outage_r5">
+        <description>0.3% of decisions; agrees with the agent on 83% (weighted)</description>
+        <inputEntry id="decide_offer_dispatch_outage_r5_i0">
+          <text>(41.6474..56.9411]</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r5_i1">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r5_i2">
+          <text>&gt; 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r5_i3">
+          <text>&lt;= 84.4565</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r5_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r5_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r5_i6">
+          <text>&lt;= 43.3609</text>
+        </inputEntry>
+        <outputEntry id="decide_offer_dispatch_outage_r5_o">
+          <text>&quot;substitute&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_offer_dispatch_outage_r6">
+        <description>0.3% of decisions; agrees with the agent on 100% (weighted)</description>
+        <inputEntry id="decide_offer_dispatch_outage_r6_i0">
+          <text>(41.6474..44.1998]</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r6_i1">
+          <text>&lt;= 10.8833</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r6_i2">
+          <text>&gt; 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r6_i3">
+          <text>&lt;= 84.4565</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r6_i4">
+          <text>&lt;= 84.8399</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r6_i5">
+          <text>&lt;= 115.5</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r6_i6">
+          <text>&gt; 43.3609</text>
+        </inputEntry>
+        <outputEntry id="decide_offer_dispatch_outage_r6_o">
+          <text>&quot;escalate&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_offer_dispatch_outage_r7">
+        <description>0.3% of decisions; agrees with the agent on 83% (weighted)</description>
+        <inputEntry id="decide_offer_dispatch_outage_r7_i0">
+          <text>(41.6474..44.1998]</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r7_i1">
+          <text>&gt; 10.8833</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r7_i2">
+          <text>&gt; 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r7_i3">
+          <text>&lt;= 84.4565</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r7_i4">
+          <text>&lt;= 84.8399</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r7_i5">
+          <text>&lt;= 115.5</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r7_i6">
+          <text>&gt; 43.3609</text>
+        </inputEntry>
+        <outputEntry id="decide_offer_dispatch_outage_r7_o">
+          <text>&quot;substitute&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_offer_dispatch_outage_r8">
+        <description>2.4% of decisions; agrees with the agent on 91% (weighted)</description>
+        <inputEntry id="decide_offer_dispatch_outage_r8_i0">
+          <text>(44.1998..56.9411]</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r8_i1">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r8_i2">
+          <text>&gt; 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r8_i3">
+          <text>&lt;= 84.4565</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r8_i4">
+          <text>&lt;= 84.8399</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r8_i5">
+          <text>&lt;= 115.5</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r8_i6">
+          <text>&gt; 43.3609</text>
+        </inputEntry>
+        <outputEntry id="decide_offer_dispatch_outage_r8_o">
+          <text>&quot;escalate&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_offer_dispatch_outage_r9">
+        <description>0.2% of decisions; agrees with the agent on 84% (weighted)</description>
+        <inputEntry id="decide_offer_dispatch_outage_r9_i0">
+          <text>(41.6474..56.9411]</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r9_i1">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r9_i2">
+          <text>&gt; 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r9_i3">
+          <text>&lt;= 84.4565</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r9_i4">
+          <text>&gt; 84.8399</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r9_i5">
+          <text>&lt;= 115.5</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r9_i6">
+          <text>&gt; 43.3609</text>
+        </inputEntry>
+        <outputEntry id="decide_offer_dispatch_outage_r9_o">
+          <text>&quot;substitute&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_offer_dispatch_outage_r10">
+        <description>0.5% of decisions; agrees with the agent on 86% (weighted)</description>
+        <inputEntry id="decide_offer_dispatch_outage_r10_i0">
+          <text>(41.6474..56.9411]</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r10_i1">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r10_i2">
+          <text>&gt; 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r10_i3">
+          <text>&lt;= 84.4565</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r10_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r10_i5">
+          <text>&gt; 115.5</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r10_i6">
+          <text>&gt; 43.3609</text>
+        </inputEntry>
+        <outputEntry id="decide_offer_dispatch_outage_r10_o">
+          <text>&quot;substitute&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_offer_dispatch_outage_r11">
+        <description>0.2% of decisions; agrees with the agent on 82% (weighted)</description>
+        <inputEntry id="decide_offer_dispatch_outage_r11_i0">
+          <text>(41.6474..56.9411]</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r11_i1">
+          <text>&lt;= 14.475</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r11_i2">
+          <text>(0.5..1.5]</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r11_i3">
+          <text>&gt; 84.4565</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r11_i4">
+          <text>&lt;= 83.7752</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r11_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r11_i6">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="decide_offer_dispatch_outage_r11_o">
+          <text>&quot;escalate&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_offer_dispatch_outage_r12">
+        <description>0.2% of decisions; agrees with the agent on 94% (weighted)</description>
+        <inputEntry id="decide_offer_dispatch_outage_r12_i0">
+          <text>(41.6474..56.9411]</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r12_i1">
+          <text>&gt; 14.475</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r12_i2">
+          <text>(0.5..1.5]</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r12_i3">
+          <text>&gt; 84.4565</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r12_i4">
+          <text>&lt;= 83.7752</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r12_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r12_i6">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="decide_offer_dispatch_outage_r12_o">
+          <text>&quot;substitute&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_offer_dispatch_outage_r13">
+        <description>4.4% of decisions; agrees with the agent on 96% (weighted)</description>
+        <inputEntry id="decide_offer_dispatch_outage_r13_i0">
+          <text>(41.6474..56.9411]</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r13_i1">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r13_i2">
+          <text>(0.5..1.5]</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r13_i3">
+          <text>&gt; 84.4565</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r13_i4">
+          <text>&gt; 83.7752</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r13_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r13_i6">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="decide_offer_dispatch_outage_r13_o">
+          <text>&quot;substitute&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_offer_dispatch_outage_r14">
+        <description>0.1% of decisions; agrees with the agent on 100% (weighted)</description>
+        <inputEntry id="decide_offer_dispatch_outage_r14_i0">
+          <text>(41.6474..56.9411]</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r14_i1">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r14_i2">
+          <text>&gt; 1.5</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r14_i3">
+          <text>&gt; 84.4565</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r14_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r14_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r14_i6">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="decide_offer_dispatch_outage_r14_o">
+          <text>&quot;escalate&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_offer_dispatch_outage_r15">
+        <description>6.4% of decisions; agrees with the agent on 100% (weighted)</description>
+        <inputEntry id="decide_offer_dispatch_outage_r15_i0">
+          <text>&gt; 56.9411</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r15_i1">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r15_i2">
+          <text>&gt; 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r15_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r15_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r15_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_offer_dispatch_outage_r15_i6">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="decide_offer_dispatch_outage_r15_o">
+          <text>&quot;escalate&quot;</text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="decide_telephony_outage" name="Recovery action: telephony_outage">
+    <decisionTable id="decide_telephony_outage_table" hitPolicy="UNIQUE">
+      <input id="decide_telephony_outage_in0" label="Hours since the shock began (168 = a week or more)">
+        <inputExpression id="decide_telephony_outage_ex0" typeRef="number">
+          <text>hours_since_onset</text>
+        </inputExpression>
+      </input>
+      <input id="decide_telephony_outage_in1" label="Free backup workers">
+        <inputExpression id="decide_telephony_outage_ex1" typeRef="number">
+          <text>free_backup_workers</text>
+        </inputExpression>
+      </input>
+      <input id="decide_telephony_outage_in2" label="Cases hit by the shock so far (500 = 500 or more)">
+        <inputExpression id="decide_telephony_outage_ex2" typeRef="number">
+          <text>cases_hit</text>
+        </inputExpression>
+      </input>
+      <input id="decide_telephony_outage_in3" label="Hit cases with 2-7 days of slack (%)">
+        <inputExpression id="decide_telephony_outage_ex3" typeRef="number">
+          <text>hit_cases_slack_2_7d_pct</text>
+        </inputExpression>
+      </input>
+      <input id="decide_telephony_outage_in4" label="Open cases (4000 = 4000 or more)">
+        <inputExpression id="decide_telephony_outage_ex4" typeRef="number">
+          <text>open_cases</text>
+        </inputExpression>
+      </input>
+      <input id="decide_telephony_outage_in5" label="New cases in the last 24 h">
+        <inputExpression id="decide_telephony_outage_ex5" typeRef="number">
+          <text>arrivals_24h</text>
+        </inputExpression>
+      </input>
+      <input id="decide_telephony_outage_in6" label="Stage of the case">
+        <inputExpression id="decide_telephony_outage_ex6" typeRef="string">
+          <text>stage</text>
+        </inputExpression>
+      </input>
+      <output id="decide_telephony_outage_out" name="action" label="Recovery action" typeRef="string">
+        <outputValues>
+          <text>&quot;do_nothing&quot;,&quot;substitute&quot;,&quot;escalate&quot;</text>
+        </outputValues>
+      </output>
+      <rule id="decide_telephony_outage_r0">
+        <description>30.5% of decisions; agrees with the agent on 99% (weighted)</description>
+        <inputEntry id="decide_telephony_outage_r0_i0">
+          <text>&lt;= 25.3939</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r0_i1">
+          <text>&lt;= 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r0_i2">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r0_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r0_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r0_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r0_i6">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="decide_telephony_outage_r0_o">
+          <text>&quot;substitute&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_telephony_outage_r1">
+        <description>4.4% of decisions; agrees with the agent on 100% (weighted)</description>
+        <inputEntry id="decide_telephony_outage_r1_i0">
+          <text>(25.3939..30.4106]</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r1_i1">
+          <text>&lt;= 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r1_i2">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r1_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r1_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r1_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r1_i6">
+          <text>not(&quot;incomplete&quot;)</text>
+        </inputEntry>
+        <outputEntry id="decide_telephony_outage_r1_o">
+          <text>&quot;substitute&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_telephony_outage_r2">
+        <description>1.0% of decisions; agrees with the agent on 99% (weighted)</description>
+        <inputEntry id="decide_telephony_outage_r2_i0">
+          <text>(25.3939..30.4106]</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r2_i1">
+          <text>&lt;= 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r2_i2">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r2_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r2_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r2_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r2_i6">
+          <text>&quot;incomplete&quot;</text>
+        </inputEntry>
+        <outputEntry id="decide_telephony_outage_r2_o">
+          <text>&quot;do_nothing&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_telephony_outage_r3">
+        <description>2.5% of decisions; agrees with the agent on 100% (weighted)</description>
+        <inputEntry id="decide_telephony_outage_r3_i0">
+          <text>&lt;= 30.4106</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r3_i1">
+          <text>&gt; 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r3_i2">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r3_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r3_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r3_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r3_i6">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="decide_telephony_outage_r3_o">
+          <text>&quot;escalate&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_telephony_outage_r4">
+        <description>0.4% of decisions; agrees with the agent on 95% (weighted)</description>
+        <inputEntry id="decide_telephony_outage_r4_i0">
+          <text>&gt; 30.4106</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r4_i1">
+          <text>&lt;= 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r4_i2">
+          <text>&lt;= 80.5</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r4_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r4_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r4_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r4_i6">
+          <text>not(&quot;await_customer&quot;)</text>
+        </inputEntry>
+        <outputEntry id="decide_telephony_outage_r4_o">
+          <text>&quot;do_nothing&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_telephony_outage_r5">
+        <description>1.0% of decisions; agrees with the agent on 98% (weighted)</description>
+        <inputEntry id="decide_telephony_outage_r5_i0">
+          <text>&gt; 30.4106</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r5_i1">
+          <text>&lt;= 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r5_i2">
+          <text>&lt;= 80.5</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r5_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r5_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r5_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r5_i6">
+          <text>&quot;await_customer&quot;</text>
+        </inputEntry>
+        <outputEntry id="decide_telephony_outage_r5_o">
+          <text>&quot;substitute&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_telephony_outage_r6">
+        <description>0.4% of decisions; agrees with the agent on 100% (weighted)</description>
+        <inputEntry id="decide_telephony_outage_r6_i0">
+          <text>(30.4106..34.8272]</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r6_i1">
+          <text>&lt;= 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r6_i2">
+          <text>&gt; 80.5</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r6_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r6_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r6_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r6_i6">
+          <text>not(&quot;await_customer&quot;)</text>
+        </inputEntry>
+        <outputEntry id="decide_telephony_outage_r6_o">
+          <text>&quot;do_nothing&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_telephony_outage_r7">
+        <description>1.4% of decisions; agrees with the agent on 80% (weighted)</description>
+        <inputEntry id="decide_telephony_outage_r7_i0">
+          <text>(30.4106..34.8272]</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r7_i1">
+          <text>&lt;= 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r7_i2">
+          <text>&gt; 80.5</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r7_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r7_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r7_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r7_i6">
+          <text>&quot;await_customer&quot;</text>
+        </inputEntry>
+        <outputEntry id="decide_telephony_outage_r7_o">
+          <text>&quot;substitute&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_telephony_outage_r8">
+        <description>0.2% of decisions; agrees with the agent on 83% (weighted)</description>
+        <inputEntry id="decide_telephony_outage_r8_i0">
+          <text>&gt; 34.8272</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r8_i1">
+          <text>&lt;= 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r8_i2">
+          <text>&gt; 80.5</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r8_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r8_i4">
+          <text>&lt;= 689</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r8_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r8_i6">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="decide_telephony_outage_r8_o">
+          <text>&quot;substitute&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_telephony_outage_r9">
+        <description>0.2% of decisions; agrees with the agent on 90% (weighted)</description>
+        <inputEntry id="decide_telephony_outage_r9_i0">
+          <text>&gt; 34.8272</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r9_i1">
+          <text>&lt;= 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r9_i2">
+          <text>&gt; 80.5</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r9_i3">
+          <text>&lt;= 3.05733</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r9_i4">
+          <text>&gt; 689</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r9_i5">
+          <text>&lt;= 65.5</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r9_i6">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="decide_telephony_outage_r9_o">
+          <text>&quot;do_nothing&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_telephony_outage_r10">
+        <description>0.2% of decisions; agrees with the agent on 60% (weighted)</description>
+        <inputEntry id="decide_telephony_outage_r10_i0">
+          <text>&gt; 34.8272</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r10_i1">
+          <text>&lt;= 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r10_i2">
+          <text>&gt; 80.5</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r10_i3">
+          <text>&lt;= 3.05733</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r10_i4">
+          <text>&gt; 689</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r10_i5">
+          <text>&gt; 65.5</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r10_i6">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="decide_telephony_outage_r10_o">
+          <text>&quot;substitute&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_telephony_outage_r11">
+        <description>1.7% of decisions; agrees with the agent on 97% (weighted)</description>
+        <inputEntry id="decide_telephony_outage_r11_i0">
+          <text>&gt; 34.8272</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r11_i1">
+          <text>&lt;= 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r11_i2">
+          <text>(80.5..114.5]</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r11_i3">
+          <text>&gt; 3.05733</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r11_i4">
+          <text>&gt; 689</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r11_i5">
+          <text>&lt;= 65.5</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r11_i6">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="decide_telephony_outage_r11_o">
+          <text>&quot;do_nothing&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_telephony_outage_r12">
+        <description>0.1% of decisions; agrees with the agent on 100% (weighted)</description>
+        <inputEntry id="decide_telephony_outage_r12_i0">
+          <text>&gt; 34.8272</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r12_i1">
+          <text>&lt;= 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r12_i2">
+          <text>(80.5..114.5]</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r12_i3">
+          <text>&gt; 3.05733</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r12_i4">
+          <text>&gt; 689</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r12_i5">
+          <text>&gt; 65.5</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r12_i6">
+          <text>not(&quot;await_customer&quot;)</text>
+        </inputEntry>
+        <outputEntry id="decide_telephony_outage_r12_o">
+          <text>&quot;do_nothing&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_telephony_outage_r13">
+        <description>0.5% of decisions; agrees with the agent on 85% (weighted)</description>
+        <inputEntry id="decide_telephony_outage_r13_i0">
+          <text>&gt; 34.8272</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r13_i1">
+          <text>&lt;= 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r13_i2">
+          <text>(80.5..114.5]</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r13_i3">
+          <text>&gt; 3.05733</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r13_i4">
+          <text>&gt; 689</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r13_i5">
+          <text>&gt; 65.5</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r13_i6">
+          <text>&quot;await_customer&quot;</text>
+        </inputEntry>
+        <outputEntry id="decide_telephony_outage_r13_o">
+          <text>&quot;substitute&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_telephony_outage_r14">
+        <description>51.4% of decisions; agrees with the agent on 100% (weighted)</description>
+        <inputEntry id="decide_telephony_outage_r14_i0">
+          <text>&gt; 34.8272</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r14_i1">
+          <text>&lt;= 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r14_i2">
+          <text>&gt; 114.5</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r14_i3">
+          <text>&gt; 3.05733</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r14_i4">
+          <text>&gt; 689</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r14_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r14_i6">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="decide_telephony_outage_r14_o">
+          <text>&quot;do_nothing&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_telephony_outage_r15">
+        <description>4.3% of decisions; agrees with the agent on 99% (weighted)</description>
+        <inputEntry id="decide_telephony_outage_r15_i0">
+          <text>&gt; 30.4106</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r15_i1">
+          <text>&gt; 0.5</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r15_i2">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r15_i3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r15_i4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r15_i5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="decide_telephony_outage_r15_i6">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="decide_telephony_outage_r15_o">
+          <text>&quot;escalate&quot;</text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <decision id="decide_documents_missing" name="Recovery action: documents_missing">
+    <decisionTable id="decide_documents_missing_table" hitPolicy="UNIQUE">
+      <input id="decide_documents_missing_in0" label="Free backup workers">
+        <inputExpression id="decide_documents_missing_ex0" typeRef="number">
+          <text>free_backup_workers</text>
+        </inputExpression>
+      </input>
+      <output id="decide_documents_missing_out" name="action" label="Recovery action" typeRef="string">
+        <outputValues>
+          <text>&quot;do_nothing&quot;,&quot;retry&quot;,&quot;reassign&quot;,&quot;escalate&quot;</text>
+        </outputValues>
+      </output>
+      <rule id="decide_documents_missing_r0">
+        <description>75.4% of decisions; agrees with the agent on 100% (weighted)</description>
+        <inputEntry id="decide_documents_missing_r0_i0">
+          <text>&lt;= 0.5</text>
+        </inputEntry>
+        <outputEntry id="decide_documents_missing_r0_o">
+          <text>&quot;retry&quot;</text>
+        </outputEntry>
+      </rule>
+      <rule id="decide_documents_missing_r1">
+        <description>24.6% of decisions; agrees with the agent on 100% (weighted)</description>
+        <inputEntry id="decide_documents_missing_r1_i0">
+          <text>&gt; 0.5</text>
+        </inputEntry>
+        <outputEntry id="decide_documents_missing_r1_o">
+          <text>&quot;escalate&quot;</text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="drd">
+      <dmndi:DMNShape id="decide_offer_dispatch_outage_di" dmnElementRef="decide_offer_dispatch_outage">
+        <dc:Bounds x="160" y="100" width="180" height="80"/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="decide_telephony_outage_di" dmnElementRef="decide_telephony_outage">
+        <dc:Bounds x="380" y="100" width="180" height="80"/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="decide_documents_missing_di" dmnElementRef="decide_documents_missing">
+        <dc:Bounds x="600" y="100" width="180" height="80"/>
+      </dmndi:DMNShape>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>

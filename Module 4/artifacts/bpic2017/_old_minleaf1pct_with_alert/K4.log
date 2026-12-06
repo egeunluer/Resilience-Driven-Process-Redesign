@@ -1,0 +1,46 @@
+bpic2017 K=4 cap=none round 1: objective 0.251 (24 evaluation episodes), rules 16
+bpic2017 K=4 cap=none round 2: objective 0.256 (24 evaluation episodes), rules 16
+bpic2017 K=4 cap=none round 3: objective 0.259 (24 evaluation episodes), rules 16
+bpic2017 K=4 cap=none round 4: objective 0.258 (24 evaluation episodes), rules 16
+bpic2017 K=4 cap=none round 5: objective 0.219 (24 evaluation episodes), rules 16
+bpic2017 K=4 cap=none round 6: objective 0.238 (24 evaluation episodes), rules 16
+bpic2017 K=4 cap=none round 7: objective 0.244 (24 evaluation episodes), rules 16
+bpic2017 K=4 cap=none round 8: objective 0.217 (24 evaluation episodes), rules 16
+bpic2017 K=4 cap=none round 9: objective 0.235 (24 evaluation episodes), rules 16
+bpic2017 K=4 cap=none round 10: objective 0.247 (24 evaluation episodes), rules 16
+{
+ "K": 4,
+ "cap": "none",
+ "round": 8,
+ "rules": {
+  "offer_dispatch_outage": 4,
+  "telephony_outage": 4,
+  "documents_missing": 4,
+  "sla_risk": 4
+ },
+ "objective": 0.33139430195162295
+}
+{
+ "cap": "none",
+ "agent_objective_48": 0.35876108363233666,
+ "curve": [
+  {
+   "K": 4,
+   "round": 8,
+   "objective": 0.33139430195162295,
+   "vs_agent": -0.027366781680713704,
+   "ci": 0.024144463342450205,
+   "rules": {
+    "offer_dispatch_outage": 4,
+    "telephony_outage": 4,
+    "documents_missing": 4,
+    "sla_risk": 4
+   },
+   "total_rules": 16,
+   "weighted_agreement": 0.9228330948831939,
+   "agreement": 0.8868867826268098
+  }
+ ],
+ "chosen_K": 4,
+ "rule": "smallest K not significantly worse than the agent (48 evaluation episodes)"
+}

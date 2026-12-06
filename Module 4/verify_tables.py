@@ -276,7 +276,7 @@ def main():
     causes = [f for f in D.ftypes if f != dt.ALERT]
     sel = json.load(open(D.path('selected.json')))['run'] if os.path.exists(D.path('selected.json')) else None
     parts = [D.path('eval_agent_records.parquet')] + ([D.path(sel, 'final_records.parquet')] if sel else [])
-    rec = pd.concat([pd.read_parquet(p) for p in parts if os.path.exists(p)], ignore_index=True)
+    rec = pd.concat([D.read(p) for p in parts if os.path.exists(p)], ignore_index=True)
     X = rec[[f'obs_{f}' for f in D.names]].to_numpy(np.float32)
     records = {ft: X[(rec['ftype'] == ft).to_numpy()] for ft in tables}
     res = verify(tables, units, allowed, causes, records, D.names)

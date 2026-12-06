@@ -16,8 +16,7 @@ and the DMN policy the benchmark plays (Module 4/module4_implementation_plan.md,
   tests the delivered artifact, not the sklearn trees.
 - write_bpmn(): per shock cause a blocked step with a boundary error event -> a
   business-rule task calling the cause's table -> exclusive gateway -> recovery tasks
-  -> back to the step; a conditional boundary event (slack <= 48 h) on the waiting task
-  calls the SLA-alert table. With DI, so it renders in Camunda Modeler / bpmn.io.
+  -> back to the step (SLA-risk alerts are not distilled, so they get no table). With DI, so it renders in Camunda Modeler / bpmn.io.
 
   python3 dmn_tables.py --selftest      # offline: synthetic trees, no simulation
 """
@@ -401,7 +400,6 @@ def write_bpmn(path, log, cfg, dmn_file):
                                      'isExecutable': 'true'})
     ET.SubElement(proc, b('documentation')).text = f'Recovery decisions: {dmn_file}'
     plane_items = []                    # (element id, kind, (x, y, w, h)) or ('edge', id, waypoints)
-    alert_thr = cfg.get('sla_alert', {}).get('slack_threshold_h', 48)
     allowed = cfg['recovery']['allowed']
     cells = [c[0] for c in cfg['training_cycle']['cells']]
     row_y = 80
@@ -460,24 +458,7 @@ def write_bpmn(path, log, cfg, dmn_file):
             flow(f'{p}_m{i}', tid, merge, out)
         flow(f'{p}_back', merge, task, [(850, merge_y + 25), (880, merge_y + 25), (880, y - 30), (320, y - 30),
                                          (320, y)])
-        # SLA alert on the waiting task
-        wt = f'{p}_do_nothing'
-        wy = ys[-1]
-        al = f'{p}_alert'
-        e = ET.SubElement(proc, b('boundaryEvent'), {'id': al, 'name': f'Slack <= {alert_thr} h', 'attachedToRef': wt,
-                                                      'cancelActivity': 'true'})
-        cd = ET.SubElement(e, b('conditionalEventDefinition'), {'id': f'{al}_def'})
-        ce = ET.SubElement(cd, b('condition'), {f'{{{XSI_NS}}}type': 'bpmn:tFormalExpression'})
-        ce.text = f'slack_hours <= {alert_thr}'
-        plane_items.append(('shape', al, (642, wy + 62, 36, 36), 'boundaryEvent'))
-        abrt = f'{p}_decide_alert'
-        ay = wy + 140
-        node('businessRuleTask', abrt, 'Decide recovery (SLA alert)', (580, ay, 160, 80),
-             **{f'{{{CAMUNDA_NS}}}decisionRef': f'decide_{ALERT}', f'{{{CAMUNDA_NS}}}resultVariable': 'action',
-                f'{{{CAMUNDA_NS}}}mapDecisionResult': 'singleEntry'})
-        flow(f'{p}_f5', al, abrt, [(660, wy + 98), (660, ay)])
-        flow(f'{p}_f6', abrt, gw, [(580, ay + 40), (450, ay + 40), (450, by + 40), (465, by + 40)])
-        row_y = ay + 160
+        row_y = ys[-1] + 160
 
     for e in errors.values():
         defs.append(e)

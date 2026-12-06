@@ -34,14 +34,6 @@
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="r0_m2" sourceRef="r0_do_nothing" targetRef="r0_merge"/>
     <bpmn:sequenceFlow id="r0_back" sourceRef="r0_merge" targetRef="r0_step"/>
-    <bpmn:boundaryEvent id="r0_alert" name="Slack &lt;= 48 h" attachedToRef="r0_do_nothing" cancelActivity="true">
-      <bpmn:conditionalEventDefinition id="r0_alert_def">
-        <bpmn:condition xsi:type="bpmn:tFormalExpression">slack_hours &lt;= 48</bpmn:condition>
-      </bpmn:conditionalEventDefinition>
-    </bpmn:boundaryEvent>
-    <bpmn:businessRuleTask id="r0_decide_alert" name="Decide recovery (SLA alert)" camunda:decisionRef="decide_sla_risk" camunda:resultVariable="action" camunda:mapDecisionResult="singleEntry"/>
-    <bpmn:sequenceFlow id="r0_f5" sourceRef="r0_alert" targetRef="r0_decide_alert"/>
-    <bpmn:sequenceFlow id="r0_f6" sourceRef="r0_decide_alert" targetRef="r0_gw"/>
     <bpmn:startEvent id="r1_start" name="Case reaches the step"/>
     <bpmn:task id="r1_step" name="Record Invoice Receipt"/>
     <bpmn:endEvent id="r1_end" name="Step done"/>
@@ -71,14 +63,6 @@
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="r1_m2" sourceRef="r1_do_nothing" targetRef="r1_merge"/>
     <bpmn:sequenceFlow id="r1_back" sourceRef="r1_merge" targetRef="r1_step"/>
-    <bpmn:boundaryEvent id="r1_alert" name="Slack &lt;= 48 h" attachedToRef="r1_do_nothing" cancelActivity="true">
-      <bpmn:conditionalEventDefinition id="r1_alert_def">
-        <bpmn:condition xsi:type="bpmn:tFormalExpression">slack_hours &lt;= 48</bpmn:condition>
-      </bpmn:conditionalEventDefinition>
-    </bpmn:boundaryEvent>
-    <bpmn:businessRuleTask id="r1_decide_alert" name="Decide recovery (SLA alert)" camunda:decisionRef="decide_sla_risk" camunda:resultVariable="action" camunda:mapDecisionResult="singleEntry"/>
-    <bpmn:sequenceFlow id="r1_f5" sourceRef="r1_alert" targetRef="r1_decide_alert"/>
-    <bpmn:sequenceFlow id="r1_f6" sourceRef="r1_decide_alert" targetRef="r1_gw"/>
     <bpmn:startEvent id="r2_start" name="Case reaches the step"/>
     <bpmn:task id="r2_step" name="Stage invoice (cases routed to payment_block)"/>
     <bpmn:endEvent id="r2_end" name="Step done"/>
@@ -113,14 +97,6 @@
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="r2_m3" sourceRef="r2_do_nothing" targetRef="r2_merge"/>
     <bpmn:sequenceFlow id="r2_back" sourceRef="r2_merge" targetRef="r2_step"/>
-    <bpmn:boundaryEvent id="r2_alert" name="Slack &lt;= 48 h" attachedToRef="r2_do_nothing" cancelActivity="true">
-      <bpmn:conditionalEventDefinition id="r2_alert_def">
-        <bpmn:condition xsi:type="bpmn:tFormalExpression">slack_hours &lt;= 48</bpmn:condition>
-      </bpmn:conditionalEventDefinition>
-    </bpmn:boundaryEvent>
-    <bpmn:businessRuleTask id="r2_decide_alert" name="Decide recovery (SLA alert)" camunda:decisionRef="decide_sla_risk" camunda:resultVariable="action" camunda:mapDecisionResult="singleEntry"/>
-    <bpmn:sequenceFlow id="r2_f5" sourceRef="r2_alert" targetRef="r2_decide_alert"/>
-    <bpmn:sequenceFlow id="r2_f6" sourceRef="r2_decide_alert" targetRef="r2_gw"/>
   </bpmn:process>
   <bpmndi:BPMNDiagram id="bpic2019_diagram">
     <bpmndi:BPMNPlane id="bpic2019_plane" bpmnElement="bpic2019_recovery">
@@ -205,228 +181,180 @@
         <di:waypoint x="320" y="50"/>
         <di:waypoint x="320" y="80"/>
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNShape id="r0_alert_di" bpmnElement="r0_alert">
-        <dc:Bounds x="642" y="492" width="36" height="36"/>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="r0_decide_alert_di" bpmnElement="r0_decide_alert">
-        <dc:Bounds x="580" y="570" width="160" height="80"/>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="r0_f5_di" bpmnElement="r0_f5">
-        <di:waypoint x="660" y="528"/>
-        <di:waypoint x="660" y="570"/>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="r0_f6_di" bpmnElement="r0_f6">
-        <di:waypoint x="580" y="610"/>
-        <di:waypoint x="450" y="610"/>
-        <di:waypoint x="450" y="270"/>
-        <di:waypoint x="465" y="270"/>
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="r1_start_di" bpmnElement="r1_start">
-        <dc:Bounds x="150" y="752" width="36" height="36"/>
+        <dc:Bounds x="150" y="612" width="36" height="36"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="r1_step_di" bpmnElement="r1_step">
-        <dc:Bounds x="240" y="730" width="160" height="80"/>
+        <dc:Bounds x="240" y="590" width="160" height="80"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="r1_end_di" bpmnElement="r1_end">
-        <dc:Bounds x="470" y="752" width="36" height="36"/>
+        <dc:Bounds x="470" y="612" width="36" height="36"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="r1_f1_di" bpmnElement="r1_f1">
-        <di:waypoint x="186" y="770"/>
-        <di:waypoint x="240" y="770"/>
+        <di:waypoint x="186" y="630"/>
+        <di:waypoint x="240" y="630"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="r1_f2_di" bpmnElement="r1_f2">
-        <di:waypoint x="400" y="770"/>
-        <di:waypoint x="470" y="770"/>
+        <di:waypoint x="400" y="630"/>
+        <di:waypoint x="470" y="630"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="r1_blocked_di" bpmnElement="r1_blocked">
-        <dc:Bounds x="302" y="792" width="36" height="36"/>
+        <dc:Bounds x="302" y="652" width="36" height="36"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="r1_decide_di" bpmnElement="r1_decide">
-        <dc:Bounds x="240" y="880" width="160" height="80"/>
+        <dc:Bounds x="240" y="740" width="160" height="80"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="r1_f3_di" bpmnElement="r1_f3">
-        <di:waypoint x="320" y="828"/>
-        <di:waypoint x="320" y="880"/>
+        <di:waypoint x="320" y="688"/>
+        <di:waypoint x="320" y="740"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="r1_gw_di" bpmnElement="r1_gw" isMarkerVisible="true">
-        <dc:Bounds x="465" y="895" width="50" height="50"/>
+        <dc:Bounds x="465" y="755" width="50" height="50"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="r1_f4_di" bpmnElement="r1_f4">
-        <di:waypoint x="400" y="920"/>
-        <di:waypoint x="465" y="920"/>
+        <di:waypoint x="400" y="780"/>
+        <di:waypoint x="465" y="780"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="r1_merge_di" bpmnElement="r1_merge" isMarkerVisible="true">
-        <dc:Bounds x="800" y="895" width="50" height="50"/>
+        <dc:Bounds x="800" y="755" width="50" height="50"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="r1_substitute_di" bpmnElement="r1_substitute">
-        <dc:Bounds x="580" y="880" width="160" height="80"/>
+        <dc:Bounds x="580" y="740" width="160" height="80"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="r1_g0_di" bpmnElement="r1_g0">
-        <di:waypoint x="515" y="920"/>
-        <di:waypoint x="580" y="920"/>
+        <di:waypoint x="515" y="780"/>
+        <di:waypoint x="580" y="780"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="r1_m0_di" bpmnElement="r1_m0">
-        <di:waypoint x="740" y="920"/>
-        <di:waypoint x="800" y="920"/>
+        <di:waypoint x="740" y="780"/>
+        <di:waypoint x="800" y="780"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="r1_escalate_di" bpmnElement="r1_escalate">
-        <dc:Bounds x="580" y="980" width="160" height="80"/>
+        <dc:Bounds x="580" y="840" width="160" height="80"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="r1_g1_di" bpmnElement="r1_g1">
-        <di:waypoint x="490" y="945"/>
-        <di:waypoint x="490" y="1020"/>
-        <di:waypoint x="580" y="1020"/>
+        <di:waypoint x="490" y="805"/>
+        <di:waypoint x="490" y="880"/>
+        <di:waypoint x="580" y="880"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="r1_m1_di" bpmnElement="r1_m1">
-        <di:waypoint x="740" y="1020"/>
-        <di:waypoint x="825" y="1020"/>
-        <di:waypoint x="825" y="945"/>
+        <di:waypoint x="740" y="880"/>
+        <di:waypoint x="825" y="880"/>
+        <di:waypoint x="825" y="805"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="r1_do_nothing_di" bpmnElement="r1_do_nothing">
-        <dc:Bounds x="580" y="1080" width="160" height="80"/>
+        <dc:Bounds x="580" y="940" width="160" height="80"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="r1_g2_di" bpmnElement="r1_g2">
-        <di:waypoint x="490" y="945"/>
-        <di:waypoint x="490" y="1120"/>
-        <di:waypoint x="580" y="1120"/>
+        <di:waypoint x="490" y="805"/>
+        <di:waypoint x="490" y="980"/>
+        <di:waypoint x="580" y="980"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="r1_m2_di" bpmnElement="r1_m2">
-        <di:waypoint x="740" y="1120"/>
-        <di:waypoint x="825" y="1120"/>
-        <di:waypoint x="825" y="945"/>
+        <di:waypoint x="740" y="980"/>
+        <di:waypoint x="825" y="980"/>
+        <di:waypoint x="825" y="805"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="r1_back_di" bpmnElement="r1_back">
-        <di:waypoint x="850" y="920"/>
-        <di:waypoint x="880" y="920"/>
-        <di:waypoint x="880" y="700"/>
-        <di:waypoint x="320" y="700"/>
-        <di:waypoint x="320" y="730"/>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNShape id="r1_alert_di" bpmnElement="r1_alert">
-        <dc:Bounds x="642" y="1142" width="36" height="36"/>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="r1_decide_alert_di" bpmnElement="r1_decide_alert">
-        <dc:Bounds x="580" y="1220" width="160" height="80"/>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="r1_f5_di" bpmnElement="r1_f5">
-        <di:waypoint x="660" y="1178"/>
-        <di:waypoint x="660" y="1220"/>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="r1_f6_di" bpmnElement="r1_f6">
-        <di:waypoint x="580" y="1260"/>
-        <di:waypoint x="450" y="1260"/>
-        <di:waypoint x="450" y="920"/>
-        <di:waypoint x="465" y="920"/>
+        <di:waypoint x="850" y="780"/>
+        <di:waypoint x="880" y="780"/>
+        <di:waypoint x="880" y="560"/>
+        <di:waypoint x="320" y="560"/>
+        <di:waypoint x="320" y="590"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="r2_start_di" bpmnElement="r2_start">
-        <dc:Bounds x="150" y="1402" width="36" height="36"/>
+        <dc:Bounds x="150" y="1122" width="36" height="36"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="r2_step_di" bpmnElement="r2_step">
-        <dc:Bounds x="240" y="1380" width="160" height="80"/>
+        <dc:Bounds x="240" y="1100" width="160" height="80"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="r2_end_di" bpmnElement="r2_end">
-        <dc:Bounds x="470" y="1402" width="36" height="36"/>
+        <dc:Bounds x="470" y="1122" width="36" height="36"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="r2_f1_di" bpmnElement="r2_f1">
-        <di:waypoint x="186" y="1420"/>
-        <di:waypoint x="240" y="1420"/>
+        <di:waypoint x="186" y="1140"/>
+        <di:waypoint x="240" y="1140"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="r2_f2_di" bpmnElement="r2_f2">
-        <di:waypoint x="400" y="1420"/>
-        <di:waypoint x="470" y="1420"/>
+        <di:waypoint x="400" y="1140"/>
+        <di:waypoint x="470" y="1140"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="r2_blocked_di" bpmnElement="r2_blocked">
-        <dc:Bounds x="302" y="1442" width="36" height="36"/>
+        <dc:Bounds x="302" y="1162" width="36" height="36"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="r2_decide_di" bpmnElement="r2_decide">
-        <dc:Bounds x="240" y="1530" width="160" height="80"/>
+        <dc:Bounds x="240" y="1250" width="160" height="80"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="r2_f3_di" bpmnElement="r2_f3">
-        <di:waypoint x="320" y="1478"/>
-        <di:waypoint x="320" y="1530"/>
+        <di:waypoint x="320" y="1198"/>
+        <di:waypoint x="320" y="1250"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="r2_gw_di" bpmnElement="r2_gw" isMarkerVisible="true">
-        <dc:Bounds x="465" y="1545" width="50" height="50"/>
+        <dc:Bounds x="465" y="1265" width="50" height="50"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="r2_f4_di" bpmnElement="r2_f4">
-        <di:waypoint x="400" y="1570"/>
-        <di:waypoint x="465" y="1570"/>
+        <di:waypoint x="400" y="1290"/>
+        <di:waypoint x="465" y="1290"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="r2_merge_di" bpmnElement="r2_merge" isMarkerVisible="true">
-        <dc:Bounds x="800" y="1545" width="50" height="50"/>
+        <dc:Bounds x="800" y="1265" width="50" height="50"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="r2_retry_di" bpmnElement="r2_retry">
-        <dc:Bounds x="580" y="1530" width="160" height="80"/>
+        <dc:Bounds x="580" y="1250" width="160" height="80"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="r2_g0_di" bpmnElement="r2_g0">
-        <di:waypoint x="515" y="1570"/>
-        <di:waypoint x="580" y="1570"/>
+        <di:waypoint x="515" y="1290"/>
+        <di:waypoint x="580" y="1290"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="r2_m0_di" bpmnElement="r2_m0">
-        <di:waypoint x="740" y="1570"/>
-        <di:waypoint x="800" y="1570"/>
+        <di:waypoint x="740" y="1290"/>
+        <di:waypoint x="800" y="1290"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="r2_reassign_di" bpmnElement="r2_reassign">
-        <dc:Bounds x="580" y="1630" width="160" height="80"/>
+        <dc:Bounds x="580" y="1350" width="160" height="80"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="r2_g1_di" bpmnElement="r2_g1">
-        <di:waypoint x="490" y="1595"/>
-        <di:waypoint x="490" y="1670"/>
-        <di:waypoint x="580" y="1670"/>
+        <di:waypoint x="490" y="1315"/>
+        <di:waypoint x="490" y="1390"/>
+        <di:waypoint x="580" y="1390"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="r2_m1_di" bpmnElement="r2_m1">
-        <di:waypoint x="740" y="1670"/>
-        <di:waypoint x="825" y="1670"/>
-        <di:waypoint x="825" y="1595"/>
+        <di:waypoint x="740" y="1390"/>
+        <di:waypoint x="825" y="1390"/>
+        <di:waypoint x="825" y="1315"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="r2_escalate_di" bpmnElement="r2_escalate">
-        <dc:Bounds x="580" y="1730" width="160" height="80"/>
+        <dc:Bounds x="580" y="1450" width="160" height="80"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="r2_g2_di" bpmnElement="r2_g2">
-        <di:waypoint x="490" y="1595"/>
-        <di:waypoint x="490" y="1770"/>
-        <di:waypoint x="580" y="1770"/>
+        <di:waypoint x="490" y="1315"/>
+        <di:waypoint x="490" y="1490"/>
+        <di:waypoint x="580" y="1490"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="r2_m2_di" bpmnElement="r2_m2">
-        <di:waypoint x="740" y="1770"/>
-        <di:waypoint x="825" y="1770"/>
-        <di:waypoint x="825" y="1595"/>
+        <di:waypoint x="740" y="1490"/>
+        <di:waypoint x="825" y="1490"/>
+        <di:waypoint x="825" y="1315"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="r2_do_nothing_di" bpmnElement="r2_do_nothing">
-        <dc:Bounds x="580" y="1830" width="160" height="80"/>
+        <dc:Bounds x="580" y="1550" width="160" height="80"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="r2_g3_di" bpmnElement="r2_g3">
-        <di:waypoint x="490" y="1595"/>
-        <di:waypoint x="490" y="1870"/>
-        <di:waypoint x="580" y="1870"/>
+        <di:waypoint x="490" y="1315"/>
+        <di:waypoint x="490" y="1590"/>
+        <di:waypoint x="580" y="1590"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="r2_m3_di" bpmnElement="r2_m3">
-        <di:waypoint x="740" y="1870"/>
-        <di:waypoint x="825" y="1870"/>
-        <di:waypoint x="825" y="1595"/>
+        <di:waypoint x="740" y="1590"/>
+        <di:waypoint x="825" y="1590"/>
+        <di:waypoint x="825" y="1315"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="r2_back_di" bpmnElement="r2_back">
-        <di:waypoint x="850" y="1570"/>
-        <di:waypoint x="880" y="1570"/>
-        <di:waypoint x="880" y="1350"/>
-        <di:waypoint x="320" y="1350"/>
-        <di:waypoint x="320" y="1380"/>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNShape id="r2_alert_di" bpmnElement="r2_alert">
-        <dc:Bounds x="642" y="1892" width="36" height="36"/>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="r2_decide_alert_di" bpmnElement="r2_decide_alert">
-        <dc:Bounds x="580" y="1970" width="160" height="80"/>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="r2_f5_di" bpmnElement="r2_f5">
-        <di:waypoint x="660" y="1928"/>
-        <di:waypoint x="660" y="1970"/>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="r2_f6_di" bpmnElement="r2_f6">
-        <di:waypoint x="580" y="2010"/>
-        <di:waypoint x="450" y="2010"/>
-        <di:waypoint x="450" y="1570"/>
-        <di:waypoint x="465" y="1570"/>
+        <di:waypoint x="850" y="1290"/>
+        <di:waypoint x="880" y="1290"/>
+        <di:waypoint x="880" y="1070"/>
+        <di:waypoint x="320" y="1070"/>
+        <di:waypoint x="320" y="1100"/>
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

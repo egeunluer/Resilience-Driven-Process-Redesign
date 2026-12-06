@@ -1,0 +1,17 @@
+{
+ "run": "K4_capnone",
+ "K": 4,
+ "round": 8,
+ "objective": 0.33139430195162295,
+ "vs_agent": -0.027366781680713704,
+ "ci": 0.024144463342450205,
+ "rules": {
+  "offer_dispatch_outage": 4,
+  "telephony_outage": 4,
+  "documents_missing": 4,
+  "sla_risk": 4
+ },
+ "total_rules": 16,
+ "weighted_agreement": 0.9228330948831939,
+ "agreement": 0.8868867826268098
+}

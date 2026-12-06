@@ -1,0 +1,326 @@
+{
+ "run": "K16_capnone",
+ "round": 10,
+ "tree_distribution": {
+  "weighted": {
+   "offer_dispatch_outage": 0.9964233516616414,
+   "telephony_outage": 0.9844942289683241,
+   "documents_missing": 0.9845680200993091,
+   "overall": 0.9868342495322467
+  },
+  "unweighted": {
+   "offer_dispatch_outage": 0.985810162991371,
+   "telephony_outage": 0.953155818540434,
+   "documents_missing": 0.9845550945136008,
+   "overall": 0.9660617289149017
+  },
+  "violation_rate": {
+   "offer_dispatch_outage": 0.0,
+   "telephony_outage": 0.0,
+   "documents_missing": 0.0,
+   "overall": 0.0
+  },
+  "classification": {
+   "offer_dispatch_outage": {
+    "decisions": 5215,
+    "accuracy": 0.985810162991371,
+    "majority_baseline": 0.9463087248322147,
+    "kappa": 0.8572591055530281,
+    "macro_f1": 0.890908251566718,
+    "per_action": {
+     "do_nothing": {
+      "precision": 0.9907164480322906,
+      "recall": 0.9947315096251267,
+      "f1": 0.9927199191102123,
+      "support": 4935
+     },
+     "substitute": {
+      "precision": 0.8588235294117647,
+      "recall": 0.7087378640776699,
+      "f1": 0.776595744680851,
+      "support": 103
+     },
+     "escalate": {
+      "precision": 0.9085714285714286,
+      "recall": 0.8983050847457628,
+      "f1": 0.9034090909090909,
+      "support": 177
+     }
+    },
+    "confusion": {
+     "labels": [
+      "do_nothing",
+      "substitute",
+      "escalate"
+     ],
+     "matrix": [
+      [
+       4909,
+       12,
+       14
+      ],
+      [
+       28,
+       73,
+       2
+      ],
+      [
+       18,
+       0,
+       159
+      ]
+     ]
+    }
+   },
+   "telephony_outage": {
+    "decisions": 14196,
+    "accuracy": 0.953155818540434,
+    "majority_baseline": 0.6921668075514229,
+    "kappa": 0.8927963514279761,
+    "macro_f1": 0.8916490107007111,
+    "per_action": {
+     "do_nothing": {
+      "precision": 0.9639420642155373,
+      "recall": 0.968552819051496,
+      "f1": 0.9662419412152902,
+      "support": 9826
+     },
+     "substitute": {
+      "precision": 0.9301353013530135,
+      "recall": 0.9391455538996523,
+      "f1": 0.9346187121493017,
+      "support": 4026
+     },
+     "escalate": {
+      "precision": 0.9031007751937985,
+      "recall": 0.6773255813953488,
+      "f1": 0.7740863787375415,
+      "support": 344
+     }
+    },
+    "confusion": {
+     "labels": [
+      "do_nothing",
+      "substitute",
+      "escalate"
+     ],
+     "matrix": [
+      [
+       9517,
+       284,
+       25
+      ],
+      [
+       245,
+       3781,
+       0
+      ],
+      [
+       111,
+       0,
+       233
+      ]
+     ]
+    }
+   },
+   "documents_missing": {
+    "decisions": 4338,
+    "accuracy": 0.9845550945136008,
+    "majority_baseline": 0.8953434762563394,
+    "kappa": 0.9163662062452413,
+    "macro_f1": 0.9581817493808469,
+    "per_action": {
+     "retry": {
+      "precision": 0.9894844832008207,
+      "recall": 0.9933058702368692,
+      "f1": 0.9913914942824104,
+      "support": 3884
+     },
+     "escalate": {
+      "precision": 0.9407744874715261,
+      "recall": 0.9096916299559471,
+      "f1": 0.9249720044792833,
+      "support": 454
+     }
+    },
+    "confusion": {
+     "labels": [
+      "retry",
+      "escalate"
+     ],
+     "matrix": [
+      [
+       3858,
+       26
+      ],
+      [
+       41,
+       413
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "agent_distribution": {
+  "weighted": {
+   "offer_dispatch_outage": 0.9966052209319034,
+   "telephony_outage": 0.9850747784742591,
+   "documents_missing": 0.986039980300316,
+   "overall": 0.9875294122351826
+  },
+  "unweighted": {
+   "offer_dispatch_outage": 0.9865771812080537,
+   "telephony_outage": 0.9541710665258711,
+   "documents_missing": 0.9859382203780545,
+   "overall": 0.9670847714454078
+  },
+  "violation_rate": {
+   "offer_dispatch_outage": 0.0,
+   "telephony_outage": 0.0,
+   "documents_missing": 0.0,
+   "overall": 0.0
+  },
+  "classification": {
+   "offer_dispatch_outage": {
+    "decisions": 5215,
+    "accuracy": 0.9865771812080537,
+    "majority_baseline": 0.9470757430488974,
+    "kappa": 0.8640245601331409,
+    "macro_f1": 0.8946460955664914,
+    "per_action": {
+     "do_nothing": {
+      "precision": 0.991523713420787,
+      "recall": 0.9947357764729703,
+      "f1": 0.993127147766323,
+      "support": 4939
+     },
+     "substitute": {
+      "precision": 0.8505747126436781,
+      "recall": 0.7115384615384616,
+      "f1": 0.774869109947644,
+      "support": 104
+     },
+     "escalate": {
+      "precision": 0.9132947976878613,
+      "recall": 0.9186046511627907,
+      "f1": 0.9159420289855073,
+      "support": 172
+     }
+    },
+    "confusion": {
+     "labels": [
+      "do_nothing",
+      "substitute",
+      "escalate"
+     ],
+     "matrix": [
+      [
+       4913,
+       13,
+       13
+      ],
+      [
+       28,
+       74,
+       2
+      ],
+      [
+       14,
+       0,
+       158
+      ]
+     ]
+    }
+   },
+   "telephony_outage": {
+    "decisions": 14205,
+    "accuracy": 0.9541710665258711,
+    "majority_baseline": 0.6952481520591342,
+    "kappa": 0.8947937685024787,
+    "macro_f1": 0.896436385175931,
+    "per_action": {
+     "do_nothing": {
+      "precision": 0.9674673152934022,
+      "recall": 0.9665856622114216,
+      "f1": 0.967026287798207,
+      "support": 9876
+     },
+     "substitute": {
+      "precision": 0.930347034211174,
+      "recall": 0.9391304347826087,
+      "f1": 0.9347181008902077,
+      "support": 4025
+     },
+     "escalate": {
+      "precision": 0.8290909090909091,
+      "recall": 0.75,
+      "f1": 0.7875647668393783,
+      "support": 304
+     }
+    },
+    "confusion": {
+     "labels": [
+      "do_nothing",
+      "substitute",
+      "escalate"
+     ],
+     "matrix": [
+      [
+       9546,
+       283,
+       47
+      ],
+      [
+       245,
+       3780,
+       0
+      ],
+      [
+       76,
+       0,
+       228
+      ]
+     ]
+    }
+   },
+   "documents_missing": {
+    "decisions": 4338,
+    "accuracy": 0.9859382203780545,
+    "majority_baseline": 0.8988012909174735,
+    "kappa": 0.9218323426665351,
+    "macro_f1": 0.9609154728307902,
+    "per_action": {
+     "retry": {
+      "precision": 0.9907928388746803,
+      "recall": 0.9935880995126956,
+      "f1": 0.9921885004482008,
+      "support": 3899
+     },
+     "escalate": {
+      "precision": 0.9415887850467289,
+      "recall": 0.9179954441913439,
+      "f1": 0.9296424452133795,
+      "support": 439
+     }
+    },
+    "confusion": {
+     "labels": [
+      "retry",
+      "escalate"
+     ],
+     "matrix": [
+      [
+       3874,
+       25
+      ],
+      [
+       36,
+       403
+      ]
+     ]
+    }
+   }
+  }
+ }
+}

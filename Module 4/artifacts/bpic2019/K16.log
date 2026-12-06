@@ -1,0 +1,21 @@
+bpic2019 K=16 cap=none round 1: objective 0.444 (24 evaluation episodes), rules 27
+bpic2019 K=16 cap=none round 2: objective 0.453 (24 evaluation episodes), rules 42
+bpic2019 K=16 cap=none round 3: objective 0.445 (24 evaluation episodes), rules 48
+bpic2019 K=16 cap=none round 4: objective 0.416 (24 evaluation episodes), rules 48
+bpic2019 K=16 cap=none round 5: objective 0.431 (24 evaluation episodes), rules 48
+bpic2019 K=16 cap=none round 6: objective 0.430 (24 evaluation episodes), rules 48
+bpic2019 K=16 cap=none round 7: objective 0.432 (24 evaluation episodes), rules 48
+bpic2019 K=16 cap=none round 8: objective 0.413 (24 evaluation episodes), rules 48
+bpic2019 K=16 cap=none round 9: objective 0.425 (24 evaluation episodes), rules 48
+bpic2019 K=16 cap=none round 10: objective 0.452 (24 evaluation episodes), rules 48
+{
+ "K": 16,
+ "cap": "none",
+ "round": 8,
+ "rules": {
+  "payment_run_outage": 16,
+  "vendor_channel_outage": 16,
+  "invoice_mismatch": 16
+ },
+ "objective": 0.36630069973544827
+}

@@ -1,0 +1,5 @@
+{
+ "run": "K16_capnone",
+ "K": 16,
+ "chosen_by": "user, 2026-12-06 (K = 16: not worse than the agent, no mask violations, all rare actions learned); settings of 2026-12-05 (no SLA-alert table, no minimum per rule)"
+}

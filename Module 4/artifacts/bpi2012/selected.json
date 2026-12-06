@@ -1,0 +1,5 @@
+{
+ "run": "K16_capnone",
+ "K": 16,
+ "chosen_by": "user, 2026-12-06 (K = 16 on all logs); settings of 2026-12-05 (no SLA-alert table, no minimum per rule)"
+}

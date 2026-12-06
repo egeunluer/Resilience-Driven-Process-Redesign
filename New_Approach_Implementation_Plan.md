@@ -1841,7 +1841,7 @@ The agent is used deterministically (the action with the highest probability), a
 
 #### 10.2 Data: decisions and their weight
 - One record per decision: the observation (38 features, `loan_env._obs_names()`), the failure type
-  (cause, or the SLA alert), the valid actions (`action_masks()`), the agent's action and the agent's
+  (the cause; SLA-alert decisions are answered by the agent and not distilled, user 2026-12-05), the valid actions (`action_masks()`), the agent's action and the agent's
   action probabilities.
 - **How critical a decision is** (VIPER's l̃(s)): the gap between the best and the worst valid action,
   measured with the agent's own log probabilities: l̃(s) = max_a log π(a|s) − min_a log π(a|s) over
@@ -1868,8 +1868,8 @@ The agent is used deterministically (the action with the highest probability), a
    - draw a new training set: resample all records collected so far with probability ∝ l̃(s), as many
      draws as records;
    - fit one CART tree (scikit-learn `DecisionTreeClassifier`, Gini, best-first growth) **per failure
-     type** on its own records, with at most K rules (`max_leaf_nodes` = K) and at least 1% of the
-     type's records per leaf;
+     type** on its own records, with at most K rules (`max_leaf_nodes` = K) and no minimum per leaf, as in
+     the paper (user, 2026-12-05);
    - roll out the **tree policy** (each decision goes to the tree of its failure type) on M = 24 new
      episodes; the agent labels every decision the trees meet; add them to the records.
 3. Round selection: every round's set of trees is scored on 24 evaluation episodes (every shock ×
@@ -1880,7 +1880,7 @@ The agent is used deterministically (the action with the highest probability), a
 - Rollout seeds: round r, every shock × seeds 5000 + 8r .. 5000 + 8r + 7 (disjoint from evaluation and
   benchmark).
 - One tree per failure type, because each becomes one DMN table behind one BPMN error event. Failure
-  types per log: the three shock causes and the SLA alert. A type with fewer than 200 records over all
+  types per log: the three shock causes (the SLA alert stays in the simulation, the agent answers it). A type with fewer than 200 records over all
   rounds gets a single-rule table (the agent's most frequent action).
 - **Tree size** (user, 2026-12-03), following the paper's Fig. 4a (reward vs tree size; the smallest
   tree that plays as well as the network):
@@ -1893,7 +1893,7 @@ The agent is used deterministically (the action with the highest probability), a
   - if no K reaches the agent: the K where the curve flattens, at most 32 rules (readability
     ceiling), and the remaining gap is reported;
   - K is one limit for all tables of a log; CART uses fewer rules where a failure type is simpler
-    (e.g. the SLA alert).
+    (e.g. missing documents in BPI 2012: 2 rules).
 - Features: the agent's features without those constant within a failure type (its cause one-hot, its
   scenario one-hot). No other feature is dropped beforehand.
 
@@ -1945,8 +1945,7 @@ paper's toy-Pong counterexample), not hidden.
 - **DMN 1.3 XML**, one decision table per failure type (inputs in readable units, output `action`,
   hit policy UNIQUE, one annotation per rule with its share of decisions and its
   agreement with the agent).
-- **BPMN 2.0 fragment** per log, generated: each step a shock can block gets a boundary error event
-  (the SLA alert a conditional event) → a business-rule task that calls the failure type's DMN table →
+- **BPMN 2.0 fragment** per log, generated: each step a shock can block gets a boundary error event → a business-rule task that calls the failure type's DMN table →
   an exclusive gateway → the recovery paths (wait, retry, reassign, substitute, escalate) → back to
   the step.
 - Check: both files open in Camunda Modeler or bpmn.io without errors.

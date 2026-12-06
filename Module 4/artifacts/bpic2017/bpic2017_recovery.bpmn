@@ -1,0 +1,361 @@
+<?xml version="1.0" ?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="bpic2017_recovery_defs" targetNamespace="http://thesis/resilience/bpic2017">
+  <bpmn:error id="err_offer_dispatch_outage" name="offer_dispatch_outage" errorCode="offer_dispatch_outage"/>
+  <bpmn:error id="err_telephony_outage" name="telephony_outage" errorCode="telephony_outage"/>
+  <bpmn:error id="err_documents_missing" name="documents_missing" errorCode="documents_missing"/>
+  <bpmn:process id="bpic2017_recovery" name="Recovery from shocks (bpic2017)" isExecutable="true">
+    <bpmn:documentation>Recovery decisions: bpic2017_recovery.dmn</bpmn:documentation>
+    <bpmn:startEvent id="r0_start" name="Case reaches the step"/>
+    <bpmn:task id="r0_step" name="Hand-over complete -&gt; await_customer"/>
+    <bpmn:endEvent id="r0_end" name="Step done"/>
+    <bpmn:sequenceFlow id="r0_f1" sourceRef="r0_start" targetRef="r0_step"/>
+    <bpmn:sequenceFlow id="r0_f2" sourceRef="r0_step" targetRef="r0_end"/>
+    <bpmn:boundaryEvent id="r0_blocked" name="Blocked: offer_dispatch_outage" attachedToRef="r0_step">
+      <bpmn:errorEventDefinition id="r0_blocked_def" errorRef="err_offer_dispatch_outage"/>
+    </bpmn:boundaryEvent>
+    <bpmn:businessRuleTask id="r0_decide" name="Decide recovery (offer_dispatch_outage)" camunda:decisionRef="decide_offer_dispatch_outage" camunda:resultVariable="action" camunda:mapDecisionResult="singleEntry"/>
+    <bpmn:sequenceFlow id="r0_f3" sourceRef="r0_blocked" targetRef="r0_decide"/>
+    <bpmn:exclusiveGateway id="r0_gw" name="Action?"/>
+    <bpmn:sequenceFlow id="r0_f4" sourceRef="r0_decide" targetRef="r0_gw"/>
+    <bpmn:exclusiveGateway id="r0_merge"/>
+    <bpmn:task id="r0_substitute" name="Use the alternative channel"/>
+    <bpmn:sequenceFlow id="r0_g0" sourceRef="r0_gw" targetRef="r0_substitute">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">action = &quot;substitute&quot;</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="r0_m0" sourceRef="r0_substitute" targetRef="r0_merge"/>
+    <bpmn:task id="r0_escalate" name="Escalate to a backup worker"/>
+    <bpmn:sequenceFlow id="r0_g1" sourceRef="r0_gw" targetRef="r0_escalate">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">action = &quot;escalate&quot;</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="r0_m1" sourceRef="r0_escalate" targetRef="r0_merge"/>
+    <bpmn:task id="r0_do_nothing" name="Wait for the restore"/>
+    <bpmn:sequenceFlow id="r0_g2" sourceRef="r0_gw" targetRef="r0_do_nothing">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">action = &quot;do_nothing&quot;</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="r0_m2" sourceRef="r0_do_nothing" targetRef="r0_merge"/>
+    <bpmn:sequenceFlow id="r0_back" sourceRef="r0_merge" targetRef="r0_step"/>
+    <bpmn:startEvent id="r1_start" name="Case reaches the step"/>
+    <bpmn:task id="r1_step" name="W_Call after offers / W_Call incomplete files"/>
+    <bpmn:endEvent id="r1_end" name="Step done"/>
+    <bpmn:sequenceFlow id="r1_f1" sourceRef="r1_start" targetRef="r1_step"/>
+    <bpmn:sequenceFlow id="r1_f2" sourceRef="r1_step" targetRef="r1_end"/>
+    <bpmn:boundaryEvent id="r1_blocked" name="Blocked: telephony_outage" attachedToRef="r1_step">
+      <bpmn:errorEventDefinition id="r1_blocked_def" errorRef="err_telephony_outage"/>
+    </bpmn:boundaryEvent>
+    <bpmn:businessRuleTask id="r1_decide" name="Decide recovery (telephony_outage)" camunda:decisionRef="decide_telephony_outage" camunda:resultVariable="action" camunda:mapDecisionResult="singleEntry"/>
+    <bpmn:sequenceFlow id="r1_f3" sourceRef="r1_blocked" targetRef="r1_decide"/>
+    <bpmn:exclusiveGateway id="r1_gw" name="Action?"/>
+    <bpmn:sequenceFlow id="r1_f4" sourceRef="r1_decide" targetRef="r1_gw"/>
+    <bpmn:exclusiveGateway id="r1_merge"/>
+    <bpmn:task id="r1_substitute" name="Use the alternative channel"/>
+    <bpmn:sequenceFlow id="r1_g0" sourceRef="r1_gw" targetRef="r1_substitute">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">action = &quot;substitute&quot;</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="r1_m0" sourceRef="r1_substitute" targetRef="r1_merge"/>
+    <bpmn:task id="r1_escalate" name="Escalate to a backup worker"/>
+    <bpmn:sequenceFlow id="r1_g1" sourceRef="r1_gw" targetRef="r1_escalate">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">action = &quot;escalate&quot;</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="r1_m1" sourceRef="r1_escalate" targetRef="r1_merge"/>
+    <bpmn:task id="r1_do_nothing" name="Wait for the restore"/>
+    <bpmn:sequenceFlow id="r1_g2" sourceRef="r1_gw" targetRef="r1_do_nothing">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">action = &quot;do_nothing&quot;</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="r1_m2" sourceRef="r1_do_nothing" targetRef="r1_merge"/>
+    <bpmn:sequenceFlow id="r1_back" sourceRef="r1_merge" targetRef="r1_step"/>
+    <bpmn:startEvent id="r2_start" name="Case reaches the step"/>
+    <bpmn:task id="r2_step" name="Stage validation (cases routed to incomplete)"/>
+    <bpmn:endEvent id="r2_end" name="Step done"/>
+    <bpmn:sequenceFlow id="r2_f1" sourceRef="r2_start" targetRef="r2_step"/>
+    <bpmn:sequenceFlow id="r2_f2" sourceRef="r2_step" targetRef="r2_end"/>
+    <bpmn:boundaryEvent id="r2_blocked" name="Blocked: documents_missing" attachedToRef="r2_step">
+      <bpmn:errorEventDefinition id="r2_blocked_def" errorRef="err_documents_missing"/>
+    </bpmn:boundaryEvent>
+    <bpmn:businessRuleTask id="r2_decide" name="Decide recovery (documents_missing)" camunda:decisionRef="decide_documents_missing" camunda:resultVariable="action" camunda:mapDecisionResult="singleEntry"/>
+    <bpmn:sequenceFlow id="r2_f3" sourceRef="r2_blocked" targetRef="r2_decide"/>
+    <bpmn:exclusiveGateway id="r2_gw" name="Action?"/>
+    <bpmn:sequenceFlow id="r2_f4" sourceRef="r2_decide" targetRef="r2_gw"/>
+    <bpmn:exclusiveGateway id="r2_merge"/>
+    <bpmn:task id="r2_retry" name="Retry automatically"/>
+    <bpmn:sequenceFlow id="r2_g0" sourceRef="r2_gw" targetRef="r2_retry">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">action = &quot;retry&quot;</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="r2_m0" sourceRef="r2_retry" targetRef="r2_merge"/>
+    <bpmn:task id="r2_reassign" name="Reassign to the front of the queue"/>
+    <bpmn:sequenceFlow id="r2_g1" sourceRef="r2_gw" targetRef="r2_reassign">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">action = &quot;reassign&quot;</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="r2_m1" sourceRef="r2_reassign" targetRef="r2_merge"/>
+    <bpmn:task id="r2_escalate" name="Escalate to a backup worker"/>
+    <bpmn:sequenceFlow id="r2_g2" sourceRef="r2_gw" targetRef="r2_escalate">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">action = &quot;escalate&quot;</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="r2_m2" sourceRef="r2_escalate" targetRef="r2_merge"/>
+    <bpmn:task id="r2_do_nothing" name="Normal loop (wait for the documents)"/>
+    <bpmn:sequenceFlow id="r2_g3" sourceRef="r2_gw" targetRef="r2_do_nothing">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">action = &quot;do_nothing&quot;</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="r2_m3" sourceRef="r2_do_nothing" targetRef="r2_merge"/>
+    <bpmn:sequenceFlow id="r2_back" sourceRef="r2_merge" targetRef="r2_step"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="bpic2017_diagram">
+    <bpmndi:BPMNPlane id="bpic2017_plane" bpmnElement="bpic2017_recovery">
+      <bpmndi:BPMNShape id="r0_start_di" bpmnElement="r0_start">
+        <dc:Bounds x="150" y="102" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="r0_step_di" bpmnElement="r0_step">
+        <dc:Bounds x="240" y="80" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="r0_end_di" bpmnElement="r0_end">
+        <dc:Bounds x="470" y="102" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="r0_f1_di" bpmnElement="r0_f1">
+        <di:waypoint x="186" y="120"/>
+        <di:waypoint x="240" y="120"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="r0_f2_di" bpmnElement="r0_f2">
+        <di:waypoint x="400" y="120"/>
+        <di:waypoint x="470" y="120"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="r0_blocked_di" bpmnElement="r0_blocked">
+        <dc:Bounds x="302" y="142" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="r0_decide_di" bpmnElement="r0_decide">
+        <dc:Bounds x="240" y="230" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="r0_f3_di" bpmnElement="r0_f3">
+        <di:waypoint x="320" y="178"/>
+        <di:waypoint x="320" y="230"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="r0_gw_di" bpmnElement="r0_gw" isMarkerVisible="true">
+        <dc:Bounds x="465" y="245" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="r0_f4_di" bpmnElement="r0_f4">
+        <di:waypoint x="400" y="270"/>
+        <di:waypoint x="465" y="270"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="r0_merge_di" bpmnElement="r0_merge" isMarkerVisible="true">
+        <dc:Bounds x="800" y="245" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="r0_substitute_di" bpmnElement="r0_substitute">
+        <dc:Bounds x="580" y="230" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="r0_g0_di" bpmnElement="r0_g0">
+        <di:waypoint x="515" y="270"/>
+        <di:waypoint x="580" y="270"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="r0_m0_di" bpmnElement="r0_m0">
+        <di:waypoint x="740" y="270"/>
+        <di:waypoint x="800" y="270"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="r0_escalate_di" bpmnElement="r0_escalate">
+        <dc:Bounds x="580" y="330" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="r0_g1_di" bpmnElement="r0_g1">
+        <di:waypoint x="490" y="295"/>
+        <di:waypoint x="490" y="370"/>
+        <di:waypoint x="580" y="370"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="r0_m1_di" bpmnElement="r0_m1">
+        <di:waypoint x="740" y="370"/>
+        <di:waypoint x="825" y="370"/>
+        <di:waypoint x="825" y="295"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="r0_do_nothing_di" bpmnElement="r0_do_nothing">
+        <dc:Bounds x="580" y="430" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="r0_g2_di" bpmnElement="r0_g2">
+        <di:waypoint x="490" y="295"/>
+        <di:waypoint x="490" y="470"/>
+        <di:waypoint x="580" y="470"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="r0_m2_di" bpmnElement="r0_m2">
+        <di:waypoint x="740" y="470"/>
+        <di:waypoint x="825" y="470"/>
+        <di:waypoint x="825" y="295"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="r0_back_di" bpmnElement="r0_back">
+        <di:waypoint x="850" y="270"/>
+        <di:waypoint x="880" y="270"/>
+        <di:waypoint x="880" y="50"/>
+        <di:waypoint x="320" y="50"/>
+        <di:waypoint x="320" y="80"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="r1_start_di" bpmnElement="r1_start">
+        <dc:Bounds x="150" y="612" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="r1_step_di" bpmnElement="r1_step">
+        <dc:Bounds x="240" y="590" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="r1_end_di" bpmnElement="r1_end">
+        <dc:Bounds x="470" y="612" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="r1_f1_di" bpmnElement="r1_f1">
+        <di:waypoint x="186" y="630"/>
+        <di:waypoint x="240" y="630"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="r1_f2_di" bpmnElement="r1_f2">
+        <di:waypoint x="400" y="630"/>
+        <di:waypoint x="470" y="630"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="r1_blocked_di" bpmnElement="r1_blocked">
+        <dc:Bounds x="302" y="652" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="r1_decide_di" bpmnElement="r1_decide">
+        <dc:Bounds x="240" y="740" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="r1_f3_di" bpmnElement="r1_f3">
+        <di:waypoint x="320" y="688"/>
+        <di:waypoint x="320" y="740"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="r1_gw_di" bpmnElement="r1_gw" isMarkerVisible="true">
+        <dc:Bounds x="465" y="755" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="r1_f4_di" bpmnElement="r1_f4">
+        <di:waypoint x="400" y="780"/>
+        <di:waypoint x="465" y="780"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="r1_merge_di" bpmnElement="r1_merge" isMarkerVisible="true">
+        <dc:Bounds x="800" y="755" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="r1_substitute_di" bpmnElement="r1_substitute">
+        <dc:Bounds x="580" y="740" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="r1_g0_di" bpmnElement="r1_g0">
+        <di:waypoint x="515" y="780"/>
+        <di:waypoint x="580" y="780"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="r1_m0_di" bpmnElement="r1_m0">
+        <di:waypoint x="740" y="780"/>
+        <di:waypoint x="800" y="780"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="r1_escalate_di" bpmnElement="r1_escalate">
+        <dc:Bounds x="580" y="840" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="r1_g1_di" bpmnElement="r1_g1">
+        <di:waypoint x="490" y="805"/>
+        <di:waypoint x="490" y="880"/>
+        <di:waypoint x="580" y="880"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="r1_m1_di" bpmnElement="r1_m1">
+        <di:waypoint x="740" y="880"/>
+        <di:waypoint x="825" y="880"/>
+        <di:waypoint x="825" y="805"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="r1_do_nothing_di" bpmnElement="r1_do_nothing">
+        <dc:Bounds x="580" y="940" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="r1_g2_di" bpmnElement="r1_g2">
+        <di:waypoint x="490" y="805"/>
+        <di:waypoint x="490" y="980"/>
+        <di:waypoint x="580" y="980"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="r1_m2_di" bpmnElement="r1_m2">
+        <di:waypoint x="740" y="980"/>
+        <di:waypoint x="825" y="980"/>
+        <di:waypoint x="825" y="805"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="r1_back_di" bpmnElement="r1_back">
+        <di:waypoint x="850" y="780"/>
+        <di:waypoint x="880" y="780"/>
+        <di:waypoint x="880" y="560"/>
+        <di:waypoint x="320" y="560"/>
+        <di:waypoint x="320" y="590"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="r2_start_di" bpmnElement="r2_start">
+        <dc:Bounds x="150" y="1122" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="r2_step_di" bpmnElement="r2_step">
+        <dc:Bounds x="240" y="1100" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="r2_end_di" bpmnElement="r2_end">
+        <dc:Bounds x="470" y="1122" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="r2_f1_di" bpmnElement="r2_f1">
+        <di:waypoint x="186" y="1140"/>
+        <di:waypoint x="240" y="1140"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="r2_f2_di" bpmnElement="r2_f2">
+        <di:waypoint x="400" y="1140"/>
+        <di:waypoint x="470" y="1140"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="r2_blocked_di" bpmnElement="r2_blocked">
+        <dc:Bounds x="302" y="1162" width="36" height="36"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="r2_decide_di" bpmnElement="r2_decide">
+        <dc:Bounds x="240" y="1250" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="r2_f3_di" bpmnElement="r2_f3">
+        <di:waypoint x="320" y="1198"/>
+        <di:waypoint x="320" y="1250"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="r2_gw_di" bpmnElement="r2_gw" isMarkerVisible="true">
+        <dc:Bounds x="465" y="1265" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="r2_f4_di" bpmnElement="r2_f4">
+        <di:waypoint x="400" y="1290"/>
+        <di:waypoint x="465" y="1290"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="r2_merge_di" bpmnElement="r2_merge" isMarkerVisible="true">
+        <dc:Bounds x="800" y="1265" width="50" height="50"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="r2_retry_di" bpmnElement="r2_retry">
+        <dc:Bounds x="580" y="1250" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="r2_g0_di" bpmnElement="r2_g0">
+        <di:waypoint x="515" y="1290"/>
+        <di:waypoint x="580" y="1290"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="r2_m0_di" bpmnElement="r2_m0">
+        <di:waypoint x="740" y="1290"/>
+        <di:waypoint x="800" y="1290"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="r2_reassign_di" bpmnElement="r2_reassign">
+        <dc:Bounds x="580" y="1350" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="r2_g1_di" bpmnElement="r2_g1">
+        <di:waypoint x="490" y="1315"/>
+        <di:waypoint x="490" y="1390"/>
+        <di:waypoint x="580" y="1390"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="r2_m1_di" bpmnElement="r2_m1">
+        <di:waypoint x="740" y="1390"/>
+        <di:waypoint x="825" y="1390"/>
+        <di:waypoint x="825" y="1315"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="r2_escalate_di" bpmnElement="r2_escalate">
+        <dc:Bounds x="580" y="1450" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="r2_g2_di" bpmnElement="r2_g2">
+        <di:waypoint x="490" y="1315"/>
+        <di:waypoint x="490" y="1490"/>
+        <di:waypoint x="580" y="1490"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="r2_m2_di" bpmnElement="r2_m2">
+        <di:waypoint x="740" y="1490"/>
+        <di:waypoint x="825" y="1490"/>
+        <di:waypoint x="825" y="1315"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="r2_do_nothing_di" bpmnElement="r2_do_nothing">
+        <dc:Bounds x="580" y="1550" width="160" height="80"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="r2_g3_di" bpmnElement="r2_g3">
+        <di:waypoint x="490" y="1315"/>
+        <di:waypoint x="490" y="1590"/>
+        <di:waypoint x="580" y="1590"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="r2_m3_di" bpmnElement="r2_m3">
+        <di:waypoint x="740" y="1590"/>
+        <di:waypoint x="825" y="1590"/>
+        <di:waypoint x="825" y="1315"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="r2_back_di" bpmnElement="r2_back">
+        <di:waypoint x="850" y="1290"/>
+        <di:waypoint x="880" y="1290"/>
+        <di:waypoint x="880" y="1070"/>
+        <di:waypoint x="320" y="1070"/>
+        <di:waypoint x="320" y="1100"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

@@ -13,13 +13,15 @@ actions (one valid action: 0).
 Loop, per tree size K (rules per table) and weight cap:
   round 0   the agent on 24 rollout episodes (8 per shock), shared by all K and caps
   round r   resample all records so far with p ~ capped l~(s); fit one CART tree per
-            failure type (max_leaf_nodes = K, min_samples_leaf = 1% of the type's
-            records); roll out the trees on 24 new episodes, the agent labels every
+            shock cause (max_leaf_nodes = K, no minimum per leaf, as in the paper);
+            roll out the trees on 24 new episodes, the agent labels every
             decision; score the trees on 24 evaluation episodes (seeds 1000-1007)
   then      the round with the best objective is scored on 48 evaluation episodes
             (seeds 1000-1015), the input of the size rule (select)
 A tree's action that is masked at the moment is replaced by do_nothing and counted
-(mask violation). Seeds: rollouts 5000 + 8r + j, evaluation 1000+, benchmark 200+.
+(mask violation). SLA-risk alerts are not a disruption here: the simulation keeps them
+(as in Modules 2-3), the agent answers them in every episode, and they get no table and
+no metrics (their records are dropped when read). Seeds: rollouts 5000 + 8r + j, evaluation 1000+, benchmark 200+.
 
 Run from the Module 4 folder (rims_path makes Modules 2-3/RIMS_DRL-main the working
 directory; outputs in Module 4/artifacts/<log>/). Commands (RIMS_WORKERS, default
@@ -38,7 +40,6 @@ simulation episodes):
 import argparse
 import glob
 import json
-import math
 import os
 import pickle
 import time
@@ -131,8 +132,7 @@ def fit_tables(df, K, caps, ftypes, names, actions, seed):
         draw = rng.choice(n, size=n, replace=True, p=p)
         feats = [f for f in names if not f.startswith('scenario_') and sub[f'obs_{f}'].nunique() > 1]
         X = sub[[f'obs_{f}' for f in feats]].to_numpy(np.float32)[draw]
-        clf = DecisionTreeClassifier(criterion='gini', max_leaf_nodes=K, min_samples_leaf=max(1, math.ceil(0.01 * n)),
-                                     random_state=0).fit(X, y[draw])
+        clf = DecisionTreeClassifier(criterion='gini', max_leaf_nodes=K, random_state=0).fit(X, y[draw])
         trees[ft] = TableTree(ft, feats, [names.index(f) for f in feats], clf=clf)
     return trees
 
@@ -185,7 +185,9 @@ def _episode(job):
         logp = _label(obs, mask)
         agent = int(np.argmax(np.where(mask, logp, -np.inf)))
         v = False
-        if job['kind'] == 'dmn':
+        if ft == dt.ALERT:                 # not distilled: the agent answers SLA alerts
+            act = agent
+        elif job['kind'] == 'dmn':
             act = env.actions.index(pol.action(ft, obs))
             if not mask[act]:
                 act, v = dn, True
@@ -239,7 +241,7 @@ class Distiller:
         self.cells = [tuple(x) for x in self.cfg['training_cycle']['cells']]
         self.env = LoanEnv(m, d, c, cycle=self.cells)
         self.names, self.actions = list(self.env.obs_names), list(self.env.actions)
-        self.ftypes = [self.cfg['scenarios'][c[0]]['failure_type'] for c in self.cells] + [dt.ALERT]
+        self.ftypes = [self.cfg['scenarios'][c[0]]['failure_type'] for c in self.cells]   # no SLA-alert table
         self.norm = self.cal['loss_base_by_scenario']
         self.workers = int(os.environ.get('RIMS_WORKERS', max(1, (os.cpu_count() or 2) - 1)))
         if workers:
@@ -271,6 +273,11 @@ class Distiller:
 
     def path(self, *p):
         return os.path.join(self.root, *p)
+
+    def read(self, path):
+        """Decision records of the distilled failure types (SLA-alert decisions dropped)."""
+        df = pd.read_parquet(path)
+        return df[df['ftype'].isin(self.ftypes)].reset_index(drop=True)
 
     def eval_seeds(self, n):
         return range(EVAL_SEED, EVAL_SEED + n)
@@ -319,7 +326,7 @@ class Distiller:
         import matplotlib
         matplotlib.use('Agg')
         import matplotlib.pyplot as plt
-        r0 = pd.read_parquet(self.path('round0', 'records_r00.parquet'))
+        r0 = self.read(self.path('round0', 'records_r00.parquet'))
         w = weights(r0, self.actions)
         rep = {}
         fts = [f for f in self.ftypes if (r0['ftype'] == f).any()]
@@ -355,7 +362,7 @@ class Distiller:
     def viper(self, K, cap):
         d = self.run_dir(K, cap)
         os.makedirs(d, exist_ok=True)
-        r0 = pd.read_parquet(self.path('round0', 'records_r00.parquet'))
+        r0 = self.read(self.path('round0', 'records_r00.parquet'))
         caps = cap_values(r0, cap, self.actions)
         self.dump({'K': K, 'cap': cap, 'cap_values': caps, 'rounds': self.rounds, 'per_cell': self.per_cell,
                    'eval_round': self.eval_round, 'eval_final': self.eval_final}, os.path.join(d, 'config.json'))
@@ -364,7 +371,7 @@ class Distiller:
             ev = os.path.join(d, f'eval_r{r:02d}.json')
             rec = os.path.join(d, f'records_r{r:02d}.parquet')
             if os.path.exists(ev):                     # resume
-                data.append(pd.read_parquet(rec))
+                data.append(self.read(rec))
                 continue
             df = pd.concat(data, ignore_index=True)
             trees = fit_tables(df, K, caps, self.ftypes, self.names, self.actions, seed=r)
@@ -434,7 +441,7 @@ class Distiller:
                 continue
             fe = json.load(open(p))
             m, h = self.paired(fe['episodes'], agent)
-            fr = pd.read_parquet(os.path.join(self.run_dir(K, cap), 'final_records.parquet'))
+            fr = self.read(os.path.join(self.run_dir(K, cap), 'final_records.parquet'))
             rows.append({'K': K, 'round': fe['round'], 'objective': fe['objective'], 'vs_agent': m, 'ci': h,
                          'rules': fe['rules'], 'total_rules': sum(fe['rules'].values()),
                          'weighted_agreement': agreement(fr, self.actions, weighted=True)['overall'],
@@ -479,8 +486,8 @@ class Distiller:
     def export(self, run):
         units = dt.Units.from_env(self.env)
         trees, fe = self.chosen_trees(run)
-        train = pd.concat([pd.read_parquet(self.path('round0', 'records_r00.parquet'))]
-                          + [pd.read_parquet(self.path(run, f'records_r{r:02d}.parquet')) for r in range(1, fe['round'])],
+        train = pd.concat([self.read(self.path('round0', 'records_r00.parquet'))]
+                          + [self.read(self.path(run, f'records_r{r:02d}.parquet')) for r in range(1, fe['round'])],
                           ignore_index=True)
         w = weights(train, self.actions)
         tables = []
@@ -506,7 +513,7 @@ class Distiller:
         dt.write_bpmn(bpmn, self.log, self.cfg, os.path.basename(dmn))
         dt.check_bpmn(bpmn)
         # the delivered file decides like the trees on every held-out decision
-        fr = pd.read_parquet(self.path(run, 'final_records.parquet'))
+        fr = self.read(self.path(run, 'final_records.parquet'))
         pol = dt.DmnPolicy(dmn, units)
         X = fr[[f'obs_{f}' for f in self.names]].to_numpy(np.float32)
         mism = sum(pol.action(ft, x) != self.actions[trees[ft].predict(x)] for ft, x in zip(fr['ftype'], X))
@@ -533,8 +540,8 @@ class Distiller:
 
     def fidelity(self, run):
         trees, fe = self.chosen_trees(run)
-        fr = pd.read_parquet(self.path(run, 'final_records.parquet'))
-        ag = pd.read_parquet(self.path('eval_agent_records.parquet'))
+        fr = self.read(self.path(run, 'final_records.parquet'))
+        ag = self.read(self.path('eval_agent_records.parquet'))
         X = ag[[f'obs_{f}' for f in self.names]].to_numpy(np.float32)
         ag = ag.copy()
         ag['act'] = [trees[ft].predict(x) for ft, x in zip(ag['ftype'], X)]

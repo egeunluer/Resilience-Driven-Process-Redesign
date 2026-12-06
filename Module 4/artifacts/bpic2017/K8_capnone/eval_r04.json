@@ -1,0 +1,693 @@
+{
+ "round": 4,
+ "objective": 0.23057608874581867,
+ "rules": {
+  "offer_dispatch_outage": 8,
+  "telephony_outage": 8,
+  "documents_missing": 8
+ },
+ "violations": 0,
+ "rollout_violation_rate": 0.0,
+ "episodes": [
+  {
+   "scenario": "D1_offer_outage:2",
+   "seed": 1000,
+   "onset_day": 46.64317312998076,
+   "onset_weekday": 4,
+   "duration_h": 92.46952504172656,
+   "recovered": true,
+   "time_to_recover_d": 3.875,
+   "loss": 423867.2557934015,
+   "loss_q_days": 4.905871016127333,
+   "min_rolling_q": 0.8804839084503626,
+   "delay_expiries": 58,
+   "decisions": 476,
+   "cases_hit": 288,
+   "decisions_by_type": {
+    "offer_dispatch_outage": 288,
+    "sla_risk": 188
+   },
+   "actions": {
+    "do_nothing": 272,
+    "substitute": 193,
+    "escalate": 11
+   },
+   "action_cost": 41.900000000000055,
+   "policy": "tree",
+   "violations": 0,
+   "wall_s": 10.091759204864502,
+   "objective": 0.524655718239907
+  },
+  {
+   "scenario": "D1_offer_outage:2",
+   "seed": 1001,
+   "onset_day": 46.39049076068663,
+   "onset_weekday": 4,
+   "duration_h": 114.37884784085412,
+   "recovered": true,
+   "time_to_recover_d": 4.791666666666667,
+   "loss": 374586.97161169106,
+   "loss_q_days": 4.335497356616795,
+   "min_rolling_q": 0.9001675068974581,
+   "delay_expiries": 66,
+   "decisions": 644,
+   "cases_hit": 359,
+   "decisions_by_type": {
+    "offer_dispatch_outage": 359,
+    "sla_risk": 285
+   },
+   "actions": {
+    "do_nothing": 433,
+    "substitute": 195,
+    "escalate": 16
+   },
+   "action_cost": 43.80000000000004,
+   "policy": "tree",
+   "violations": 0,
+   "wall_s": 9.712677955627441,
+   "objective": -0.16646360413175093
+  },
+  {
+   "scenario": "D1_offer_outage:2",
+   "seed": 1002,
+   "onset_day": 43.57373219942674,
+   "onset_weekday": 1,
+   "duration_h": 112.49687950674995,
+   "recovered": true,
+   "time_to_recover_d": 4.708333333333333,
+   "loss": 430837.98648658796,
+   "loss_q_days": 4.986550769520694,
+   "min_rolling_q": 0.8805528463557093,
+   "delay_expiries": 64,
+   "decisions": 834,
+   "cases_hit": 439,
+   "decisions_by_type": {
+    "offer_dispatch_outage": 442,
+    "sla_risk": 392
+   },
+   "actions": {
+    "do_nothing": 542,
+    "escalate": 18,
+    "substitute": 274
+   },
+   "action_cost": 60.20000000000025,
+   "policy": "tree",
+   "violations": 0,
+   "wall_s": 10.421205759048462,
+   "objective": -0.14640045000105117
+  },
+  {
+   "scenario": "D1_offer_outage:2",
+   "seed": 1003,
+   "onset_day": 45.489649784199344,
+   "onset_weekday": 3,
+   "duration_h": 95.81526998518682,
+   "recovered": true,
+   "time_to_recover_d": 4.0,
+   "loss": 423412.44276287075,
+   "loss_q_days": 4.900606976422115,
+   "min_rolling_q": 0.875242818346262,
+   "delay_expiries": 77,
+   "decisions": 485,
+   "cases_hit": 257,
+   "decisions_by_type": {
+    "offer_dispatch_outage": 258,
+    "sla_risk": 227
+   },
+   "actions": {
+    "do_nothing": 268,
+    "substitute": 206,
+    "escalate": 11
+   },
+   "action_cost": 44.50000000000009,
+   "policy": "tree",
+   "violations": 0,
+   "wall_s": 9.155799150466919,
+   "objective": 0.2808077967370861
+  },
+  {
+   "scenario": "D1_offer_outage:2",
+   "seed": 1004,
+   "onset_day": 46.40502278711923,
+   "onset_weekday": 4,
+   "duration_h": 108.07951351735753,
+   "recovered": true,
+   "time_to_recover_d": 4.541666666666667,
+   "loss": 402844.63055725367,
+   "loss_q_days": 4.662553594412659,
+   "min_rolling_q": 0.8860719287553527,
+   "delay_expiries": 90,
+   "decisions": 607,
+   "cases_hit": 362,
+   "decisions_by_type": {
+    "offer_dispatch_outage": 363,
+    "sla_risk": 244
+   },
+   "actions": {
+    "do_nothing": 361,
+    "substitute": 230,
+    "escalate": 16
+   },
+   "action_cost": 50.8000000000001,
+   "policy": "tree",
+   "violations": 0,
+   "wall_s": 12.031588792800903,
+   "objective": 0.24456918498733068
+  },
+  {
+   "scenario": "D1_offer_outage:2",
+   "seed": 1005,
+   "onset_day": 43.75569590833728,
+   "onset_weekday": 1,
+   "duration_h": 107.1879822258646,
+   "recovered": true,
+   "time_to_recover_d": 4.5,
+   "loss": 416408.552325157,
+   "loss_q_days": 4.819543429689317,
+   "min_rolling_q": 0.8811304720767398,
+   "delay_expiries": 73,
+   "decisions": 755,
+   "cases_hit": 406,
+   "decisions_by_type": {
+    "offer_dispatch_outage": 406,
+    "sla_risk": 349
+   },
+   "actions": {
+    "do_nothing": 496,
+    "substitute": 245,
+    "escalate": 14
+   },
+   "action_cost": 53.20000000000023,
+   "policy": "tree",
+   "violations": 0,
+   "wall_s": 11.194840908050537,
+   "objective": -0.13800138808233017
+  },
+  {
+   "scenario": "D1_offer_outage:2",
+   "seed": 1006,
+   "onset_day": 46.57513917182193,
+   "onset_weekday": 4,
+   "duration_h": 104.71441441055808,
+   "recovered": true,
+   "time_to_recover_d": 4.375,
+   "loss": 414899.7660216174,
+   "loss_q_days": 4.802080625250201,
+   "min_rolling_q": 0.8823406442653761,
+   "delay_expiries": 60,
+   "decisions": 577,
+   "cases_hit": 351,
+   "decisions_by_type": {
+    "offer_dispatch_outage": 351,
+    "sla_risk": 226
+   },
+   "actions": {
+    "do_nothing": 347,
+    "substitute": 223,
+    "escalate": 7
+   },
+   "action_cost": 46.70000000000012,
+   "policy": "tree",
+   "violations": 0,
+   "wall_s": 10.971873998641968,
+   "objective": 0.0865906376113485
+  },
+  {
+   "scenario": "D1_offer_outage:2",
+   "seed": 1007,
+   "onset_day": 45.71212009333764,
+   "onset_weekday": 3,
+   "duration_h": 106.26992500566838,
+   "recovered": true,
+   "time_to_recover_d": 4.458333333333333,
+   "loss": 395626.29634593526,
+   "loss_q_days": 4.579008059559436,
+   "min_rolling_q": 0.8942591059819508,
+   "delay_expiries": 57,
+   "decisions": 524,
+   "cases_hit": 291,
+   "decisions_by_type": {
+    "offer_dispatch_outage": 292,
+    "sla_risk": 232
+   },
+   "actions": {
+    "do_nothing": 351,
+    "substitute": 166,
+    "escalate": 7
+   },
+   "action_cost": 35.29999999999994,
+   "policy": "tree",
+   "violations": 0,
+   "wall_s": 11.558532238006592,
+   "objective": 0.27851411933722187
+  },
+  {
+   "scenario": "D2_telephony_outage:2",
+   "seed": 1000,
+   "onset_day": 46.64317312998076,
+   "onset_weekday": 4,
+   "duration_h": 92.46952504172656,
+   "recovered": true,
+   "time_to_recover_d": 5.5,
+   "loss": 429015.19858948526,
+   "loss_q_days": 4.965453687378302,
+   "min_rolling_q": 0.8769992757119206,
+   "delay_expiries": 60,
+   "decisions": 798,
+   "cases_hit": 717,
+   "decisions_by_type": {
+    "telephony_outage": 772,
+    "sla_risk": 26
+   },
+   "actions": {
+    "substitute": 240,
+    "escalate": 26,
+    "do_nothing": 532
+   },
+   "action_cost": 55.80000000000009,
+   "policy": "tree",
+   "violations": 0,
+   "wall_s": 11.57913613319397,
+   "objective": 0.9083020507331884
+  },
+  {
+   "scenario": "D2_telephony_outage:2",
+   "seed": 1001,
+   "onset_day": 46.39049076068663,
+   "onset_weekday": 4,
+   "duration_h": 114.37884784085412,
+   "recovered": true,
+   "time_to_recover_d": 6.458333333333333,
+   "loss": 384624.668306954,
+   "loss_q_days": 4.451674401700856,
+   "min_rolling_q": 0.8851290207011643,
+   "delay_expiries": 69,
+   "decisions": 1061,
+   "cases_hit": 958,
+   "decisions_by_type": {
+    "telephony_outage": 1029,
+    "sla_risk": 32
+   },
+   "actions": {
+    "escalate": 17,
+    "substitute": 258,
+    "do_nothing": 786
+   },
+   "action_cost": 56.7000000000002,
+   "policy": "tree",
+   "violations": 0,
+   "wall_s": 12.536458015441895,
+   "objective": 0.7858491090117405
+  },
+  {
+   "scenario": "D2_telephony_outage:2",
+   "seed": 1002,
+   "onset_day": 43.57373219942674,
+   "onset_weekday": 1,
+   "duration_h": 112.49687950674995,
+   "recovered": true,
+   "time_to_recover_d": 5.791666666666667,
+   "loss": 441314.4498665665,
+   "loss_q_days": 5.10780613271489,
+   "min_rolling_q": 0.8667350347338586,
+   "delay_expiries": 68,
+   "decisions": 1135,
+   "cases_hit": 1008,
+   "decisions_by_type": {
+    "telephony_outage": 1087,
+    "sla_risk": 48
+   },
+   "actions": {
+    "substitute": 241,
+    "do_nothing": 862,
+    "escalate": 32
+   },
+   "action_cost": 57.800000000000054,
+   "policy": "tree",
+   "violations": 0,
+   "wall_s": 11.988761901855469,
+   "objective": 0.7481386245367878
+  },
+  {
+   "scenario": "D2_telephony_outage:2",
+   "seed": 1003,
+   "onset_day": 45.489649784199344,
+   "onset_weekday": 3,
+   "duration_h": 95.81526998518682,
+   "recovered": true,
+   "time_to_recover_d": 5.5,
+   "loss": 428913.13174768625,
+   "loss_q_days": 4.964272358190813,
+   "min_rolling_q": 0.8664152517340483,
+   "delay_expiries": 78,
+   "decisions": 836,
+   "cases_hit": 750,
+   "decisions_by_type": {
+    "telephony_outage": 809,
+    "sla_risk": 27
+   },
+   "actions": {
+    "escalate": 14,
+    "substitute": 270,
+    "do_nothing": 552
+   },
+   "action_cost": 58.200000000000244,
+   "policy": "tree",
+   "violations": 0,
+   "wall_s": 9.295931816101074,
+   "objective": 0.8839464844665967
+  },
+  {
+   "scenario": "D2_telephony_outage:2",
+   "seed": 1004,
+   "onset_day": 46.40502278711923,
+   "onset_weekday": 4,
+   "duration_h": 108.07951351735753,
+   "recovered": true,
+   "time_to_recover_d": 6.083333333333333,
+   "loss": 412557.5957535716,
+   "loss_q_days": 4.7749721730737456,
+   "min_rolling_q": 0.8803820618380036,
+   "delay_expiries": 94,
+   "decisions": 1047,
+   "cases_hit": 957,
+   "decisions_by_type": {
+    "telephony_outage": 1018,
+    "sla_risk": 29
+   },
+   "actions": {
+    "substitute": 260,
+    "do_nothing": 780,
+    "escalate": 7
+   },
+   "action_cost": 54.10000000000018,
+   "policy": "tree",
+   "violations": 0,
+   "wall_s": 9.957103967666626,
+   "objective": 0.6336087279710537
+  },
+  {
+   "scenario": "D2_telephony_outage:2",
+   "seed": 1005,
+   "onset_day": 43.75569590833728,
+   "onset_weekday": 1,
+   "duration_h": 107.1879822258646,
+   "recovered": true,
+   "time_to_recover_d": 6.541666666666667,
+   "loss": 428595.82937117835,
+   "loss_q_days": 4.960599876981231,
+   "min_rolling_q": 0.879252078877384,
+   "delay_expiries": 77,
+   "decisions": 1049,
+   "cases_hit": 962,
+   "decisions_by_type": {
+    "telephony_outage": 1013,
+    "sla_risk": 36
+   },
+   "actions": {
+    "escalate": 15,
+    "substitute": 253,
+    "do_nothing": 781
+   },
+   "action_cost": 55.100000000000186,
+   "policy": "tree",
+   "violations": 0,
+   "wall_s": 9.096862077713013,
+   "objective": 0.7447962461997365
+  },
+  {
+   "scenario": "D2_telephony_outage:2",
+   "seed": 1006,
+   "onset_day": 46.57513917182193,
+   "onset_weekday": 4,
+   "duration_h": 104.71441441055808,
+   "recovered": true,
+   "time_to_recover_d": 5.958333333333333,
+   "loss": 420990.95846309635,
+   "loss_q_days": 4.872580537767319,
+   "min_rolling_q": 0.8799314299323012,
+   "delay_expiries": 62,
+   "decisions": 964,
+   "cases_hit": 869,
+   "decisions_by_type": {
+    "telephony_outage": 929,
+    "sla_risk": 35
+   },
+   "actions": {
+    "escalate": 11,
+    "substitute": 245,
+    "do_nothing": 708
+   },
+   "action_cost": 52.300000000000175,
+   "policy": "tree",
+   "violations": 0,
+   "wall_s": 8.72238802909851,
+   "objective": 0.872302740617188
+  },
+  {
+   "scenario": "D2_telephony_outage:2",
+   "seed": 1007,
+   "onset_day": 45.71212009333764,
+   "onset_weekday": 3,
+   "duration_h": 106.26992500566838,
+   "recovered": true,
+   "time_to_recover_d": 5.625,
+   "loss": 401054.0261835792,
+   "loss_q_days": 4.641829006754389,
+   "min_rolling_q": 0.892608888014057,
+   "delay_expiries": 60,
+   "decisions": 923,
+   "cases_hit": 835,
+   "decisions_by_type": {
+    "telephony_outage": 893,
+    "sla_risk": 30
+   },
+   "actions": {
+    "escalate": 34,
+    "substitute": 250,
+    "do_nothing": 639
+   },
+   "action_cost": 60.20000000000014,
+   "policy": "tree",
+   "violations": 0,
+   "wall_s": 9.307622909545898,
+   "objective": 0.8968461081127537
+  },
+  {
+   "scenario": "D3_documents_surge:2",
+   "seed": 1000,
+   "onset_day": 46.64317312998076,
+   "onset_weekday": 4,
+   "duration_h": 92.46952504172656,
+   "recovered": true,
+   "time_to_recover_d": 3.875,
+   "loss": 418329.8473002319,
+   "loss_q_days": 4.841780640048981,
+   "min_rolling_q": 0.8820368070530454,
+   "delay_expiries": 60,
+   "decisions": 223,
+   "cases_hit": 223,
+   "decisions_by_type": {
+    "documents_missing": 223
+   },
+   "actions": {
+    "retry": 200,
+    "escalate": 23
+   },
+   "action_cost": 16.90000000000005,
+   "policy": "tree",
+   "violations": 0,
+   "wall_s": 8.159854173660278,
+   "objective": -0.059688359449811906
+  },
+  {
+   "scenario": "D3_documents_surge:2",
+   "seed": 1001,
+   "onset_day": 46.39049076068663,
+   "onset_weekday": 4,
+   "duration_h": 114.37884784085412,
+   "recovered": true,
+   "time_to_recover_d": 4.791666666666667,
+   "loss": 376819.0682557579,
+   "loss_q_days": 4.3613318085157164,
+   "min_rolling_q": 0.8954710838279389,
+   "delay_expiries": 66,
+   "decisions": 361,
+   "cases_hit": 359,
+   "decisions_by_type": {
+    "documents_missing": 361
+   },
+   "actions": {
+    "retry": 335,
+    "escalate": 26
+   },
+   "action_cost": 24.550000000000157,
+   "policy": "tree",
+   "violations": 0,
+   "wall_s": 8.6675546169281,
+   "objective": -0.07681586372254574
+  },
+  {
+   "scenario": "D3_documents_surge:2",
+   "seed": 1002,
+   "onset_day": 43.57373219942674,
+   "onset_weekday": 1,
+   "duration_h": 112.49687950674995,
+   "recovered": true,
+   "time_to_recover_d": 4.708333333333333,
+   "loss": 420005.6940569015,
+   "loss_q_days": 4.861177014547471,
+   "min_rolling_q": 0.8824277973745643,
+   "delay_expiries": 64,
+   "decisions": 358,
+   "cases_hit": 357,
+   "decisions_by_type": {
+    "documents_missing": 358
+   },
+   "actions": {
+    "retry": 312,
+    "escalate": 46
+   },
+   "action_cost": 29.40000000000017,
+   "policy": "tree",
+   "violations": 0,
+   "wall_s": 7.701706171035767,
+   "objective": -1.1596927048373686
+  },
+  {
+   "scenario": "D3_documents_surge:2",
+   "seed": 1003,
+   "onset_day": 45.489649784199344,
+   "onset_weekday": 3,
+   "duration_h": 95.81526998518682,
+   "recovered": true,
+   "time_to_recover_d": 4.0,
+   "loss": 419369.93048504315,
+   "loss_q_days": 4.853818639873184,
+   "min_rolling_q": 0.8739532251689531,
+   "delay_expiries": 77,
+   "decisions": 231,
+   "cases_hit": 231,
+   "decisions_by_type": {
+    "documents_missing": 231
+   },
+   "actions": {
+    "escalate": 16,
+    "retry": 215
+   },
+   "action_cost": 15.550000000000075,
+   "policy": "tree",
+   "violations": 0,
+   "wall_s": 7.897667169570923,
+   "objective": -0.022149881342888082
+  },
+  {
+   "scenario": "D3_documents_surge:2",
+   "seed": 1004,
+   "onset_day": 46.40502278711923,
+   "onset_weekday": 4,
+   "duration_h": 108.07951351735753,
+   "recovered": true,
+   "time_to_recover_d": 4.541666666666667,
+   "loss": 399802.5876754235,
+   "loss_q_days": 4.627344764761846,
+   "min_rolling_q": 0.8882457538542521,
+   "delay_expiries": 91,
+   "decisions": 322,
+   "cases_hit": 321,
+   "decisions_by_type": {
+    "documents_missing": 322
+   },
+   "actions": {
+    "retry": 301,
+    "escalate": 21
+   },
+   "action_cost": 21.350000000000097,
+   "policy": "tree",
+   "violations": 0,
+   "wall_s": 8.006005764007568,
+   "objective": -0.49599735736176387
+  },
+  {
+   "scenario": "D3_documents_surge:2",
+   "seed": 1005,
+   "onset_day": 43.75569590833728,
+   "onset_weekday": 1,
+   "duration_h": 107.1879822258646,
+   "recovered": true,
+   "time_to_recover_d": 4.5,
+   "loss": 413786.87068077025,
+   "loss_q_days": 4.789199892138544,
+   "min_rolling_q": 0.8823618744991093,
+   "delay_expiries": 73,
+   "decisions": 328,
+   "cases_hit": 328,
+   "decisions_by_type": {
+    "documents_missing": 328
+   },
+   "actions": {
+    "escalate": 33,
+    "retry": 295
+   },
+   "action_cost": 24.65000000000015,
+   "policy": "tree",
+   "violations": 0,
+   "wall_s": 7.391649961471558,
+   "objective": 0.11540723708321023
+  },
+  {
+   "scenario": "D3_documents_surge:2",
+   "seed": 1006,
+   "onset_day": 46.57513917182193,
+   "onset_weekday": 4,
+   "duration_h": 104.71441441055808,
+   "recovered": true,
+   "time_to_recover_d": 4.375,
+   "loss": 413762.9275989847,
+   "loss_q_days": 4.788922773136397,
+   "min_rolling_q": 0.8828753574056022,
+   "delay_expiries": 60,
+   "decisions": 279,
+   "cases_hit": 279,
+   "decisions_by_type": {
+    "documents_missing": 279
+   },
+   "actions": {
+    "retry": 250,
+    "escalate": 29
+   },
+   "action_cost": 21.20000000000009,
+   "policy": "tree",
+   "violations": 0,
+   "wall_s": 7.256231784820557,
+   "objective": -0.33574378358322887
+  },
+  {
+   "scenario": "D3_documents_surge:2",
+   "seed": 1007,
+   "onset_day": 45.71212009333764,
+   "onset_weekday": 3,
+   "duration_h": 106.26992500566838,
+   "recovered": true,
+   "time_to_recover_d": 4.458333333333333,
+   "loss": 395093.5672336174,
+   "loss_q_days": 4.572842213352054,
+   "min_rolling_q": 0.8936766258901779,
+   "delay_expiries": 56,
+   "decisions": 265,
+   "cases_hit": 265,
+   "decisions_by_type": {
+    "documents_missing": 265
+   },
+   "actions": {
+    "retry": 238,
+    "escalate": 27
+   },
+   "action_cost": 20.000000000000096,
+   "policy": "tree",
+   "violations": 0,
+   "wall_s": 7.121747970581055,
+   "objective": 0.13044473676723706
+  }
+ ]
+}

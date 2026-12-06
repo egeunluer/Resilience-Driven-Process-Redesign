@@ -1,0 +1,38 @@
+{
+ "run": "K16_capnone",
+ "dmn": "/Users/egeunluer/Desktop/altinci-donem/Thesis/Resilience-Driven-Process-Redesign/Module 4/artifacts/bpi2012/bpi2012_recovery.dmn",
+ "bpmn": "/Users/egeunluer/Desktop/altinci-donem/Thesis/Resilience-Driven-Process-Redesign/Module 4/artifacts/bpi2012/bpi2012_recovery.bpmn",
+ "rules": {
+  "offer_dispatch_outage": 16,
+  "telephony_outage": 16,
+  "documents_missing": 2
+ },
+ "dmn_vs_trees_mismatches": 0,
+ "checked_decisions": 10386
+}
+| Table | complete | unique | no_escalation_without_free_backup_worker | no_retry_without_retries_left | only_allowed_actions | escalate_monotone | waiting_monotone | robustness ε median / p10 | slack change that flips (h, median) |
+|---|---|---|---|---|---|---|---|---|---|
+| offer_dispatch_outage | pass | pass | pass | pass | pass | fail | pass | 0.250 / 0.057 | 58.012 |
+| telephony_outage | pass | pass | pass | pass | pass | pass | pass | 0.030 / 0.011 | – |
+| documents_missing | pass | pass | pass | fail | pass | pass | pass | 0.250 / 0.250 | – |
+
+**offer_dispatch_outage, escalate_monotone: counterexample** `{"higher_slack": {"hours_since_onset": 42.1474, "hour_of_day": 0.0, "free_backup_workers": 2.0, "on_track_pct": 70.0, "on_track_pct_rolling": 84.2752, "arrivals_24h": 0.0, "slack_pct_of_deadline": 43.8609}, "lower_slack_value": 43.3609, "rules": [6, 5], "observed_decisions_in_rules": {"6": 2, "5": 3}}`
+
+**documents_missing, no_retry_without_retries_left: counterexample** `{"input": {"free_backup_workers": 0.0}, "rules": [0], "note": "the table does not test the input, so the retry rules apply at 0 too", "observed_decisions_in_rules": {"0": 1662}}`
+{
+ "file": "/Users/egeunluer/Desktop/altinci-donem/Thesis/Resilience-Driven-Process-Redesign/Module 4/artifacts/bpi2012/bench_dmn_s200x64.json"
+}
+DMN tables of bpi2012 on the benchmark (64 episodes per shock, seeds 200–263); difference tree − comparator with 95% interval, negative = tree better, bold = significant.
+
+| Shock | Tree | Agent | vs agent | Rule | vs rule | Strongest baseline | vs strongest | Mask violations per episode |
+|---|---|---|---|---|---|---|---|---|
+| D1_offer_outage | 0.307 | 0.324 | -0.017 ± 0.067 | 0.372 | -0.065 ± 0.099 | always_substitute 0.346 | -0.038 ± 0.083 | 0.00 |
+| D2_telephony_outage | 0.403 | 0.471 | -0.068 ± 0.111 | 0.497 | -0.094 ± 0.195 | rule 0.497 | -0.094 ± 0.195 | 0.00 |
+| D3_documents_surge | 0.867 | 0.867 | +0.000 ± 0.000 | 0.054 | **+0.813 ± 0.202** | rule 0.054 | **+0.813 ± 0.202** | 0.00 |
+| Overall | 0.526 | 0.554 | -0.028 ± 0.043 | 0.308 | **+0.218 ± 0.115** | rule 0.308 | **+0.218 ± 0.115** | 0.00 |
+
+Rules per table: offer_dispatch_outage 16, telephony_outage 16, documents_missing 2
+
+Fidelity (weighted agreement with the agent): on the tree's own decisions 98.6%, on the agent's 99.0%; mask violations 0.00%
+
+Verification: offer_dispatch_outage: complete pass, unique pass, no_escalation_without_free_backup_worker pass, no_retry_without_retries_left pass, only_allowed_actions pass, escalate_monotone fail, waiting_monotone pass; telephony_outage: complete pass, unique pass, no_escalation_without_free_backup_worker pass, no_retry_without_retries_left pass, only_allowed_actions pass, escalate_monotone pass, waiting_monotone pass; documents_missing: complete pass, unique pass, no_escalation_without_free_backup_worker pass, no_retry_without_retries_left fail, only_allowed_actions pass, escalate_monotone pass, waiting_monotone pass; _source: 

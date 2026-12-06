@@ -1,0 +1,12 @@
+{
+ "run": "K16_capnone",
+ "dmn": "/Users/egeunluer/Desktop/altinci-donem/Thesis/Resilience-Driven-Process-Redesign/Module 4/artifacts/bpi2012/bpi2012_recovery.dmn",
+ "bpmn": "/Users/egeunluer/Desktop/altinci-donem/Thesis/Resilience-Driven-Process-Redesign/Module 4/artifacts/bpi2012/bpi2012_recovery.bpmn",
+ "rules": {
+  "offer_dispatch_outage": 16,
+  "telephony_outage": 16,
+  "documents_missing": 2
+ },
+ "dmn_vs_trees_mismatches": 0,
+ "checked_decisions": 10386
+}

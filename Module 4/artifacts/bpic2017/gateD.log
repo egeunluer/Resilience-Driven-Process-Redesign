@@ -1,0 +1,42 @@
+{
+ "run": "K16_capnone",
+ "dmn": "/Users/egeunluer/Desktop/altinci-donem/Thesis/Resilience-Driven-Process-Redesign/Module 4/artifacts/bpic2017/bpic2017_recovery.dmn",
+ "bpmn": "/Users/egeunluer/Desktop/altinci-donem/Thesis/Resilience-Driven-Process-Redesign/Module 4/artifacts/bpic2017/bpic2017_recovery.bpmn",
+ "rules": {
+  "offer_dispatch_outage": 16,
+  "telephony_outage": 16,
+  "documents_missing": 16
+ },
+ "dmn_vs_trees_mismatches": 0,
+ "checked_decisions": 23749
+}
+| Table | complete | unique | no_escalation_without_free_backup_worker | no_retry_without_retries_left | only_allowed_actions | escalate_monotone | waiting_monotone | robustness ε median / p10 | slack change that flips (h, median) |
+|---|---|---|---|---|---|---|---|---|---|
+| offer_dispatch_outage | pass | pass | pass | pass | pass | fail | fail | 0.158 / 0.036 | 100.369 |
+| telephony_outage | pass | pass | pass | pass | pass | pass | pass | 0.171 / 0.023 | 60.934 |
+| documents_missing | pass | pass | pass | fail | pass | fail | pass | 0.250 / 0.127 | 221.315 |
+
+**offer_dispatch_outage, escalate_monotone: counterexample** `{"higher_slack": {"hours_since_onset": 0.0, "free_backup_workers": 1.5, "hit_cases_slack_2_7d_pct": 81.8172, "on_track_pct": 70.0, "on_track_pct_rolling": 91.8018, "slack_pct_of_deadline": -35.762, "case_age_days": 13.297}, "lower_slack_value": -54.2972, "rules": [14, 4], "observed_decisions_in_rules": {"14": 43, "4": 0}}`
+
+**offer_dispatch_outage, waiting_monotone: counterexample** `{"higher_slack": {"hours_since_onset": 0.0, "free_backup_workers": 1.5, "hit_cases_slack_2_7d_pct": 81.8172, "on_track_pct": 70.0, "on_track_pct_rolling": 91.8018, "slack_pct_of_deadline": -35.762, "case_age_days": 13.297}, "lower_slack_value": -54.2972, "rules": [14, 4], "observed_decisions_in_rules": {"14": 43, "4": 0}}`
+
+**documents_missing, no_retry_without_retries_left: counterexample** `{"input": {"hours_since_onset": 69.1154, "free_backup_workers": 0.0, "slack_pct_of_deadline": 30.1578, "case_age_days": 19.1522, "stage_visit": 3.0, "offers": 3.0}, "rules": [5], "note": "the table does not test the input, so the retry rules apply at 0 too", "observed_decisions_in_rules": {"5": 572}}`
+
+**documents_missing, escalate_monotone: counterexample** `{"higher_slack": {"hours_since_onset": 69.1154, "free_backup_workers": 1.0, "slack_pct_of_deadline": 41.242, "case_age_days": 19.1522, "stage_visit": 0.0, "offers": 3.0}, "lower_slack_value": 29.6578, "rules": [13, 3], "observed_decisions_in_rules": {"13": 13, "3": 59}}`
+{
+ "file": "/Users/egeunluer/Desktop/altinci-donem/Thesis/Resilience-Driven-Process-Redesign/Module 4/artifacts/bpic2017/bench_dmn_s200x64.json"
+}
+DMN tables of bpic2017 on the benchmark (64 episodes per shock, seeds 200–263); difference tree − comparator with 95% interval, negative = tree better, bold = significant.
+
+| Shock | Tree | Agent | vs agent | Rule | vs rule | Strongest baseline | vs strongest | Mask violations per episode |
+|---|---|---|---|---|---|---|---|---|
+| D1_offer_outage | 0.251 | 0.248 | +0.003 ± 0.005 | 0.255 | -0.004 ± 0.012 | always_substitute 0.251 | +0.000 ± 0.013 | 0.00 |
+| D2_telephony_outage | 0.830 | 0.813 | **+0.017 ± 0.013** | 0.976 | **-0.145 ± 0.033** | rule 0.976 | **-0.145 ± 0.033** | 0.00 |
+| D3_documents_surge | -0.124 | -0.102 | -0.021 ± 0.026 | -0.093 | -0.031 ± 0.055 | rule -0.093 | -0.031 ± 0.055 | 0.00 |
+| Overall | 0.319 | 0.319 | -0.000 ± 0.010 | 0.379 | **-0.060 ± 0.023** | rule 0.379 | **-0.060 ± 0.023** | 0.00 |
+
+Rules per table: offer_dispatch_outage 16, telephony_outage 16, documents_missing 16
+
+Fidelity (weighted agreement with the agent): on the tree's own decisions 98.7%, on the agent's 98.8%; mask violations 0.00%
+
+Verification: offer_dispatch_outage: complete pass, unique pass, no_escalation_without_free_backup_worker pass, no_retry_without_retries_left pass, only_allowed_actions pass, escalate_monotone fail, waiting_monotone fail; telephony_outage: complete pass, unique pass, no_escalation_without_free_backup_worker pass, no_retry_without_retries_left pass, only_allowed_actions pass, escalate_monotone pass, waiting_monotone pass; documents_missing: complete pass, unique pass, no_escalation_without_free_backup_worker pass, no_retry_without_retries_left fail, only_allowed_actions pass, escalate_monotone fail, waiting_monotone pass; _source: 

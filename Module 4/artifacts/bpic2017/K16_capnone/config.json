@@ -1,0 +1,9 @@
+{
+ "K": 16,
+ "cap": "none",
+ "cap_values": {},
+ "rounds": 10,
+ "per_cell": 8,
+ "eval_round": 8,
+ "eval_final": 16
+}

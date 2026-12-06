@@ -1,0 +1,56 @@
+{
+ "cap": "none",
+ "agent_objective_48": 0.35876108363233666,
+ "curve": [
+  {
+   "K": 4,
+   "round": 8,
+   "objective": 0.33139430195162295,
+   "vs_agent": -0.027366781680713704,
+   "ci": 0.024144463342450205,
+   "rules": {
+    "offer_dispatch_outage": 4,
+    "telephony_outage": 4,
+    "documents_missing": 4,
+    "sla_risk": 4
+   },
+   "total_rules": 16,
+   "weighted_agreement": 0.9228330948831939,
+   "agreement": 0.8868867826268098
+  },
+  {
+   "K": 8,
+   "round": 9,
+   "objective": 0.34162916107229346,
+   "vs_agent": -0.017131922560043093,
+   "ci": 0.01744616848280434,
+   "rules": {
+    "offer_dispatch_outage": 8,
+    "telephony_outage": 8,
+    "documents_missing": 8,
+    "sla_risk": 8
+   },
+   "total_rules": 32,
+   "weighted_agreement": 0.9753789708319612,
+   "agreement": 0.9455655118888027
+  },
+  {
+   "K": 16,
+   "round": 9,
+   "objective": 0.3487724631175553,
+   "vs_agent": -0.00998862051478128,
+   "ci": 0.018309707958414728,
+   "rules": {
+    "offer_dispatch_outage": 9,
+    "telephony_outage": 16,
+    "documents_missing": 16,
+    "sla_risk": 16
+   },
+   "total_rules": 57,
+   "weighted_agreement": 0.9750776888824954,
+   "agreement": 0.9498996584867796
+  }
+ ],
+ "chosen_K": 4,
+ "rule": "smallest K not significantly worse than the agent (48 evaluation episodes)"
+}

@@ -1,5 +1,5 @@
 {
- "run": "K4_capnone",
- "K": 4,
- "chosen_by": "user, 2026-12-03 (smallest K not significantly worse than the agent with no mask violations; K = 8 no better than K = 4); size rule still to be fixed"
+ "run": "K16_capnone",
+ "K": 16,
+ "chosen_by": "user, 2026-12-06 (K = 16 on all logs); settings of 2026-12-05 (no SLA-alert table, no minimum per rule)"
 }

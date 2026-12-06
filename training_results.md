@@ -641,6 +641,8 @@ Method and gates: `Module 4/module4_implementation_plan.md`. One agent per log (
 
 ### 5. BPIC 2019 (oracle: seed 2), K = 4, 2026-12-03
 
+> **Superseded settings.** This run used a minimum of 1% of the records per rule and an SLA-alert table. Both were dropped on 2026-12-05 (section 6); the numbers below are kept as the first result, not the current one.
+
 | | |
 |---|---|
 | Oracle | `bpic2019_loan_ppo_w1_s2_case_b0.5_noprice_100k/best_model.zip` (agent: 0.385 on the 48 evaluation episodes, 0.360 on the benchmark) |
@@ -700,3 +702,187 @@ Main actions are reproduced with precision and recall ≥ 0.87 (escalate in the 
 - D1: the tables are slightly but significantly better than the agent and the rule; the agent was significantly worse than the rule there.
 - D2 is the price of simplicity: dropping the agent's occasional substitution in the vendor channel makes the tables significantly worse than the agent (+0.058) and borderline worse than the rule. It did not show on the 48 evaluation episodes (tables 0.527, agent 0.551), only on the independent benchmark.
 - The whole policy reads off one input, the days to the payment due date, plus the availability of a backup worker.
+
+### 6. All three logs at K = 16, final settings, 2026-12-05
+
+**Settings changed on 2026-12-05 (user):**
+- **No SLA-alert table.** The alert is not treated as a disruption. The simulation keeps it unchanged (as in Modules 2–3), and the agent answers every alert in every episode, also when the tables play. Alert decisions get no table and no metrics, and the BPMN fragment has no alert event. Each log therefore has three tables, one per shock cause.
+- **No minimum per rule.** CART is limited only by K (`max_leaf_nodes`), as in Bastani et al.; the paper sets no minimum leaf size. The earlier 1% minimum was our addition and blocked rare actions: with it, BPIC 2017 offer dispatch never learned substitute (613 agent decisions, but only 0.6% of the VIPER weight, about 120 of 21,600 resampled rows, fewer than the 217–300 a rule needed).
+- Unchanged: oracles, VIPER weights (no cap; no log has a long tail, top 1% of decisions carry ≤ 1.6% of the weight), 10 rounds × 24 rollout episodes, round scoring on 24 and the chosen round on 48 evaluation episodes (seeds 1000–1015), round 0 and the agent / wait-only evaluation runs.
+- Old BPIC 2017 runs (K = 4, 8, 16 with the old settings) are kept in `Module 4/artifacts/bpic2017/_old_minleaf1pct_with_alert/`.
+- Not yet done with the new settings: size rule, export (DMN/BPMN), V1–V4, 64-episode benchmark.
+
+**Overview** (48 evaluation episodes; tables − agent with 95% interval, negative = tables better, bold = significant):
+
+| Log | K | Chosen round | Tables | Agent | Tables − agent | Rules (after merging) | Weighted agreement | Mask violations |
+|---|---|---|---|---|---|---|---|---|
+| BPIC 2017 | 8 | 1 | 0.334 | 0.359 | −0.025 ± 0.025 | 21 (8 / 7 / 6) | 93.8% | 1.31 per D1 episode |
+| BPIC 2017 | 16 | 10 | 0.339 | 0.359 | **−0.019 ± 0.017** | 48 (16 / 16 / 16) | 98.7% | 0 |
+| BPIC 2019 | 16 | 8 | 0.366 | 0.385 | −0.019 ± 0.029 | 47 (16 / 16 / 15) | 99.5% | 0.06 per D2 episode (1 of 3,508 decisions) |
+| BPI 2012 | 16 | 10 | 0.365 | 0.348 | +0.017 ± 0.060 | 34 (16 / 16 / 2) | 98.6% | 0 |
+
+BPIC 2017 K = 16 − K = 8: +0.005 ± 0.020.
+
+**Per shock** (tables − agent):
+
+| Log, K | D1 | D2 | D3 |
+|---|---|---|---|
+| BPIC 2017, K = 8 | +0.003 ± 0.007 | −0.009 ± 0.025 | −0.068 ± 0.065 |
+| BPIC 2017, K = 16 | +0.006 ± 0.021 | **−0.021 ± 0.019** | −0.042 ± 0.040 |
+| BPIC 2019, K = 16 | +0.001 ± 0.002 | −0.062 ± 0.082 | +0.006 ± 0.023 |
+| BPI 2012, K = 16 | −0.032 ± 0.045 | +0.083 ± 0.174 | 0.000 ± 0.000 |
+
+BPIC 2017 D1–D3: offer outage, telephony outage, missing documents. BPIC 2019: payment-run outage, vendor-channel outage, invoice mismatch. BPI 2012: as BPIC 2017.
+
+**Classification** (the tables as classifiers of the agent's action, on the tables' own decisions in the 48 evaluation episodes; P = of the table's choices of the action, the share where the agent chose it too; R = of the agent's choices of the action, the share where the table chose it too; n = the agent's choices; a masked table choice counts as a miss):
+
+BPIC 2017, K = 8 → K = 16:
+
+| Table | Accuracy (majority class) | κ | Macro-F1 | Action | Precision | Recall | n (K = 16) |
+|---|---|---|---|---|---|---|---|
+| Offer dispatch | 0.968 → 0.986 (0.95) | 0.66 → 0.86 | 0.78 → 0.89 | wait | 0.978 → 0.991 | 0.989 → 0.995 | 4,935 |
+| | | | | substitute | 0.786 → 0.859 | 0.591 → 0.709 | 103 |
+| | | | | escalate | 0.830 → 0.909 | 0.593 → 0.898 | 177 |
+| Telephony | 0.870 → 0.953 (0.69) | 0.73 → 0.89 | 0.65 → 0.89 | wait | 0.861 → 0.964 | 0.958 → 0.969 | 9,826 |
+| | | | | substitute | 0.888 → 0.930 | 0.953 → 0.939 | 4,026 |
+| | | | | escalate | 0.990 → 0.903 | 0.072 → 0.677 | 344 |
+| Missing documents | 0.976 → 0.985 (0.90) | 0.87 → 0.92 | 0.94 → 0.96 | retry | 0.978 → 0.989 | 0.995 → 0.993 | 3,884 |
+| | | | | escalate | 0.958 → 0.941 | 0.827 → 0.910 | 454 |
+
+BPIC 2019, K = 16:
+
+| Table | Accuracy (majority class) | κ | Macro-F1 | Action | Precision | Recall | n |
+|---|---|---|---|---|---|---|---|
+| Payment-run outage | 0.992 (0.940) | 0.93 | 0.65 | wait | 0.961 | 0.928 | 265 |
+| | | | | substitute | 0.994 | 0.997 | 4,201 |
+| | | | | escalate | 0.000 | 0.000 | 5 |
+| Vendor-channel outage | 0.983 (0.875) | 0.92 | 0.91 | wait | 0.985 | 0.995 | 3,069 |
+| | | | | substitute | 0.857 | 0.696 | 112 |
+| | | | | escalate | 1.000 | 0.963 | 327 |
+| Invoice mismatch | 0.967 (0.671) | 0.93 | 0.87 | wait | 0.985 | 0.992 | 516 |
+| | | | | retry | 0.742 | 0.605 | 38 |
+| | | | | reassign | 0.966 | 0.980 | 202 |
+| | | | | escalate | 0.846 | 0.846 | 13 |
+
+BPI 2012, K = 16:
+
+| Table | Accuracy (majority class) | κ | Macro-F1 | Action | Precision | Recall | n |
+|---|---|---|---|---|---|---|---|
+| Offer dispatch | 0.955 (0.874) | 0.77 | 0.59 | wait | 0.000 | 0.000 | 8 |
+| | | | | substitute | 0.954 | 0.996 | 1,812 |
+| | | | | escalate | 0.957 | 0.693 | 254 |
+| Telephony | 0.953 (0.546) | 0.92 | 0.97 | wait | 0.960 | 0.954 | 3,976 |
+| | | | | substitute | 0.936 | 0.945 | 2,849 |
+| | | | | escalate | 1.000 | 1.000 | 456 |
+| Missing documents | 1.000 (0.806) | 1.00 | 1.00 | retry | 1.000 | 1.000 | 831 |
+| | | | | escalate | 1.000 | 1.000 | 200 |
+
+**Reading:**
+- At K = 16 the tables are at least as good as the agent in all three logs (BPIC 2017 significantly better overall), with no or almost no mask violations: availability of a backup worker is learned from the observation, without a fallback rule.
+- Removing the minimum per rule brought back the rare actions that matter: substitute in BPIC 2017 offer dispatch (0 / 0 before) and escalate in BPIC 2017 telephony (recall 0.07 at K = 8, 0.68 at K = 16).
+- Actions that stay at 0 / 0 are tiny classes with no measurable cost: escalate in the BPIC 2019 payment run (5 of 4,471 decisions; D1 +0.001) and wait in BPI 2012 offer dispatch (8 of 2,074; D1 −0.032). They lower macro-F1, not accuracy or score.
+- K = 8 vs K = 16 in BPIC 2017: same score (difference +0.005 ± 0.020), K = 16 much more faithful (weighted agreement 93.8% → 98.7%, telephony escalate recall 0.07 → 0.68, no violations), at 48 instead of 21 rules.
+- BPI 2012 D2 is too noisy on 48 episodes (±0.174) to separate the tables from the agent; its chosen round is the last one, so more rounds might still help.
+
+#### 6a. BPIC 2017, K = 16: export, verification and benchmark (Gate D, 2026-12-06)
+
+K = 16 chosen by the user (not worse than the agent, no mask violations, all rare actions learned). Files in `Module 4/artifacts/bpic2017/`: `bpic2017_recovery.dmn`, `bpic2017_recovery.bpmn`, `export.json`, `fidelity.json`, `verification.json/.md`, `bench_dmn_s200x64.json`, `benchmark.md`. The DMN file decides like the trees on all 23,749 evaluation decisions (0 mismatches); 16 rules per table, 48 in total.
+
+**Benchmark** (the DMN file on 64 episodes per shock, seeds 200–263; the agent answers SLA alerts; tables − comparator, negative = tables better, bold = significant):
+
+| Shock | Tables | Agent | vs agent | Rule | vs rule | Strongest baseline | vs strongest |
+|---|---|---|---|---|---|---|---|
+| D1 offer outage | 0.251 | 0.248 | +0.003 ± 0.005 | 0.255 | −0.004 ± 0.012 | always substitute 0.251 | +0.000 ± 0.013 |
+| D2 telephony outage | 0.830 | 0.813 | **+0.017 ± 0.013** | 0.976 | **−0.145 ± 0.033** | rule | **−0.145 ± 0.033** |
+| D3 missing documents | −0.124 | −0.102 | −0.021 ± 0.026 | −0.093 | −0.031 ± 0.055 | rule | −0.031 ± 0.055 |
+| Overall | 0.319 | 0.319 | −0.000 ± 0.010 | 0.379 | **−0.060 ± 0.023** | rule | **−0.060 ± 0.023** |
+
+Mask violations: 0 per episode on every shock. Fidelity (weighted agreement with the agent): 98.7% on the tables' own decisions, 98.8% on the agent's.
+
+**Verification:**
+
+| Table | V1 complete / unique | V2 availability | V3 urgency monotone (escalate / wait) | V4 ε median / p10 | Slack change that flips (h, median) |
+|---|---|---|---|---|---|
+| Offer dispatch | pass / pass | pass | fail / fail | 0.158 / 0.036 | 100 |
+| Telephony | pass / pass | pass | pass / pass | 0.171 / 0.023 | 61 |
+| Missing documents | pass / pass | fail (retry without retries left) | fail / pass | 0.250 / 0.127 | 221 |
+
+- Missing documents, V2: the table never tests "retries left", so its main retry rule (572 observed decisions) would also fire after a case's two retries are used. It never happened on the benchmark (0 violations), but the table does not guarantee it.
+- Offer dispatch, V3: Z3 finds a case escalated at −36% slack but not at −54% (rules 14 and 4); rule 4 covers no observed decision, so this is in the table's logic but did not occur.
+- Missing documents, V3: escalated at 41% slack but not at 30% (rules 13 and 3, 13 and 59 observed decisions): can occur in practice.
+
+**Reading:**
+- On the independent benchmark 48 rules reproduce the agent overall (0.319 vs 0.319) and keep its significant advantage over the rule (−0.060).
+- D2 is the price of simplicity: the only shock where the tables are significantly worse than the agent (+0.017), although they were better on the 48 evaluation episodes (−0.021). The same pattern as BPIC 2019 (section 5): a small D2 gap shows only on the benchmark.
+- Availability is learned without a fallback rule: no mask violation in 192 benchmark episodes; the one V2 failure is a guarantee the table does not give, not an observed error.
+
+#### 6b. BPIC 2019, K = 16: export, verification and benchmark (Gate D, 2026-12-06)
+
+K = 16 chosen by the user (same size on all logs). Files in `Module 4/artifacts/bpic2019/` (they replace the K = 4 files of section 5; those stay in commit 44091ff). The DMN file decides like the trees on all 8,748 evaluation decisions (0 mismatches); rules: payment run 16, vendor channel 16, invoice mismatch 15 (47 in total).
+
+**Benchmark** (the DMN file on 64 episodes per shock, seeds 200–263; the agent answers SLA alerts; tables − comparator, negative = tables better, bold = significant):
+
+| Shock | Tables | Agent | vs agent | Rule | vs rule | Strongest baseline | vs strongest | Mask violations per episode |
+|---|---|---|---|---|---|---|---|---|
+| D1 payment run | −0.009 | −0.008 | −0.000 ± 0.001 | −0.014 | **+0.005 ± 0.004** | rule | **+0.005 ± 0.004** | 0.08 |
+| D2 vendor channel | 0.468 | 0.464 | +0.004 ± 0.021 | 0.478 | −0.011 ± 0.035 | rule | −0.011 ± 0.035 | 0.12 |
+| D3 mismatch | 0.619 | 0.623 | −0.004 ± 0.023 | 1.304 | **−0.685 ± 0.089** | always reassign 0.701 | **−0.082 ± 0.031** | 0 |
+| Overall | 0.359 | 0.360 | −0.000 ± 0.010 | 0.589 | **−0.230 ± 0.056** | rule | **−0.230 ± 0.056** | 0.07 |
+
+Fidelity (weighted agreement with the agent): 99.5% on the tables' own decisions and on the agent's; mask violations 0.01% of decisions.
+
+**Verification:**
+
+| Table | V1 complete / unique | V2 availability | V3 urgency monotone (escalate / wait) | V4 ε median / p10 |
+|---|---|---|---|---|
+| Payment run | pass / pass | fail (escalate without a free backup worker) | pass / fail | 0.336 / 0.131 |
+| Vendor channel | pass / pass | fail (escalate without a free backup worker) | pass / pass | 0.342 / 0.184 |
+| Invoice mismatch | pass / pass | fail (retry without retries left) | pass / pass | 0.402 / 0.124 |
+
+- Payment run, V2: one escalate rule (2 observed decisions) does not test free backup workers. Vendor channel, V2: one escalate rule (2 observed decisions) allows 0 free backup workers. Together they give the 0.08 and 0.12 violations per benchmark episode.
+- Invoice mismatch, V2: the retry rule (20 observed decisions) does not test "retries left"; no violation occurred on the benchmark.
+- Payment run, V3: waits at 38.7% slack but acts at 38.2% (rules 14 and 13, 18 observed decisions each): can occur in practice, within a 0.5-point slack band.
+
+**Reading:**
+- The K = 16 tables equal the agent on every shock and overall (0.359 vs 0.360); the D2 gap of the old K = 4 tables (+0.058, section 5) is gone, because substitute in the vendor channel is now learned.
+- Against the rule: overall −0.230, D3 −0.685 and better than the strongest baseline (always reassign) by −0.082; D1 slightly worse than the rule (+0.005), as the agent itself.
+- The price of the larger tables: a few rarely used rules (2 decisions each) escalate without checking for a free backup worker, about one violation per ten episodes.
+
+#### 6c. BPI 2012, K = 16: export, verification and benchmark (Gate D, 2026-12-06)
+
+K = 16 chosen by the user (same size on all logs). Files in `Module 4/artifacts/bpi2012/`: `bpi2012_recovery.dmn`, `bpi2012_recovery.bpmn`, `export.json`, `fidelity.json`, `verification.json/.md`, `bench_dmn_s200x64.json`, `benchmark.md`. The DMN file decides like the trees on all 10,386 evaluation decisions (0 mismatches); rules: offer dispatch 16, telephony 16, missing documents 2 (34 in total).
+
+**Benchmark** (the DMN file on 64 episodes per shock, seeds 200–263; the agent answers SLA alerts; tables − comparator, negative = tables better, bold = significant):
+
+| Shock | Tables | Agent | vs agent | Rule | vs rule | Strongest baseline | vs strongest |
+|---|---|---|---|---|---|---|---|
+| D1 offer outage | 0.307 | 0.324 | −0.017 ± 0.067 | 0.372 | −0.065 ± 0.099 | always substitute 0.346 | −0.038 ± 0.083 |
+| D2 telephony outage | 0.403 | 0.471 | −0.068 ± 0.111 | 0.497 | −0.094 ± 0.195 | rule | −0.094 ± 0.195 |
+| D3 missing documents | 0.867 | 0.867 | 0.000 ± 0.000 | 0.054 | **+0.813 ± 0.202** | rule | **+0.813 ± 0.202** |
+| Overall | 0.526 | 0.554 | −0.028 ± 0.043 | 0.308 | **+0.218 ± 0.115** | rule | **+0.218 ± 0.115** |
+
+Mask violations: 0 per episode on every shock. Fidelity (weighted agreement with the agent): 98.6% on the tables' own decisions, 99.0% on the agent's.
+
+**The missing-documents table** (2 rules, identical to the agent in every benchmark episode):
+
+| If | Then |
+|---|---|
+| no backup worker free | retry |
+| a backup worker free | escalate |
+
+**Verification:**
+
+| Table | V1 complete / unique | V2 availability | V3 urgency monotone (escalate / wait) | V4 ε median / p10 | Slack change that flips (h, median) |
+|---|---|---|---|---|---|
+| Offer dispatch | pass / pass | pass | fail / pass | 0.250 / 0.057 | 58 |
+| Telephony | pass / pass | pass | pass / pass | 0.030 / 0.011 | – (slack not used) |
+| Missing documents | pass / pass | fail (retry without retries left) | pass / pass | 0.250 / 0.250 | – (slack not used) |
+
+- Missing documents, V2: the retry rule (1,662 observed decisions) does not test "retries left"; no violation on the benchmark.
+- Offer dispatch, V3: escalates at 43.9% slack but not at 43.4% (rules 6 and 5, 2 and 3 observed decisions): a 0.5-point band, rare in practice.
+- Telephony, V4: median distance to a rule with another action 0.030 (scaled inputs), the smallest of all tables: its decisions lie close to rule borders, so small changes in the state can flip them.
+
+**Reading:**
+- The tables equal or beat the agent on every shock (none significant) and never pick an unavailable action.
+- They inherit the agent's D3 failure exactly (0.867, rule 0.054), and the 2-rule table explains it: the agent escalates whenever a backup worker is free and retries otherwise. This confirms the open hypothesis of section 2 ("Why D3 fails": the agents escalate whenever a backup worker is free, so the backup capacity sets the number of escalations) directly from the distilled policy.
+- Overall the tables are significantly worse than the rule (+0.218), for the same reason as the agent (D3).

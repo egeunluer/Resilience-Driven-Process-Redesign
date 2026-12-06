@@ -1,0 +1,54 @@
+{
+ "offer_dispatch_outage": {
+  "decisions": 2820,
+  "zero_weight_share": 0.0,
+  "p50": 4.538978591561317,
+  "p90": 6.435172300040722,
+  "p95": 6.844219857081769,
+  "p99": 7.691394684910773,
+  "max": 8.203578136861324,
+  "top1pct_weight_share": 0.01834350824110173,
+  "judged": true,
+  "long_tail": false
+ },
+ "telephony_outage": {
+  "decisions": 7317,
+  "zero_weight_share": 0.0,
+  "p50": 5.169589787721634,
+  "p90": 7.744195629656316,
+  "p95": 8.355548745393751,
+  "p99": 9.028062608540058,
+  "max": 9.696859838441014,
+  "top1pct_weight_share": 0.018890047526503233,
+  "judged": true,
+  "long_tail": false
+ },
+ "documents_missing": {
+  "decisions": 2201,
+  "zero_weight_share": 0.0,
+  "p50": 5.841242849826813,
+  "p90": 6.4036988615989685,
+  "p95": 7.760472655296326,
+  "p99": 9.508872509002686,
+  "max": 10.543207436800003,
+  "top1pct_weight_share": 0.01670551353858677,
+  "judged": true,
+  "long_tail": false
+ },
+ "sla_risk": {
+  "decisions": 2350,
+  "zero_weight_share": 0.0,
+  "p50": 2.823374480009079,
+  "p90": 5.6800899907946585,
+  "p95": 6.186341660097239,
+  "p99": 7.077209852933883,
+  "max": 7.5221900045871735,
+  "top1pct_weight_share": 0.024048278548550156,
+  "judged": true,
+  "long_tail": false
+ },
+ "_verdict": {
+  "long_tail": false,
+  "rule": "top 1% of decisions carry > 10% of the weight (tables with at least 200 round-0 decisions)"
+ }
+}

@@ -24,7 +24,7 @@
   "action_cost": 77.40000000000056,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 15.806612968444824
+  "wall_s": 15.242627143859863
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -34,8 +34,8 @@
   "duration_h": 99.5317667564922,
   "recovered": true,
   "time_to_recover_d": 4.166666666666667,
-  "loss": 1129165.3450359798,
-  "loss_q_days": 13.06904334532384,
+  "loss": 1129184.79688881,
+  "loss_q_days": 13.069268482509374,
   "min_rolling_q": 0.838041504473327,
   "delay_expiries": 0,
   "decisions": 440,
@@ -45,13 +45,13 @@
    "sla_risk": 1
   },
   "actions": {
-   "do_nothing": 39,
-   "substitute": 401
+   "substitute": 402,
+   "do_nothing": 38
   },
-  "action_cost": 80.2000000000006,
+  "action_cost": 80.4000000000006,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 23.43147110939026
+  "wall_s": 16.96756410598755
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -61,8 +61,8 @@
   "duration_h": 73.03895102680448,
   "recovered": true,
   "time_to_recover_d": 3.0833333333333335,
-  "loss": 1133354.4820323226,
-  "loss_q_days": 13.117528727225956,
+  "loss": 1133368.5294970449,
+  "loss_q_days": 13.117691313623205,
   "min_rolling_q": 0.8392440022768789,
   "delay_expiries": 0,
   "decisions": 6,
@@ -71,13 +71,13 @@
    "payment_run_outage": 6
   },
   "actions": {
-   "do_nothing": 3,
-   "substitute": 3
+   "substitute": 4,
+   "do_nothing": 2
   },
-  "action_cost": 0.6000000000000001,
+  "action_cost": 0.8,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 18.75494694709778
+  "wall_s": 13.960896015167236
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -104,7 +104,7 @@
   "action_cost": 79.00000000000058,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 20.372530937194824
+  "wall_s": 17.04701018333435
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -131,7 +131,7 @@
   "action_cost": 63.20000000000036,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 21.99260711669922
+  "wall_s": 15.572036981582642
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -141,8 +141,8 @@
   "duration_h": 90.68864233579586,
   "recovered": true,
   "time_to_recover_d": 3.7916666666666665,
-  "loss": 1137090.2726932608,
-  "loss_q_days": 13.160767045060888,
+  "loss": 1137107.3087881026,
+  "loss_q_days": 13.160964222084521,
   "min_rolling_q": 0.8174685558476315,
   "delay_expiries": 0,
   "decisions": 368,
@@ -152,13 +152,13 @@
    "sla_risk": 2
   },
   "actions": {
-   "do_nothing": 31,
-   "substitute": 337
+   "do_nothing": 30,
+   "substitute": 338
   },
-  "action_cost": 67.40000000000042,
+  "action_cost": 67.60000000000042,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 23.145432949066162
+  "wall_s": 16.654921770095825
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -168,24 +168,23 @@
   "duration_h": 93.59480843783963,
   "recovered": true,
   "time_to_recover_d": 3.9166666666666665,
-  "loss": 1079751.9373390882,
-  "loss_q_days": 12.497128904387594,
+  "loss": 1079973.240380169,
+  "loss_q_days": 12.49969028217788,
   "min_rolling_q": 0.7990612979318891,
   "delay_expiries": 0,
-  "decisions": 402,
+  "decisions": 398,
   "cases_hit": 398,
   "decisions_by_type": {
-   "payment_run_outage": 398,
-   "sla_risk": 4
+   "payment_run_outage": 398
   },
   "actions": {
-   "substitute": 372,
-   "do_nothing": 30
+   "substitute": 391,
+   "do_nothing": 7
   },
-  "action_cost": 74.40000000000052,
+  "action_cost": 78.20000000000057,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 23.08296227455139
+  "wall_s": 16.584731101989746
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -195,8 +194,8 @@
   "duration_h": 107.03356142170622,
   "recovered": true,
   "time_to_recover_d": 4.5,
-  "loss": 1171100.7024666616,
-  "loss_q_days": 13.554406278549324,
+  "loss": 1171102.2372575633,
+  "loss_q_days": 13.554424042332908,
   "min_rolling_q": 0.8053846088674783,
   "delay_expiries": 0,
   "decisions": 7,
@@ -205,13 +204,14 @@
    "payment_run_outage": 7
   },
   "actions": {
-   "substitute": 5,
-   "do_nothing": 2
+   "substitute": 3,
+   "do_nothing": 2,
+   "escalate": 2
   },
-  "action_cost": 1.0,
+  "action_cost": 1.2000000000000002,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 19.569726943969727
+  "wall_s": 12.805085182189941
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -238,7 +238,7 @@
   "action_cost": 70.00000000000045,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 17.301451921463013
+  "wall_s": 12.47845721244812
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -248,8 +248,8 @@
   "duration_h": 96.23514317195333,
   "recovered": true,
   "time_to_recover_d": 4.041666666666667,
-  "loss": 1184017.0479028288,
-  "loss_q_days": 13.703901017393852,
+  "loss": 1184017.6597618216,
+  "loss_q_days": 13.703908099095157,
   "min_rolling_q": 0.7585596768930496,
   "delay_expiries": 0,
   "decisions": 385,
@@ -259,13 +259,14 @@
    "sla_risk": 3
   },
   "actions": {
-   "substitute": 356,
-   "do_nothing": 29
+   "substitute": 355,
+   "do_nothing": 29,
+   "escalate": 1
   },
-  "action_cost": 71.20000000000047,
+  "action_cost": 71.30000000000047,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 15.660782814025879
+  "wall_s": 12.395349025726318
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -292,7 +293,7 @@
   "action_cost": 59.60000000000031,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 14.150798082351685
+  "wall_s": 11.683111906051636
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -302,8 +303,8 @@
   "duration_h": 100.26380968518035,
   "recovered": true,
   "time_to_recover_d": 4.208333333333333,
-  "loss": 1184970.6637790347,
-  "loss_q_days": 13.714938238183272,
+  "loss": 1185148.5907963968,
+  "loss_q_days": 13.716997578662001,
   "min_rolling_q": 0.7886244417171878,
   "delay_expiries": 0,
   "decisions": 388,
@@ -312,13 +313,13 @@
    "payment_run_outage": 388
   },
   "actions": {
-   "substitute": 368,
-   "do_nothing": 20
+   "substitute": 382,
+   "do_nothing": 6
   },
-  "action_cost": 73.6000000000005,
+  "action_cost": 76.40000000000055,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 16.507821083068848
+  "wall_s": 11.328549861907959
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -328,24 +329,23 @@
   "duration_h": 73.1846472837239,
   "recovered": true,
   "time_to_recover_d": 3.0833333333333335,
-  "loss": 1117825.200489547,
-  "loss_q_days": 12.937791672332722,
+  "loss": 1118548.7968165923,
+  "loss_q_days": 12.94616662982167,
   "min_rolling_q": 0.8208465364988982,
   "delay_expiries": 0,
-  "decisions": 751,
+  "decisions": 747,
   "cases_hit": 747,
   "decisions_by_type": {
-   "payment_run_outage": 747,
-   "sla_risk": 4
+   "payment_run_outage": 747
   },
   "actions": {
-   "substitute": 699,
-   "do_nothing": 52
+   "substitute": 744,
+   "do_nothing": 3
   },
-  "action_cost": 139.8000000000006,
+  "action_cost": 148.8000000000001,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 16.788934230804443
+  "wall_s": 12.921785116195679
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -355,8 +355,8 @@
   "duration_h": 115.46062287357701,
   "recovered": true,
   "time_to_recover_d": 4.833333333333333,
-  "loss": 1154971.504009437,
-  "loss_q_days": 13.367725740849966,
+  "loss": 1154972.9617881428,
+  "loss_q_days": 13.367742613288689,
   "min_rolling_q": 0.7889117679748927,
   "delay_expiries": 0,
   "decisions": 8,
@@ -365,13 +365,14 @@
    "payment_run_outage": 8
   },
   "actions": {
-   "substitute": 4,
-   "do_nothing": 4
+   "substitute": 2,
+   "do_nothing": 4,
+   "escalate": 2
   },
-  "action_cost": 0.8,
+  "action_cost": 1.0,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 14.799903154373169
+  "wall_s": 11.416290998458862
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -398,7 +399,7 @@
   "action_cost": 10.399999999999995,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 13.663040161132812
+  "wall_s": 10.332055807113647
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -408,8 +409,8 @@
   "duration_h": 106.99123320291939,
   "recovered": true,
   "time_to_recover_d": 4.458333333333333,
-  "loss": 1147194.520151645,
-  "loss_q_days": 13.277714353607001,
+  "loss": 1147210.2712162426,
+  "loss_q_days": 13.2778966575954,
   "min_rolling_q": 0.7976780229105772,
   "delay_expiries": 0,
   "decisions": 335,
@@ -419,13 +420,13 @@
    "sla_risk": 2
   },
   "actions": {
-   "substitute": 313,
-   "do_nothing": 22
+   "substitute": 314,
+   "do_nothing": 21
   },
-  "action_cost": 62.60000000000035,
+  "action_cost": 62.80000000000035,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 17.268534660339355
+  "wall_s": 11.192656755447388
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -452,7 +453,7 @@
   "action_cost": 1.2,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 17.179673194885254
+  "wall_s": 10.916127920150757
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -479,7 +480,7 @@
   "action_cost": 68.40000000000043,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 16.74402689933777
+  "wall_s": 11.755799055099487
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -505,7 +506,7 @@
   "action_cost": 0.6000000000000001,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 14.564250230789185
+  "wall_s": 11.395059823989868
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -531,7 +532,7 @@
   "action_cost": 0.8,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 13.7270348072052
+  "wall_s": 11.42156171798706
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -541,9 +542,9 @@
   "duration_h": 116.84245956829274,
   "recovered": true,
   "time_to_recover_d": 4.875,
-  "loss": 1158941.5654096378,
-  "loss_q_days": 13.413675525574511,
-  "min_rolling_q": 0.8194444992525277,
+  "loss": 1159082.6217482912,
+  "loss_q_days": 13.415308122086703,
+  "min_rolling_q": 0.8193302502764025,
   "delay_expiries": 0,
   "decisions": 443,
   "cases_hit": 440,
@@ -552,13 +553,13 @@
    "sla_risk": 3
   },
   "actions": {
-   "do_nothing": 25,
-   "substitute": 418
+   "do_nothing": 27,
+   "substitute": 416
   },
-  "action_cost": 83.60000000000065,
+  "action_cost": 83.20000000000064,
   "policy": "tree",
-  "violations": 0,
-  "wall_s": 13.805968284606934
+  "violations": 2,
+  "wall_s": 11.24455213546753
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -585,7 +586,7 @@
   "action_cost": 87.4000000000007,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 10.847933053970337
+  "wall_s": 11.815377950668335
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -611,7 +612,7 @@
   "action_cost": 0.4,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 10.416340351104736
+  "wall_s": 10.604239225387573
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -638,7 +639,7 @@
   "action_cost": 59.80000000000031,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 10.957533836364746
+  "wall_s": 10.8944251537323
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -648,8 +649,8 @@
   "duration_h": 110.09317788122618,
   "recovered": true,
   "time_to_recover_d": 4.625,
-  "loss": 1138512.7495853105,
-  "loss_q_days": 13.17723089797813,
+  "loss": 1138525.2994237836,
+  "loss_q_days": 13.177376150738235,
   "min_rolling_q": 0.835248350262039,
   "delay_expiries": 0,
   "decisions": 9,
@@ -658,13 +659,13 @@
    "payment_run_outage": 9
   },
   "actions": {
-   "substitute": 6,
-   "do_nothing": 3
+   "substitute": 7,
+   "do_nothing": 2
   },
-  "action_cost": 1.2,
+  "action_cost": 1.4,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.550153970718384
+  "wall_s": 11.095830917358398
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -691,7 +692,7 @@
   "action_cost": 137.20000000000076,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 12.283025026321411
+  "wall_s": 11.968427181243896
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -717,7 +718,7 @@
   "action_cost": 0.2,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.411414623260498
+  "wall_s": 11.369055032730103
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -727,8 +728,8 @@
   "duration_h": 72.49834574924257,
   "recovered": true,
   "time_to_recover_d": 3.0416666666666665,
-  "loss": 1142422.2325858977,
-  "loss_q_days": 13.22247954381826,
+  "loss": 1142482.7085749544,
+  "loss_q_days": 13.223179497395305,
   "min_rolling_q": 0.8274580479818346,
   "delay_expiries": 0,
   "decisions": 516,
@@ -738,13 +739,13 @@
    "sla_risk": 1
   },
   "actions": {
-   "do_nothing": 35,
-   "substitute": 481
+   "substitute": 485,
+   "do_nothing": 31
   },
-  "action_cost": 96.20000000000083,
+  "action_cost": 97.00000000000084,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.916152715682983
+  "wall_s": 11.305938959121704
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -771,7 +772,7 @@
   "action_cost": 68.40000000000043,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 14.111801862716675
+  "wall_s": 11.2019681930542
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -781,24 +782,24 @@
   "duration_h": 76.4673404582159,
   "recovered": true,
   "time_to_recover_d": 3.2083333333333335,
-  "loss": 1157221.4791260592,
-  "loss_q_days": 13.393767119514575,
+  "loss": 1157598.8890010691,
+  "loss_q_days": 13.398135289364227,
   "min_rolling_q": 0.8136145312780475,
   "delay_expiries": 0,
-  "decisions": 435,
+  "decisions": 432,
   "cases_hit": 431,
   "decisions_by_type": {
    "payment_run_outage": 431,
-   "sla_risk": 4
+   "sla_risk": 1
   },
   "actions": {
-   "substitute": 403,
-   "do_nothing": 32
+   "substitute": 427,
+   "do_nothing": 5
   },
-  "action_cost": 80.6000000000006,
+  "action_cost": 85.40000000000067,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 12.253040075302124
+  "wall_s": 11.843153953552246
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -808,8 +809,8 @@
   "duration_h": 100.9736219780235,
   "recovered": true,
   "time_to_recover_d": 4.208333333333333,
-  "loss": 1265154.778210849,
-  "loss_q_days": 14.642995118181123,
+  "loss": 1265186.8384244088,
+  "loss_q_days": 14.643366185467695,
   "min_rolling_q": 0.7847662208122729,
   "delay_expiries": 0,
   "decisions": 468,
@@ -819,13 +820,13 @@
    "sla_risk": 10
   },
   "actions": {
-   "substitute": 433,
-   "do_nothing": 35
+   "substitute": 434,
+   "do_nothing": 34
   },
-  "action_cost": 86.60000000000069,
+  "action_cost": 86.8000000000007,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 12.331067323684692
+  "wall_s": 12.154400110244751
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -835,24 +836,25 @@
   "duration_h": 110.42494364547558,
   "recovered": true,
   "time_to_recover_d": 4.625,
-  "loss": 1162751.5160555476,
-  "loss_q_days": 13.457772176568838,
+  "loss": 1162830.180717439,
+  "loss_q_days": 13.45868264719258,
   "min_rolling_q": 0.8043197565033929,
   "delay_expiries": 0,
-  "decisions": 467,
+  "decisions": 468,
   "cases_hit": 461,
   "decisions_by_type": {
-   "payment_run_outage": 461,
+   "payment_run_outage": 462,
    "sla_risk": 6
   },
   "actions": {
-   "substitute": 443,
-   "do_nothing": 24
+   "substitute": 442,
+   "do_nothing": 24,
+   "escalate": 2
   },
-  "action_cost": 88.60000000000072,
+  "action_cost": 89.00000000000071,
   "policy": "tree",
-  "violations": 0,
-  "wall_s": 12.06958794593811
+  "violations": 1,
+  "wall_s": 11.870582818984985
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -877,7 +879,7 @@
   "action_cost": 0.8,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.304091930389404
+  "wall_s": 10.794181823730469
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -887,24 +889,24 @@
   "duration_h": 112.70484275276745,
   "recovered": true,
   "time_to_recover_d": 4.708333333333333,
-  "loss": 1170643.911950687,
-  "loss_q_days": 13.5491193512811,
+  "loss": 1170761.678333124,
+  "loss_q_days": 13.55048238811486,
   "min_rolling_q": 0.7996056150482531,
   "delay_expiries": 0,
-  "decisions": 381,
+  "decisions": 377,
   "cases_hit": 375,
   "decisions_by_type": {
    "payment_run_outage": 375,
-   "sla_risk": 6
+   "sla_risk": 2
   },
   "actions": {
-   "substitute": 354,
-   "do_nothing": 27
+   "substitute": 362,
+   "do_nothing": 15
   },
-  "action_cost": 70.80000000000047,
+  "action_cost": 72.40000000000049,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 12.473683834075928
+  "wall_s": 11.651895999908447
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -929,7 +931,7 @@
   "action_cost": 0.0,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.641685009002686
+  "wall_s": 11.5312020778656
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -939,8 +941,8 @@
   "duration_h": 87.13242482632369,
   "recovered": true,
   "time_to_recover_d": 3.6666666666666665,
-  "loss": 1067653.356742468,
-  "loss_q_days": 12.357099036371157,
+  "loss": 1067678.2137876034,
+  "loss_q_days": 12.357386733652817,
   "min_rolling_q": 0.812992458652605,
   "delay_expiries": 0,
   "decisions": 438,
@@ -950,13 +952,13 @@
    "sla_risk": 2
   },
   "actions": {
-   "do_nothing": 29,
-   "substitute": 409
+   "do_nothing": 27,
+   "substitute": 411
   },
-  "action_cost": 81.80000000000062,
+  "action_cost": 82.20000000000063,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.006083965301514
+  "wall_s": 11.736318111419678
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -966,8 +968,8 @@
   "duration_h": 91.99088982755704,
   "recovered": true,
   "time_to_recover_d": 3.8333333333333335,
-  "loss": 1191894.9296223784,
-  "loss_q_days": 13.795080203962714,
+  "loss": 1191908.1958168836,
+  "loss_q_days": 13.795233747880596,
   "min_rolling_q": 0.8022391929065694,
   "delay_expiries": 0,
   "decisions": 6,
@@ -976,13 +978,13 @@
    "payment_run_outage": 6
   },
   "actions": {
-   "do_nothing": 3,
-   "substitute": 3
+   "do_nothing": 2,
+   "substitute": 4
   },
-  "action_cost": 0.6000000000000001,
+  "action_cost": 0.8,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 10.223615169525146
+  "wall_s": 10.989914894104004
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -992,8 +994,8 @@
   "duration_h": 106.61232784820135,
   "recovered": true,
   "time_to_recover_d": 4.458333333333333,
-  "loss": 1133224.2359177317,
-  "loss_q_days": 13.11602124904782,
+  "loss": 1133230.2096401476,
+  "loss_q_days": 13.11609038935356,
   "min_rolling_q": 0.7967342676552869,
   "delay_expiries": 0,
   "decisions": 7,
@@ -1002,13 +1004,13 @@
    "payment_run_outage": 7
   },
   "actions": {
-   "substitute": 5,
-   "do_nothing": 2
+   "substitute": 6,
+   "do_nothing": 1
   },
-  "action_cost": 1.0,
+  "action_cost": 1.2,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 10.568208932876587
+  "wall_s": 11.077742099761963
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -1034,7 +1036,7 @@
   "action_cost": 0.6000000000000001,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 10.913121223449707
+  "wall_s": 11.121254920959473
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -1044,8 +1046,8 @@
   "duration_h": 115.28037256667733,
   "recovered": true,
   "time_to_recover_d": 4.833333333333333,
-  "loss": 1204711.6875728518,
-  "loss_q_days": 13.94342230987097,
+  "loss": 1204712.5916770343,
+  "loss_q_days": 13.94343277403975,
   "min_rolling_q": 0.7981788124795879,
   "delay_expiries": 0,
   "decisions": 6,
@@ -1054,13 +1056,14 @@
    "payment_run_outage": 6
   },
   "actions": {
-   "substitute": 3,
-   "do_nothing": 3
+   "substitute": 2,
+   "do_nothing": 3,
+   "escalate": 1
   },
-  "action_cost": 0.6000000000000001,
+  "action_cost": 0.7,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 10.907888889312744
+  "wall_s": 10.934968948364258
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -1086,7 +1089,7 @@
   "action_cost": 0.6000000000000001,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.491497278213501
+  "wall_s": 11.100878953933716
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -1096,8 +1099,8 @@
   "duration_h": 80.92886016604339,
   "recovered": true,
   "time_to_recover_d": 3.375,
-  "loss": 1123260.4215546527,
-  "loss_q_days": 13.000699323549222,
+  "loss": 1123271.1316487524,
+  "loss_q_days": 13.000823282971671,
   "min_rolling_q": 0.8328639151323268,
   "delay_expiries": 0,
   "decisions": 5,
@@ -1106,13 +1109,13 @@
    "payment_run_outage": 5
   },
   "actions": {
-   "do_nothing": 3,
-   "substitute": 2
+   "substitute": 3,
+   "do_nothing": 2
   },
-  "action_cost": 0.4,
+  "action_cost": 0.6000000000000001,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 10.77431607246399
+  "wall_s": 11.953988075256348
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -1122,24 +1125,24 @@
   "duration_h": 101.54944719084857,
   "recovered": true,
   "time_to_recover_d": 4.25,
-  "loss": 1133361.1090379914,
-  "loss_q_days": 13.117605428680456,
+  "loss": 1133679.861460007,
+  "loss_q_days": 13.121294692824156,
   "min_rolling_q": 0.8403856280519142,
   "delay_expiries": 0,
-  "decisions": 358,
+  "decisions": 356,
   "cases_hit": 355,
   "decisions_by_type": {
    "payment_run_outage": 355,
-   "sla_risk": 3
+   "sla_risk": 1
   },
   "actions": {
-   "substitute": 330,
-   "do_nothing": 28
+   "substitute": 351,
+   "do_nothing": 5
   },
-  "action_cost": 66.0000000000004,
+  "action_cost": 70.20000000000046,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.509634017944336
+  "wall_s": 14.936569690704346
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -1149,8 +1152,8 @@
   "duration_h": 102.35321066024642,
   "recovered": true,
   "time_to_recover_d": 4.291666666666667,
-  "loss": 1205120.7581728632,
-  "loss_q_days": 13.948156923297027,
+  "loss": 1205134.7927624614,
+  "loss_q_days": 13.948319360676637,
   "min_rolling_q": 0.8282501547703673,
   "delay_expiries": 0,
   "decisions": 7,
@@ -1160,13 +1163,13 @@
    "sla_risk": 1
   },
   "actions": {
-   "do_nothing": 3,
-   "substitute": 4
+   "substitute": 5,
+   "do_nothing": 2
   },
-  "action_cost": 0.8,
+  "action_cost": 1.0,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.615768194198608
+  "wall_s": 15.039241075515747
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -1193,7 +1196,7 @@
   "action_cost": 71.40000000000047,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 12.045156002044678
+  "wall_s": 15.185147762298584
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -1219,7 +1222,7 @@
   "action_cost": 0.6000000000000001,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 10.743693828582764
+  "wall_s": 14.716445922851562
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -1228,9 +1231,9 @@
   "onset_weekday": 2,
   "duration_h": 115.67528721807508,
   "recovered": true,
-  "time_to_recover_d": 4.833333333333333,
-  "loss": 1156021.724281365,
-  "loss_q_days": 13.379881068071354,
+  "time_to_recover_d": 4.875,
+  "loss": 1156037.5721705807,
+  "loss_q_days": 13.380064492715055,
   "min_rolling_q": 0.8337891387396158,
   "delay_expiries": 0,
   "decisions": 348,
@@ -1240,13 +1243,14 @@
    "sla_risk": 1
   },
   "actions": {
-   "substitute": 323,
-   "do_nothing": 25
+   "substitute": 322,
+   "do_nothing": 24,
+   "escalate": 2
   },
-  "action_cost": 64.60000000000038,
+  "action_cost": 65.00000000000037,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.213406085968018
+  "wall_s": 14.348557949066162
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -1272,7 +1276,7 @@
   "action_cost": 0.2,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 10.937990188598633
+  "wall_s": 13.734478950500488
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -1298,7 +1302,7 @@
   "action_cost": 0.6000000000000001,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 10.921769857406616
+  "wall_s": 13.651293754577637
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -1323,7 +1327,7 @@
   "action_cost": 0.8,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.37946605682373
+  "wall_s": 10.432132005691528
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -1350,7 +1354,7 @@
   "action_cost": 71.20000000000047,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.92917513847351
+  "wall_s": 11.133372068405151
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -1360,8 +1364,8 @@
   "duration_h": 100.25142392588891,
   "recovered": true,
   "time_to_recover_d": 4.208333333333333,
-  "loss": 1089652.7727135632,
-  "loss_q_days": 12.61172190640698,
+  "loss": 1089675.0247332978,
+  "loss_q_days": 12.611979452931687,
   "min_rolling_q": 0.789686505058411,
   "delay_expiries": 0,
   "decisions": 4,
@@ -1370,13 +1374,12 @@
    "payment_run_outage": 4
   },
   "actions": {
-   "do_nothing": 2,
-   "substitute": 2
+   "substitute": 4
   },
-  "action_cost": 0.4,
+  "action_cost": 0.8,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.349526643753052
+  "wall_s": 10.474334955215454
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -1386,8 +1389,8 @@
   "duration_h": 84.4325454697404,
   "recovered": true,
   "time_to_recover_d": 3.5416666666666665,
-  "loss": 1137969.3111367065,
-  "loss_q_days": 13.170941101119288,
+  "loss": 1138252.9346146036,
+  "loss_q_days": 13.174223780261617,
   "min_rolling_q": 0.8386487848977142,
   "delay_expiries": 0,
   "decisions": 352,
@@ -1396,13 +1399,13 @@
    "payment_run_outage": 352
   },
   "actions": {
-   "substitute": 327,
-   "do_nothing": 25
+   "substitute": 346,
+   "do_nothing": 6
   },
-  "action_cost": 65.40000000000039,
+  "action_cost": 69.20000000000044,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.575812101364136
+  "wall_s": 10.849202871322632
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -1428,7 +1431,7 @@
   "action_cost": 12.199999999999989,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.791964054107666
+  "wall_s": 10.827802181243896
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -1454,7 +1457,7 @@
   "action_cost": 0.4,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.639350891113281
+  "wall_s": 10.79772400856018
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -1464,24 +1467,23 @@
   "duration_h": 101.46162171977186,
   "recovered": true,
   "time_to_recover_d": 4.25,
-  "loss": 1105692.6406007626,
-  "loss_q_days": 12.79736852547179,
+  "loss": 1105825.9730892063,
+  "loss_q_days": 12.798911725569518,
   "min_rolling_q": 0.8358691925124553,
   "delay_expiries": 0,
-  "decisions": 355,
+  "decisions": 353,
   "cases_hit": 353,
   "decisions_by_type": {
-   "payment_run_outage": 353,
-   "sla_risk": 2
+   "payment_run_outage": 353
   },
   "actions": {
-   "do_nothing": 18,
-   "substitute": 337
+   "do_nothing": 7,
+   "substitute": 346
   },
-  "action_cost": 67.40000000000042,
+  "action_cost": 69.20000000000044,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.398712158203125
+  "wall_s": 10.215882062911987
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -1508,7 +1510,7 @@
   "action_cost": 66.80000000000041,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 12.009324789047241
+  "wall_s": 11.877379179000854
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -1534,7 +1536,7 @@
   "action_cost": 0.8,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 10.896527767181396
+  "wall_s": 11.525701761245728
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -1559,7 +1561,7 @@
   "action_cost": 0.0,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.216331958770752
+  "wall_s": 13.008203029632568
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -1585,7 +1587,7 @@
   "action_cost": 1.0,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.138337850570679
+  "wall_s": 12.753101825714111
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -1595,8 +1597,8 @@
   "duration_h": 117.72239286056727,
   "recovered": true,
   "time_to_recover_d": 4.916666666666667,
-  "loss": 1138005.3158227904,
-  "loss_q_days": 13.171357822023037,
+  "loss": 1138004.6046220264,
+  "loss_q_days": 13.171349590532714,
   "min_rolling_q": 0.792746070076117,
   "delay_expiries": 0,
   "decisions": 8,
@@ -1605,13 +1607,14 @@
    "payment_run_outage": 8
   },
   "actions": {
-   "substitute": 6,
-   "do_nothing": 2
+   "substitute": 4,
+   "do_nothing": 3,
+   "escalate": 1
   },
-  "action_cost": 1.2,
+  "action_cost": 1.1,
   "policy": "tree",
-  "violations": 0,
-  "wall_s": 12.773202896118164
+  "violations": 1,
+  "wall_s": 13.559743881225586
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -1621,8 +1624,8 @@
   "duration_h": 80.3401263649381,
   "recovered": true,
   "time_to_recover_d": 3.375,
-  "loss": 1146487.0464239272,
-  "loss_q_days": 13.269526000276935,
+  "loss": 1146508.3734994929,
+  "loss_q_days": 13.269772841429315,
   "min_rolling_q": 0.8022346387099034,
   "delay_expiries": 0,
   "decisions": 393,
@@ -1632,13 +1635,13 @@
    "sla_risk": 3
   },
   "actions": {
-   "do_nothing": 24,
-   "substitute": 369
+   "substitute": 370,
+   "do_nothing": 23
   },
-  "action_cost": 73.80000000000051,
+  "action_cost": 74.00000000000051,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 13.591532945632935
+  "wall_s": 13.950614929199219
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -1648,8 +1651,8 @@
   "duration_h": 118.82308016253502,
   "recovered": true,
   "time_to_recover_d": 4.958333333333333,
-  "loss": 1144931.2770631646,
-  "loss_q_days": 13.251519410453295,
+  "loss": 1144950.9435125433,
+  "loss_q_days": 13.251747031395178,
   "min_rolling_q": 0.8308736736237663,
   "delay_expiries": 0,
   "decisions": 431,
@@ -1659,13 +1662,13 @@
    "sla_risk": 6
   },
   "actions": {
-   "substitute": 400,
-   "do_nothing": 31
+   "substitute": 399,
+   "do_nothing": 32
   },
-  "action_cost": 80.0000000000006,
+  "action_cost": 79.8000000000006,
   "policy": "tree",
-  "violations": 0,
-  "wall_s": 12.929380893707275
+  "violations": 1,
+  "wall_s": 13.382462978363037
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -1691,7 +1694,7 @@
   "action_cost": 0.4,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 13.042536973953247
+  "wall_s": 13.138237953186035
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -1701,25 +1704,25 @@
   "duration_h": 93.33828957825628,
   "recovered": true,
   "time_to_recover_d": 5.041666666666667,
-  "loss": 1166302.8240443876,
-  "loss_q_days": 13.498875278291523,
+  "loss": 1166090.7268667624,
+  "loss_q_days": 13.496420449846786,
   "min_rolling_q": 0.7860438262086358,
   "delay_expiries": 0,
-  "decisions": 234,
+  "decisions": 231,
   "cases_hit": 229,
   "decisions_by_type": {
    "vendor_channel_outage": 229,
-   "sla_risk": 5
+   "sla_risk": 2
   },
   "actions": {
-   "do_nothing": 220,
-   "substitute": 5,
-   "escalate": 9
+   "do_nothing": 212,
+   "substitute": 9,
+   "escalate": 10
   },
-  "action_cost": 3.6999999999999997,
+  "action_cost": 4.8,
   "policy": "tree",
-  "violations": 0,
-  "wall_s": 13.049561023712158
+  "violations": 1,
+  "wall_s": 13.50848388671875
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -1729,25 +1732,25 @@
   "duration_h": 99.5317667564922,
   "recovered": true,
   "time_to_recover_d": 6.666666666666667,
-  "loss": 1130645.7324639854,
-  "loss_q_days": 13.086177459073905,
+  "loss": 1130557.3762032036,
+  "loss_q_days": 13.085154817166709,
   "min_rolling_q": 0.8379073020535361,
   "delay_expiries": 0,
-  "decisions": 263,
+  "decisions": 262,
   "cases_hit": 258,
   "decisions_by_type": {
    "vendor_channel_outage": 261,
-   "sla_risk": 2
+   "sla_risk": 1
   },
   "actions": {
-   "do_nothing": 233,
+   "do_nothing": 230,
    "escalate": 28,
-   "substitute": 2
+   "substitute": 4
   },
-  "action_cost": 8.799999999999997,
+  "action_cost": 9.2,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 13.892197847366333
+  "wall_s": 12.978281021118164
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -1757,25 +1760,24 @@
   "duration_h": 73.03895102680448,
   "recovered": true,
   "time_to_recover_d": 3.9583333333333335,
-  "loss": 1133391.9516353852,
-  "loss_q_days": 13.117962403187327,
+  "loss": 1133392.601650671,
+  "loss_q_days": 13.117969926512396,
   "min_rolling_q": 0.8392440022768789,
   "delay_expiries": 0,
-  "decisions": 133,
+  "decisions": 132,
   "cases_hit": 132,
   "decisions_by_type": {
-   "vendor_channel_outage": 132,
-   "sla_risk": 1
+   "vendor_channel_outage": 132
   },
   "actions": {
-   "escalate": 6,
-   "do_nothing": 126,
-   "substitute": 1
+   "escalate": 9,
+   "do_nothing": 120,
+   "substitute": 3
   },
-  "action_cost": 2.0,
+  "action_cost": 3.3000000000000003,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 13.42839503288269
+  "wall_s": 12.47133493423462
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -1784,26 +1786,26 @@
   "onset_weekday": 2,
   "duration_h": 110.16496281178125,
   "recovered": true,
-  "time_to_recover_d": 6.75,
-  "loss": 1146731.0896391703,
-  "loss_q_days": 13.272350574527435,
-  "min_rolling_q": 0.819596421503349,
+  "time_to_recover_d": 5.083333333333333,
+  "loss": 1147049.862302754,
+  "loss_q_days": 13.276040072948543,
+  "min_rolling_q": 0.8193143359370967,
   "delay_expiries": 0,
-  "decisions": 233,
+  "decisions": 231,
   "cases_hit": 228,
   "decisions_by_type": {
    "vendor_channel_outage": 228,
-   "sla_risk": 5
+   "sla_risk": 3
   },
   "actions": {
-   "do_nothing": 209,
-   "escalate": 19,
-   "substitute": 5
+   "do_nothing": 201,
+   "escalate": 22,
+   "substitute": 8
   },
-  "action_cost": 6.699999999999998,
+  "action_cost": 8.199999999999998,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 13.802733182907104
+  "wall_s": 13.540626049041748
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -1813,25 +1815,25 @@
   "duration_h": 90.57373533377782,
   "recovered": true,
   "time_to_recover_d": 3.9166666666666665,
-  "loss": 1142015.2971601882,
-  "loss_q_days": 13.217769643057734,
+  "loss": 1141966.389711023,
+  "loss_q_days": 13.217203584618323,
   "min_rolling_q": 0.8028076853374101,
   "delay_expiries": 0,
-  "decisions": 229,
+  "decisions": 227,
   "cases_hit": 222,
   "decisions_by_type": {
    "vendor_channel_outage": 225,
-   "sla_risk": 4
+   "sla_risk": 2
   },
   "actions": {
-   "do_nothing": 205,
-   "escalate": 20,
+   "do_nothing": 199,
+   "escalate": 24,
    "substitute": 4
   },
-  "action_cost": 6.799999999999998,
+  "action_cost": 7.9999999999999964,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 15.267837047576904
+  "wall_s": 13.092516899108887
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -1841,25 +1843,25 @@
   "duration_h": 90.68864233579586,
   "recovered": true,
   "time_to_recover_d": 6.041666666666667,
-  "loss": 1138366.6341327326,
-  "loss_q_days": 13.175539746906628,
+  "loss": 1138343.4532839134,
+  "loss_q_days": 13.175271450045294,
   "min_rolling_q": 0.8175015151708876,
   "delay_expiries": 0,
-  "decisions": 252,
+  "decisions": 248,
   "cases_hit": 245,
   "decisions_by_type": {
    "vendor_channel_outage": 247,
-   "sla_risk": 5
+   "sla_risk": 1
   },
   "actions": {
-   "do_nothing": 235,
+   "do_nothing": 224,
    "escalate": 12,
-   "substitute": 5
+   "substitute": 12
   },
-  "action_cost": 4.6000000000000005,
+  "action_cost": 6.0,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 14.431162118911743
+  "wall_s": 12.84050703048706
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -1869,8 +1871,8 @@
   "duration_h": 93.59480843783963,
   "recovered": true,
   "time_to_recover_d": 5.625,
-  "loss": 1080339.6822925662,
-  "loss_q_days": 12.503931508015812,
+  "loss": 1080240.0129852353,
+  "loss_q_days": 12.502777928069854,
   "min_rolling_q": 0.7990624313501596,
   "delay_expiries": 0,
   "decisions": 178,
@@ -1880,14 +1882,14 @@
    "sla_risk": 1
   },
   "actions": {
-   "do_nothing": 172,
-   "escalate": 5,
-   "substitute": 1
+   "do_nothing": 167,
+   "substitute": 6,
+   "escalate": 5
   },
-  "action_cost": 1.7,
+  "action_cost": 2.6999999999999997,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 16.1223361492157
+  "wall_s": 11.683039903640747
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -1897,25 +1899,25 @@
   "duration_h": 107.03356142170622,
   "recovered": true,
   "time_to_recover_d": 4.5,
-  "loss": 1171640.6354906706,
-  "loss_q_days": 13.560655503364243,
-  "min_rolling_q": 0.8051441301680616,
+  "loss": 1171640.6027482913,
+  "loss_q_days": 13.56065512440152,
+  "min_rolling_q": 0.8051471804622382,
   "delay_expiries": 0,
-  "decisions": 259,
+  "decisions": 256,
   "cases_hit": 253,
   "decisions_by_type": {
    "vendor_channel_outage": 255,
-   "sla_risk": 4
+   "sla_risk": 1
   },
   "actions": {
-   "do_nothing": 234,
-   "escalate": 21,
-   "substitute": 4
+   "do_nothing": 223,
+   "escalate": 23,
+   "substitute": 10
   },
-  "action_cost": 7.099999999999999,
+  "action_cost": 8.9,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 16.51698589324951
+  "wall_s": 11.630807876586914
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -1924,9 +1926,9 @@
   "onset_weekday": 0,
   "duration_h": 95.71830547333296,
   "recovered": true,
-  "time_to_recover_d": 4.041666666666667,
-  "loss": 1165400.589038378,
-  "loss_q_days": 13.488432743499747,
+  "time_to_recover_d": 4.291666666666667,
+  "loss": 1165311.1108633857,
+  "loss_q_days": 13.487397116474371,
   "min_rolling_q": 0.7943929652057844,
   "delay_expiries": 0,
   "decisions": 257,
@@ -1936,14 +1938,14 @@
    "sla_risk": 1
   },
   "actions": {
-   "do_nothing": 218,
-   "escalate": 38,
-   "substitute": 1
+   "do_nothing": 213,
+   "escalate": 41,
+   "substitute": 3
   },
-  "action_cost": 11.600000000000005,
+  "action_cost": 12.90000000000001,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 16.1142680644989
+  "wall_s": 12.557856798171997
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -1953,25 +1955,25 @@
   "duration_h": 96.23514317195333,
   "recovered": true,
   "time_to_recover_d": 5.833333333333333,
-  "loss": 1185395.4196530965,
-  "loss_q_days": 13.71985439413306,
+  "loss": 1185261.169181928,
+  "loss_q_days": 13.718300569235279,
   "min_rolling_q": 0.758436091674884,
   "delay_expiries": 0,
-  "decisions": 247,
+  "decisions": 246,
   "cases_hit": 242,
   "decisions_by_type": {
    "vendor_channel_outage": 245,
-   "sla_risk": 2
+   "sla_risk": 1
   },
   "actions": {
-   "do_nothing": 224,
-   "escalate": 21,
-   "substitute": 2
+   "do_nothing": 217,
+   "escalate": 22,
+   "substitute": 7
   },
-  "action_cost": 6.699999999999998,
+  "action_cost": 7.999999999999997,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 16.081872940063477
+  "wall_s": 11.851737976074219
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -1980,26 +1982,26 @@
   "onset_weekday": 0,
   "duration_h": 96.16222517346381,
   "recovered": true,
-  "time_to_recover_d": 5.708333333333333,
-  "loss": 1067165.0883547245,
-  "loss_q_days": 12.351447781883385,
-  "min_rolling_q": 0.8430752009850029,
+  "time_to_recover_d": 5.958333333333333,
+  "loss": 1067165.51208124,
+  "loss_q_days": 12.351452686125464,
+  "min_rolling_q": 0.8430751571341967,
   "delay_expiries": 0,
-  "decisions": 227,
+  "decisions": 226,
   "cases_hit": 223,
   "decisions_by_type": {
    "vendor_channel_outage": 224,
-   "sla_risk": 3
+   "sla_risk": 2
   },
   "actions": {
-   "do_nothing": 204,
+   "do_nothing": 203,
    "escalate": 20,
    "substitute": 3
   },
   "action_cost": 6.599999999999998,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 14.338974952697754
+  "wall_s": 11.10475206375122
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -2008,9 +2010,9 @@
   "onset_weekday": 4,
   "duration_h": 100.26380968518035,
   "recovered": true,
-  "time_to_recover_d": 6.166666666666667,
-  "loss": 1185686.8805569073,
-  "loss_q_days": 13.723227784223464,
+  "time_to_recover_d": 5.666666666666667,
+  "loss": 1185676.2250601563,
+  "loss_q_days": 13.723104456714772,
   "min_rolling_q": 0.7886269208742444,
   "delay_expiries": 0,
   "decisions": 225,
@@ -2020,14 +2022,14 @@
    "sla_risk": 3
   },
   "actions": {
-   "do_nothing": 207,
-   "escalate": 15,
-   "substitute": 3
+   "do_nothing": 199,
+   "escalate": 17,
+   "substitute": 9
   },
-  "action_cost": 5.1,
+  "action_cost": 6.8999999999999995,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 15.276078224182129
+  "wall_s": 11.442690134048462
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -2036,26 +2038,26 @@
   "onset_weekday": 3,
   "duration_h": 73.1846472837239,
   "recovered": true,
-  "time_to_recover_d": 3.0833333333333335,
-  "loss": 1118873.6843242482,
-  "loss_q_days": 12.949926901901021,
+  "time_to_recover_d": 4.458333333333333,
+  "loss": 1118836.8224402857,
+  "loss_q_days": 12.949500259725529,
   "min_rolling_q": 0.8208465364988982,
   "delay_expiries": 0,
   "decisions": 161,
   "cases_hit": 156,
   "decisions_by_type": {
-   "vendor_channel_outage": 159,
-   "sla_risk": 2
+   "vendor_channel_outage": 160,
+   "sla_risk": 1
   },
   "actions": {
-   "do_nothing": 145,
-   "escalate": 14,
-   "substitute": 2
+   "do_nothing": 136,
+   "escalate": 16,
+   "substitute": 9
   },
-  "action_cost": 4.599999999999999,
+  "action_cost": 6.6,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 16.67119073867798
+  "wall_s": 11.883426904678345
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -2065,25 +2067,25 @@
   "duration_h": 115.46062287357701,
   "recovered": true,
   "time_to_recover_d": 5.0,
-  "loss": 1155184.3729129813,
-  "loss_q_days": 13.370189501307655,
+  "loss": 1155072.592682081,
+  "loss_q_days": 13.368895748635197,
   "min_rolling_q": 0.7889839463574302,
   "delay_expiries": 0,
-  "decisions": 253,
+  "decisions": 254,
   "cases_hit": 252,
   "decisions_by_type": {
-   "vendor_channel_outage": 252,
+   "vendor_channel_outage": 253,
    "sla_risk": 1
   },
   "actions": {
-   "do_nothing": 223,
-   "escalate": 29,
-   "substitute": 1
+   "do_nothing": 218,
+   "escalate": 31,
+   "substitute": 5
   },
-  "action_cost": 8.899999999999999,
+  "action_cost": 10.300000000000002,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 14.718109130859375
+  "wall_s": 11.086607217788696
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -2092,9 +2094,9 @@
   "onset_weekday": 4,
   "duration_h": 108.48581641872799,
   "recovered": true,
-  "time_to_recover_d": 5.666666666666667,
-  "loss": 1136105.6966580118,
-  "loss_q_days": 13.149371489097359,
+  "time_to_recover_d": 4.75,
+  "loss": 1136165.2727417494,
+  "loss_q_days": 13.15006102710358,
   "min_rolling_q": 0.8359874168728098,
   "delay_expiries": 0,
   "decisions": 239,
@@ -2104,14 +2106,14 @@
    "sla_risk": 1
   },
   "actions": {
-   "do_nothing": 219,
+   "do_nothing": 211,
    "escalate": 19,
-   "substitute": 1
+   "substitute": 9
   },
-  "action_cost": 5.899999999999999,
+  "action_cost": 7.499999999999999,
   "policy": "tree",
-  "violations": 0,
-  "wall_s": 13.813652038574219
+  "violations": 1,
+  "wall_s": 10.75287914276123
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -2121,25 +2123,25 @@
   "duration_h": 106.99123320291939,
   "recovered": true,
   "time_to_recover_d": 5.75,
-  "loss": 1148321.2591236304,
-  "loss_q_days": 13.290755313930907,
-  "min_rolling_q": 0.797544055314447,
+  "loss": 1148321.8324548318,
+  "loss_q_days": 13.2907619497087,
+  "min_rolling_q": 0.7975440553144472,
   "delay_expiries": 0,
-  "decisions": 215,
+  "decisions": 214,
   "cases_hit": 212,
   "decisions_by_type": {
    "vendor_channel_outage": 213,
-   "sla_risk": 2
+   "sla_risk": 1
   },
   "actions": {
    "escalate": 15,
-   "do_nothing": 198,
-   "substitute": 2
+   "do_nothing": 192,
+   "substitute": 7
   },
-  "action_cost": 4.8999999999999995,
+  "action_cost": 5.8999999999999995,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 14.272119045257568
+  "wall_s": 10.618093729019165
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -2149,8 +2151,8 @@
   "duration_h": 102.86958382315099,
   "recovered": true,
   "time_to_recover_d": 6.625,
-  "loss": 1087365.249718394,
-  "loss_q_days": 12.585245945814744,
+  "loss": 1087365.2524580325,
+  "loss_q_days": 12.585245977523524,
   "min_rolling_q": 0.8383648543878329,
   "delay_expiries": 0,
   "decisions": 240,
@@ -2161,13 +2163,13 @@
   },
   "actions": {
    "do_nothing": 213,
-   "escalate": 25,
-   "substitute": 2
+   "escalate": 26,
+   "substitute": 1
   },
-  "action_cost": 7.899999999999998,
+  "action_cost": 7.999999999999997,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 14.921492099761963
+  "wall_s": 10.537347078323364
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -2176,26 +2178,26 @@
   "onset_weekday": 0,
   "duration_h": 81.29907416764456,
   "recovered": true,
-  "time_to_recover_d": 5.416666666666667,
-  "loss": 1102480.1537183467,
-  "loss_q_days": 12.760186964332716,
+  "time_to_recover_d": 4.875,
+  "loss": 1102495.1485217588,
+  "loss_q_days": 12.760360515298135,
   "min_rolling_q": 0.8456325999319321,
   "delay_expiries": 0,
-  "decisions": 234,
+  "decisions": 229,
   "cases_hit": 228,
   "decisions_by_type": {
    "vendor_channel_outage": 228,
-   "sla_risk": 6
+   "sla_risk": 1
   },
   "actions": {
-   "do_nothing": 217,
-   "escalate": 11,
-   "substitute": 6
+   "do_nothing": 207,
+   "escalate": 12,
+   "substitute": 10
   },
-  "action_cost": 4.499999999999999,
+  "action_cost": 5.6,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 13.745232105255127
+  "wall_s": 10.907442092895508
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -2205,25 +2207,24 @@
   "duration_h": 107.47890359773226,
   "recovered": true,
   "time_to_recover_d": 4.875,
-  "loss": 1135539.9978579122,
-  "loss_q_days": 13.14282404928139,
+  "loss": 1135359.7959366224,
+  "loss_q_days": 13.140738378896092,
   "min_rolling_q": 0.8369874647444692,
   "delay_expiries": 0,
-  "decisions": 246,
+  "decisions": 244,
   "cases_hit": 243,
   "decisions_by_type": {
-   "vendor_channel_outage": 244,
-   "sla_risk": 2
+   "vendor_channel_outage": 244
   },
   "actions": {
-   "do_nothing": 220,
-   "substitute": 2,
-   "escalate": 24
+   "do_nothing": 215,
+   "substitute": 4,
+   "escalate": 25
   },
-  "action_cost": 7.599999999999997,
+  "action_cost": 8.299999999999997,
   "policy": "tree",
-  "violations": 0,
-  "wall_s": 13.591681957244873
+  "violations": 1,
+  "wall_s": 10.978356122970581
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -2232,26 +2233,26 @@
   "onset_weekday": 5,
   "duration_h": 110.42198763711161,
   "recovered": true,
-  "time_to_recover_d": 6.5,
-  "loss": 1193899.9945102541,
-  "loss_q_days": 13.818286973498312,
+  "time_to_recover_d": 6.0,
+  "loss": 1193697.887558113,
+  "loss_q_days": 13.815947772663346,
   "min_rolling_q": 0.7851194736267132,
   "delay_expiries": 0,
-  "decisions": 225,
+  "decisions": 224,
   "cases_hit": 221,
   "decisions_by_type": {
    "vendor_channel_outage": 222,
-   "sla_risk": 3
+   "sla_risk": 2
   },
   "actions": {
-   "do_nothing": 197,
-   "substitute": 3,
-   "escalate": 25
+   "do_nothing": 191,
+   "substitute": 7,
+   "escalate": 26
   },
-  "action_cost": 8.099999999999998,
+  "action_cost": 9.2,
   "policy": "tree",
-  "violations": 0,
-  "wall_s": 12.730882167816162
+  "violations": 1,
+  "wall_s": 10.572579145431519
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -2261,25 +2262,25 @@
   "duration_h": 116.84245956829274,
   "recovered": true,
   "time_to_recover_d": 5.875,
-  "loss": 1161768.6728467287,
-  "loss_q_days": 13.446396676466767,
-  "min_rolling_q": 0.8175897470858648,
+  "loss": 1161400.2426084871,
+  "loss_q_days": 13.44213243759823,
+  "min_rolling_q": 0.8178830467354198,
   "delay_expiries": 0,
-  "decisions": 300,
+  "decisions": 297,
   "cases_hit": 290,
   "decisions_by_type": {
    "vendor_channel_outage": 294,
-   "sla_risk": 6
+   "sla_risk": 3
   },
   "actions": {
    "escalate": 31,
-   "do_nothing": 263,
-   "substitute": 6
+   "do_nothing": 256,
+   "substitute": 10
   },
-  "action_cost": 10.500000000000002,
+  "action_cost": 11.299999999999999,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 12.973859071731567
+  "wall_s": 10.821872234344482
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -2289,25 +2290,25 @@
   "duration_h": 115.62451432042323,
   "recovered": true,
   "time_to_recover_d": 5.958333333333333,
-  "loss": 1189362.349375,
-  "loss_q_days": 13.765767932581019,
+  "loss": 1189049.4463636202,
+  "loss_q_days": 13.762146369949308,
   "min_rolling_q": 0.8367823840850148,
   "delay_expiries": 0,
-  "decisions": 273,
+  "decisions": 274,
   "cases_hit": 268,
   "decisions_by_type": {
-   "vendor_channel_outage": 270,
+   "vendor_channel_outage": 271,
    "sla_risk": 3
   },
   "actions": {
-   "do_nothing": 241,
-   "escalate": 29,
-   "substitute": 3
+   "do_nothing": 235,
+   "escalate": 31,
+   "substitute": 8
   },
-  "action_cost": 9.299999999999997,
+  "action_cost": 10.900000000000002,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.928970098495483
+  "wall_s": 11.544077157974243
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -2317,25 +2318,25 @@
   "duration_h": 102.5923244494189,
   "recovered": true,
   "time_to_recover_d": 6.583333333333333,
-  "loss": 1172004.9723849979,
-  "loss_q_days": 13.564872365567105,
+  "loss": 1172004.8298734939,
+  "loss_q_days": 13.564870716128402,
   "min_rolling_q": 0.7846179440962049,
   "delay_expiries": 0,
-  "decisions": 190,
+  "decisions": 189,
   "cases_hit": 186,
   "decisions_by_type": {
    "vendor_channel_outage": 187,
-   "sla_risk": 3
+   "sla_risk": 2
   },
   "actions": {
-   "do_nothing": 168,
-   "escalate": 19,
-   "substitute": 3
+   "do_nothing": 160,
+   "escalate": 21,
+   "substitute": 8
   },
-  "action_cost": 6.299999999999999,
+  "action_cost": 7.899999999999999,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 12.379297018051147
+  "wall_s": 11.41233205795288
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -2344,26 +2345,25 @@
   "onset_weekday": 0,
   "duration_h": 75.34516903531234,
   "recovered": true,
-  "time_to_recover_d": 3.1666666666666665,
-  "loss": 1134853.67564286,
-  "loss_q_days": 13.134880505125693,
-  "min_rolling_q": 0.8368413175273132,
+  "time_to_recover_d": 5.375,
+  "loss": 1134942.7893907188,
+  "loss_q_days": 13.135911914244431,
+  "min_rolling_q": 0.8368411414332658,
   "delay_expiries": 0,
-  "decisions": 206,
+  "decisions": 205,
   "cases_hit": 205,
   "decisions_by_type": {
-   "vendor_channel_outage": 205,
-   "sla_risk": 1
+   "vendor_channel_outage": 205
   },
   "actions": {
-   "do_nothing": 181,
+   "do_nothing": 179,
    "escalate": 24,
-   "substitute": 1
+   "substitute": 2
   },
-  "action_cost": 7.399999999999997,
+  "action_cost": 7.599999999999997,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 13.134101152420044
+  "wall_s": 10.989949941635132
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -2373,25 +2373,25 @@
   "duration_h": 110.09317788122618,
   "recovered": true,
   "time_to_recover_d": 5.291666666666667,
-  "loss": 1138821.301768775,
-  "loss_q_days": 13.180802103805267,
+  "loss": 1138821.3010572465,
+  "loss_q_days": 13.180802095569982,
   "min_rolling_q": 0.8350663370099639,
   "delay_expiries": 0,
-  "decisions": 262,
+  "decisions": 259,
   "cases_hit": 258,
   "decisions_by_type": {
    "vendor_channel_outage": 258,
-   "sla_risk": 4
+   "sla_risk": 1
   },
   "actions": {
-   "do_nothing": 244,
+   "do_nothing": 239,
    "escalate": 14,
-   "substitute": 4
+   "substitute": 6
   },
-  "action_cost": 4.999999999999999,
+  "action_cost": 5.399999999999999,
   "policy": "tree",
-  "violations": 0,
-  "wall_s": 13.61185598373413
+  "violations": 1,
+  "wall_s": 10.743820905685425
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -2401,25 +2401,25 @@
   "duration_h": 116.86683938835029,
   "recovered": true,
   "time_to_recover_d": 4.875,
-  "loss": 1176590.9977867324,
-  "loss_q_days": 13.617951363272365,
+  "loss": 1176270.218073564,
+  "loss_q_days": 13.614238635110695,
   "min_rolling_q": 0.7928325190569987,
   "delay_expiries": 0,
-  "decisions": 285,
+  "decisions": 284,
   "cases_hit": 280,
   "decisions_by_type": {
    "vendor_channel_outage": 282,
-   "sla_risk": 3
+   "sla_risk": 2
   },
   "actions": {
-   "do_nothing": 241,
+   "do_nothing": 234,
    "escalate": 41,
-   "substitute": 3
+   "substitute": 9
   },
-  "action_cost": 12.90000000000001,
+  "action_cost": 14.100000000000014,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 13.194576740264893
+  "wall_s": 12.344910144805908
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -2445,7 +2445,7 @@
   "action_cost": 3.2999999999999994,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 13.847500085830688
+  "wall_s": 11.358705043792725
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -2454,26 +2454,25 @@
   "onset_weekday": 3,
   "duration_h": 72.49834574924257,
   "recovered": true,
-  "time_to_recover_d": 3.0416666666666665,
-  "loss": 1143341.8089475145,
-  "loss_q_days": 13.233122788744382,
+  "time_to_recover_d": 4.416666666666667,
+  "loss": 1143442.0111588046,
+  "loss_q_days": 13.234282536560238,
   "min_rolling_q": 0.8273110878756788,
   "delay_expiries": 0,
-  "decisions": 140,
+  "decisions": 139,
   "cases_hit": 138,
   "decisions_by_type": {
-   "vendor_channel_outage": 139,
-   "sla_risk": 1
+   "vendor_channel_outage": 139
   },
   "actions": {
-   "do_nothing": 130,
+   "do_nothing": 125,
    "escalate": 9,
-   "substitute": 1
+   "substitute": 5
   },
-  "action_cost": 2.8999999999999995,
+  "action_cost": 3.7,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 14.446486949920654
+  "wall_s": 12.532572746276855
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -2482,26 +2481,26 @@
   "onset_weekday": 1,
   "duration_h": 82.42714663838755,
   "recovered": true,
-  "time_to_recover_d": 4.25,
-  "loss": 1133671.866352335,
-  "loss_q_days": 13.12120215685573,
+  "time_to_recover_d": 3.7083333333333335,
+  "loss": 1133671.87829414,
+  "loss_q_days": 13.121202295071067,
   "min_rolling_q": 0.8287288869563835,
   "delay_expiries": 0,
-  "decisions": 205,
+  "decisions": 204,
   "cases_hit": 203,
   "decisions_by_type": {
    "vendor_channel_outage": 203,
-   "sla_risk": 2
+   "sla_risk": 1
   },
   "actions": {
-   "do_nothing": 187,
-   "escalate": 16,
-   "substitute": 2
+   "do_nothing": 185,
+   "escalate": 18,
+   "substitute": 1
   },
-  "action_cost": 5.199999999999998,
+  "action_cost": 5.599999999999998,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 14.04988169670105
+  "wall_s": 12.096641063690186
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -2510,26 +2509,25 @@
   "onset_weekday": 3,
   "duration_h": 76.4673404582159,
   "recovered": true,
-  "time_to_recover_d": 3.2083333333333335,
-  "loss": 1157882.738632217,
-  "loss_q_days": 13.40142058602103,
+  "time_to_recover_d": 4.333333333333333,
+  "loss": 1157813.4312858102,
+  "loss_q_days": 13.40061841765984,
   "min_rolling_q": 0.8136145312780474,
   "delay_expiries": 0,
-  "decisions": 187,
+  "decisions": 186,
   "cases_hit": 184,
   "decisions_by_type": {
-   "vendor_channel_outage": 186,
-   "sla_risk": 1
+   "vendor_channel_outage": 186
   },
   "actions": {
-   "do_nothing": 169,
-   "escalate": 17,
-   "substitute": 1
+   "do_nothing": 164,
+   "escalate": 18,
+   "substitute": 4
   },
-  "action_cost": 5.299999999999999,
+  "action_cost": 6.199999999999998,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 13.739649772644043
+  "wall_s": 13.452005863189697
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -2538,26 +2536,26 @@
   "onset_weekday": 2,
   "duration_h": 100.9736219780235,
   "recovered": true,
-  "time_to_recover_d": 7.0,
-  "loss": 1266863.9463805198,
-  "loss_q_days": 14.662777157181942,
+  "time_to_recover_d": 5.0,
+  "loss": 1266722.5013169437,
+  "loss_q_days": 14.661140061538699,
   "min_rolling_q": 0.7848023129202337,
   "delay_expiries": 0,
-  "decisions": 193,
+  "decisions": 192,
   "cases_hit": 191,
   "decisions_by_type": {
    "vendor_channel_outage": 191,
-   "sla_risk": 2
+   "sla_risk": 1
   },
   "actions": {
-   "do_nothing": 173,
-   "escalate": 18,
-   "substitute": 2
+   "do_nothing": 165,
+   "escalate": 21,
+   "substitute": 6
   },
-  "action_cost": 5.799999999999999,
+  "action_cost": 7.499999999999997,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 14.656403064727783
+  "wall_s": 13.883568286895752
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -2567,9 +2565,9 @@
   "duration_h": 110.42494364547558,
   "recovered": true,
   "time_to_recover_d": 6.958333333333333,
-  "loss": 1163886.8688785166,
-  "loss_q_days": 13.47091283424209,
-  "min_rolling_q": 0.8042507874747297,
+  "loss": 1163693.8604564588,
+  "loss_q_days": 13.468678940468273,
+  "min_rolling_q": 0.8042511177090598,
   "delay_expiries": 0,
   "decisions": 292,
   "cases_hit": 289,
@@ -2578,14 +2576,14 @@
    "sla_risk": 2
   },
   "actions": {
-   "do_nothing": 261,
-   "escalate": 29,
-   "substitute": 2
+   "do_nothing": 257,
+   "escalate": 31,
+   "substitute": 4
   },
-  "action_cost": 9.099999999999998,
+  "action_cost": 10.1,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 15.170943021774292
+  "wall_s": 13.668165683746338
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -2595,25 +2593,25 @@
   "duration_h": 86.20281653559526,
   "recovered": true,
   "time_to_recover_d": 4.75,
-  "loss": 1150670.2851500106,
-  "loss_q_days": 13.31794311516216,
+  "loss": 1150670.2661824804,
+  "loss_q_days": 13.31794289563056,
   "min_rolling_q": 0.786503243443549,
   "delay_expiries": 0,
-  "decisions": 183,
+  "decisions": 181,
   "cases_hit": 180,
   "decisions_by_type": {
    "vendor_channel_outage": 180,
-   "sla_risk": 3
+   "sla_risk": 1
   },
   "actions": {
-   "do_nothing": 167,
-   "substitute": 3,
+   "do_nothing": 161,
+   "substitute": 7,
    "escalate": 13
   },
-  "action_cost": 4.499999999999999,
+  "action_cost": 5.299999999999999,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 13.110757112503052
+  "wall_s": 12.643106937408447
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -2623,25 +2621,24 @@
   "duration_h": 112.70484275276745,
   "recovered": true,
   "time_to_recover_d": 4.708333333333333,
-  "loss": 1171398.0139776438,
-  "loss_q_days": 13.557847384000507,
-  "min_rolling_q": 0.7995027717000476,
+  "loss": 1171175.5986336092,
+  "loss_q_days": 13.55527313233344,
+  "min_rolling_q": 0.7996056150482531,
   "delay_expiries": 0,
   "decisions": 246,
   "cases_hit": 244,
   "decisions_by_type": {
-   "vendor_channel_outage": 245,
-   "sla_risk": 1
+   "vendor_channel_outage": 246
   },
   "actions": {
-   "do_nothing": 228,
-   "escalate": 17,
-   "substitute": 1
+   "do_nothing": 221,
+   "escalate": 19,
+   "substitute": 6
   },
-  "action_cost": 5.299999999999999,
+  "action_cost": 6.8999999999999995,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 13.936378955841064
+  "wall_s": 11.867585897445679
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -2650,9 +2647,9 @@
   "onset_weekday": 5,
   "duration_h": 80.23104080579205,
   "recovered": true,
-  "time_to_recover_d": 4.291666666666667,
-  "loss": 1110193.4965282653,
-  "loss_q_days": 12.84946176537344,
+  "time_to_recover_d": 4.458333333333333,
+  "loss": 1110189.7756150977,
+  "loss_q_days": 12.849418699248817,
   "min_rolling_q": 0.8384297529285306,
   "delay_expiries": 0,
   "decisions": 119,
@@ -2662,14 +2659,14 @@
    "sla_risk": 2
   },
   "actions": {
-   "do_nothing": 113,
-   "substitute": 2,
+   "do_nothing": 105,
+   "substitute": 10,
    "escalate": 4
   },
-  "action_cost": 1.6,
+  "action_cost": 3.1999999999999993,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.733092069625854
+  "wall_s": 11.399144172668457
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -2678,26 +2675,25 @@
   "onset_weekday": 3,
   "duration_h": 87.13242482632369,
   "recovered": true,
-  "time_to_recover_d": 4.791666666666667,
-  "loss": 1068810.2685708469,
-  "loss_q_days": 12.370489219569986,
+  "time_to_recover_d": 4.833333333333333,
+  "loss": 1068810.8244322177,
+  "loss_q_days": 12.370495653150668,
   "min_rolling_q": 0.8128490509454445,
   "delay_expiries": 0,
-  "decisions": 176,
+  "decisions": 173,
   "cases_hit": 172,
   "decisions_by_type": {
-   "vendor_channel_outage": 173,
-   "sla_risk": 3
+   "vendor_channel_outage": 173
   },
   "actions": {
-   "do_nothing": 166,
+   "do_nothing": 156,
    "escalate": 7,
-   "substitute": 3
+   "substitute": 10
   },
-  "action_cost": 2.7000000000000006,
+  "action_cost": 4.100000000000001,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.73936414718628
+  "wall_s": 11.791774988174438
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -2706,26 +2702,25 @@
   "onset_weekday": 5,
   "duration_h": 91.99088982755704,
   "recovered": true,
-  "time_to_recover_d": 5.416666666666667,
-  "loss": 1192355.9920970805,
-  "loss_q_days": 13.80041657519769,
-  "min_rolling_q": 0.802259891585392,
+  "time_to_recover_d": 5.75,
+  "loss": 1192145.6221125498,
+  "loss_q_days": 13.797981737413771,
+  "min_rolling_q": 0.8022598925201787,
   "delay_expiries": 0,
-  "decisions": 154,
+  "decisions": 153,
   "cases_hit": 153,
   "decisions_by_type": {
-   "vendor_channel_outage": 153,
-   "sla_risk": 1
+   "vendor_channel_outage": 153
   },
   "actions": {
-   "do_nothing": 139,
-   "escalate": 14,
-   "substitute": 1
+   "do_nothing": 132,
+   "substitute": 7,
+   "escalate": 14
   },
-  "action_cost": 4.399999999999999,
+  "action_cost": 5.599999999999999,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 12.189295053482056
+  "wall_s": 11.040408849716187
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -2735,25 +2730,25 @@
   "duration_h": 106.61232784820135,
   "recovered": true,
   "time_to_recover_d": 6.5,
-  "loss": 1133747.8958272047,
-  "loss_q_days": 13.122082127629684,
+  "loss": 1133644.0360205409,
+  "loss_q_days": 13.120880046534038,
   "min_rolling_q": 0.7967342676552869,
   "delay_expiries": 0,
-  "decisions": 215,
+  "decisions": 213,
   "cases_hit": 209,
   "decisions_by_type": {
    "vendor_channel_outage": 211,
-   "sla_risk": 4
+   "sla_risk": 2
   },
   "actions": {
-   "escalate": 22,
-   "do_nothing": 189,
-   "substitute": 4
+   "escalate": 25,
+   "do_nothing": 180,
+   "substitute": 8
   },
-  "action_cost": 7.399999999999999,
+  "action_cost": 9.100000000000001,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 10.520797967910767
+  "wall_s": 11.271211624145508
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -2763,25 +2758,25 @@
   "duration_h": 115.568754497267,
   "recovered": true,
   "time_to_recover_d": 4.833333333333333,
-  "loss": 1102815.1165279897,
-  "loss_q_days": 12.764063848703586,
+  "loss": 1102726.1083151952,
+  "loss_q_days": 12.7630336610555,
   "min_rolling_q": 0.8416250275916473,
   "delay_expiries": 0,
-  "decisions": 240,
+  "decisions": 239,
   "cases_hit": 238,
   "decisions_by_type": {
    "vendor_channel_outage": 238,
-   "sla_risk": 2
+   "sla_risk": 1
   },
   "actions": {
-   "do_nothing": 219,
+   "do_nothing": 215,
    "escalate": 19,
-   "substitute": 2
+   "substitute": 5
   },
-  "action_cost": 6.099999999999998,
+  "action_cost": 6.6999999999999975,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 12.954931259155273
+  "wall_s": 12.125062942504883
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -2791,25 +2786,24 @@
   "duration_h": 115.28037256667733,
   "recovered": true,
   "time_to_recover_d": 4.833333333333333,
-  "loss": 1205552.9199132714,
-  "loss_q_days": 13.953158795292493,
+  "loss": 1205454.1868838335,
+  "loss_q_days": 13.952016051896221,
   "min_rolling_q": 0.7980413435927626,
   "delay_expiries": 0,
-  "decisions": 228,
+  "decisions": 225,
   "cases_hit": 225,
   "decisions_by_type": {
-   "vendor_channel_outage": 225,
-   "sla_risk": 3
+   "vendor_channel_outage": 225
   },
   "actions": {
-   "do_nothing": 209,
-   "escalate": 16,
-   "substitute": 3
+   "do_nothing": 203,
+   "escalate": 17,
+   "substitute": 5
   },
-  "action_cost": 5.399999999999999,
+  "action_cost": 6.099999999999999,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 12.073803186416626
+  "wall_s": 11.573914051055908
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -2819,25 +2813,25 @@
   "duration_h": 113.11219589820337,
   "recovered": true,
   "time_to_recover_d": 6.458333333333333,
-  "loss": 1166209.9681414885,
-  "loss_q_days": 13.497800557193154,
+  "loss": 1166209.5508855747,
+  "loss_q_days": 13.497795727842298,
   "min_rolling_q": 0.8328511476802485,
   "delay_expiries": 0,
-  "decisions": 204,
+  "decisions": 201,
   "cases_hit": 199,
   "decisions_by_type": {
    "vendor_channel_outage": 199,
-   "sla_risk": 5
+   "sla_risk": 2
   },
   "actions": {
-   "do_nothing": 193,
-   "substitute": 5,
+   "substitute": 7,
+   "do_nothing": 188,
    "escalate": 6
   },
-  "action_cost": 2.8,
+  "action_cost": 3.1999999999999997,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.518873929977417
+  "wall_s": 11.248192071914673
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -2847,25 +2841,25 @@
   "duration_h": 80.92886016604339,
   "recovered": true,
   "time_to_recover_d": 5.208333333333333,
-  "loss": 1123306.7550727073,
-  "loss_q_days": 13.001235591119297,
+  "loss": 1123307.1198666645,
+  "loss_q_days": 13.00123981327158,
   "min_rolling_q": 0.8328639151323268,
   "delay_expiries": 0,
-  "decisions": 153,
+  "decisions": 150,
   "cases_hit": 147,
   "decisions_by_type": {
    "vendor_channel_outage": 148,
-   "sla_risk": 5
+   "sla_risk": 2
   },
   "actions": {
    "escalate": 9,
-   "do_nothing": 139,
-   "substitute": 5
+   "do_nothing": 129,
+   "substitute": 12
   },
-  "action_cost": 3.699999999999999,
+  "action_cost": 5.1,
   "policy": "tree",
-  "violations": 0,
-  "wall_s": 11.74807620048523
+  "violations": 1,
+  "wall_s": 12.044358968734741
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -2875,25 +2869,24 @@
   "duration_h": 101.54944719084857,
   "recovered": true,
   "time_to_recover_d": 4.25,
-  "loss": 1134143.2363451982,
-  "loss_q_days": 13.126657828069424,
+  "loss": 1134089.060989447,
+  "loss_q_days": 13.12603079848897,
   "min_rolling_q": 0.8403856280519142,
   "delay_expiries": 0,
-  "decisions": 205,
+  "decisions": 204,
   "cases_hit": 203,
   "decisions_by_type": {
-   "vendor_channel_outage": 204,
-   "sla_risk": 1
+   "vendor_channel_outage": 204
   },
   "actions": {
-   "do_nothing": 188,
-   "escalate": 16,
-   "substitute": 1
+   "do_nothing": 183,
+   "escalate": 17,
+   "substitute": 4
   },
-  "action_cost": 4.999999999999999,
+  "action_cost": 5.899999999999999,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.218545198440552
+  "wall_s": 11.113126039505005
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -2903,25 +2896,25 @@
   "duration_h": 102.35321066024642,
   "recovered": true,
   "time_to_recover_d": 4.625,
-  "loss": 1205201.7406130673,
-  "loss_q_days": 13.94909422005865,
-  "min_rolling_q": 0.8282501547703672,
+  "loss": 1205203.2378890463,
+  "loss_q_days": 13.94911154964174,
+  "min_rolling_q": 0.8282501547703673,
   "delay_expiries": 0,
-  "decisions": 196,
+  "decisions": 195,
   "cases_hit": 191,
   "decisions_by_type": {
    "vendor_channel_outage": 191,
-   "sla_risk": 5
+   "sla_risk": 4
   },
   "actions": {
-   "do_nothing": 183,
-   "substitute": 5,
+   "do_nothing": 179,
+   "substitute": 8,
    "escalate": 8
   },
-  "action_cost": 3.3999999999999995,
+  "action_cost": 3.9999999999999987,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.158212900161743
+  "wall_s": 11.88669490814209
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -2930,26 +2923,26 @@
   "onset_weekday": 2,
   "duration_h": 105.5265922540204,
   "recovered": true,
-  "time_to_recover_d": 5.208333333333333,
-  "loss": 1107260.7062158394,
-  "loss_q_days": 12.815517433053696,
+  "time_to_recover_d": 4.833333333333333,
+  "loss": 1107350.231205613,
+  "loss_q_days": 12.816553601916816,
   "min_rolling_q": 0.8463292975187465,
   "delay_expiries": 0,
-  "decisions": 225,
+  "decisions": 223,
   "cases_hit": 222,
   "decisions_by_type": {
    "vendor_channel_outage": 222,
-   "sla_risk": 3
+   "sla_risk": 1
   },
   "actions": {
-   "do_nothing": 193,
-   "escalate": 29,
-   "substitute": 3
+   "do_nothing": 187,
+   "escalate": 30,
+   "substitute": 6
   },
-  "action_cost": 9.299999999999999,
+  "action_cost": 10.2,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 12.033237934112549
+  "wall_s": 13.358958005905151
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -2959,8 +2952,8 @@
   "duration_h": 98.92891352175383,
   "recovered": true,
   "time_to_recover_d": 4.125,
-  "loss": 1103801.1092855416,
-  "loss_q_days": 12.77547580191599,
+  "loss": 1103822.1012804816,
+  "loss_q_days": 12.775718764820388,
   "min_rolling_q": 0.8388777433835931,
   "delay_expiries": 0,
   "decisions": 189,
@@ -2969,13 +2962,14 @@
    "vendor_channel_outage": 189
   },
   "actions": {
-   "do_nothing": 181,
-   "escalate": 8
+   "do_nothing": 178,
+   "escalate": 9,
+   "substitute": 2
   },
-  "action_cost": 2.4,
+  "action_cost": 3.0999999999999996,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 10.881950855255127
+  "wall_s": 12.335565090179443
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -2985,8 +2979,8 @@
   "duration_h": 115.67528721807508,
   "recovered": true,
   "time_to_recover_d": 4.833333333333333,
-  "loss": 1156884.6489748124,
-  "loss_q_days": 13.389868622393662,
+  "loss": 1156787.6017132914,
+  "loss_q_days": 13.388745390200132,
   "min_rolling_q": 0.8337916319513801,
   "delay_expiries": 0,
   "decisions": 267,
@@ -2995,13 +2989,14 @@
    "vendor_channel_outage": 267
   },
   "actions": {
-   "do_nothing": 247,
-   "escalate": 20
+   "do_nothing": 242,
+   "escalate": 21,
+   "substitute": 4
   },
-  "action_cost": 5.999999999999998,
+  "action_cost": 7.099999999999998,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.070288896560669
+  "wall_s": 12.978497982025146
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -3010,26 +3005,25 @@
   "onset_weekday": 3,
   "duration_h": 77.19040048599729,
   "recovered": true,
-  "time_to_recover_d": 3.375,
-  "loss": 1120034.0197356415,
-  "loss_q_days": 12.963356709903259,
+  "time_to_recover_d": 4.625,
+  "loss": 1120034.454047493,
+  "loss_q_days": 12.963361736660797,
   "min_rolling_q": 0.8341865102302405,
   "delay_expiries": 0,
-  "decisions": 113,
+  "decisions": 112,
   "cases_hit": 112,
   "decisions_by_type": {
-   "vendor_channel_outage": 112,
-   "sla_risk": 1
+   "vendor_channel_outage": 112
   },
   "actions": {
-   "escalate": 4,
-   "do_nothing": 108,
-   "substitute": 1
+   "escalate": 6,
+   "do_nothing": 103,
+   "substitute": 3
   },
-  "action_cost": 1.4,
+  "action_cost": 2.4000000000000004,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 10.833287954330444
+  "wall_s": 12.193274974822998
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -3038,26 +3032,26 @@
   "onset_weekday": 4,
   "duration_h": 101.61338394806094,
   "recovered": true,
-  "time_to_recover_d": 6.375,
-  "loss": 1228448.7039642758,
-  "loss_q_days": 14.218156295882821,
+  "time_to_recover_d": 4.708333333333333,
+  "loss": 1228482.4036876673,
+  "loss_q_days": 14.218546338977632,
   "min_rolling_q": 0.7510003080630995,
   "delay_expiries": 0,
-  "decisions": 218,
+  "decisions": 215,
   "cases_hit": 214,
   "decisions_by_type": {
    "vendor_channel_outage": 214,
-   "sla_risk": 4
+   "sla_risk": 1
   },
   "actions": {
-   "do_nothing": 196,
-   "escalate": 18,
-   "substitute": 4
+   "do_nothing": 190,
+   "escalate": 19,
+   "substitute": 6
   },
-  "action_cost": 6.199999999999998,
+  "action_cost": 6.899999999999999,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.159843921661377
+  "wall_s": 13.358081102371216
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -3067,25 +3061,24 @@
   "duration_h": 80.33240007570083,
   "recovered": true,
   "time_to_recover_d": 4.666666666666667,
-  "loss": 1188365.4707205507,
-  "loss_q_days": 13.754229985191559,
+  "loss": 1188365.2631756857,
+  "loss_q_days": 13.754227583051918,
   "min_rolling_q": 0.8265311972497461,
   "delay_expiries": 0,
-  "decisions": 154,
+  "decisions": 152,
   "cases_hit": 152,
   "decisions_by_type": {
-   "vendor_channel_outage": 152,
-   "sla_risk": 2
+   "vendor_channel_outage": 152
   },
   "actions": {
    "escalate": 6,
-   "do_nothing": 146,
-   "substitute": 2
+   "do_nothing": 139,
+   "substitute": 7
   },
-  "action_cost": 2.2,
+  "action_cost": 3.1999999999999997,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.256207942962646
+  "wall_s": 13.32913875579834
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -3095,25 +3088,24 @@
   "duration_h": 75.64842777628202,
   "recovered": true,
   "time_to_recover_d": 3.2916666666666665,
-  "loss": 1188234.1471281976,
-  "loss_q_days": 13.752710036205992,
-  "min_rolling_q": 0.7995949344123312,
+  "loss": 1187694.3245580762,
+  "loss_q_days": 13.74646208979255,
+  "min_rolling_q": 0.7997298703403736,
   "delay_expiries": 0,
   "decisions": 191,
   "cases_hit": 189,
   "decisions_by_type": {
-   "vendor_channel_outage": 190,
-   "sla_risk": 1
+   "vendor_channel_outage": 191
   },
   "actions": {
-   "do_nothing": 168,
-   "escalate": 22,
-   "substitute": 1
+   "do_nothing": 162,
+   "escalate": 24,
+   "substitute": 5
   },
-  "action_cost": 6.799999999999997,
+  "action_cost": 8.199999999999998,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 10.946513175964355
+  "wall_s": 12.242312908172607
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -3122,9 +3114,9 @@
   "onset_weekday": 5,
   "duration_h": 100.25142392588891,
   "recovered": true,
-  "time_to_recover_d": 5.833333333333333,
-  "loss": 1089717.919405145,
-  "loss_q_days": 12.612475919041032,
+  "time_to_recover_d": 4.375,
+  "loss": 1089718.1887154852,
+  "loss_q_days": 12.612479036058856,
   "min_rolling_q": 0.789686505058411,
   "delay_expiries": 0,
   "decisions": 220,
@@ -3134,14 +3126,14 @@
    "sla_risk": 1
   },
   "actions": {
-   "do_nothing": 203,
-   "escalate": 16,
-   "substitute": 1
+   "do_nothing": 200,
+   "substitute": 4,
+   "escalate": 16
   },
-  "action_cost": 4.999999999999999,
+  "action_cost": 5.599999999999999,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.206997156143188
+  "wall_s": 13.03131914138794
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -3150,26 +3142,25 @@
   "onset_weekday": 3,
   "duration_h": 84.4325454697404,
   "recovered": true,
-  "time_to_recover_d": 5.625,
-  "loss": 1138503.8623055024,
-  "loss_q_days": 13.177128035943316,
-  "min_rolling_q": 0.838494979167249,
+  "time_to_recover_d": 4.875,
+  "loss": 1138407.4131079977,
+  "loss_q_days": 13.176011725787012,
+  "min_rolling_q": 0.8386487848977142,
   "delay_expiries": 0,
-  "decisions": 190,
+  "decisions": 188,
   "cases_hit": 187,
   "decisions_by_type": {
-   "vendor_channel_outage": 188,
-   "sla_risk": 2
+   "vendor_channel_outage": 188
   },
   "actions": {
-   "escalate": 15,
-   "do_nothing": 173,
-   "substitute": 2
+   "escalate": 16,
+   "do_nothing": 162,
+   "substitute": 10
   },
-  "action_cost": 4.8999999999999995,
+  "action_cost": 6.8,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.248114109039307
+  "wall_s": 12.28176498413086
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -3179,25 +3170,24 @@
   "duration_h": 92.66769959486292,
   "recovered": true,
   "time_to_recover_d": 4.541666666666667,
-  "loss": 1186145.6221619437,
-  "loss_q_days": 13.728537293541015,
+  "loss": 1186235.0433693905,
+  "loss_q_days": 13.729572261219797,
   "min_rolling_q": 0.7873449663496312,
   "delay_expiries": 0,
-  "decisions": 198,
+  "decisions": 196,
   "cases_hit": 195,
   "decisions_by_type": {
-   "vendor_channel_outage": 196,
-   "sla_risk": 2
+   "vendor_channel_outage": 196
   },
   "actions": {
-   "do_nothing": 182,
-   "escalate": 14,
-   "substitute": 2
+   "do_nothing": 175,
+   "escalate": 16,
+   "substitute": 5
   },
-  "action_cost": 4.6,
+  "action_cost": 5.799999999999999,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.391541004180908
+  "wall_s": 12.534535884857178
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -3206,10 +3196,10 @@
   "onset_weekday": 3,
   "duration_h": 76.4648412161911,
   "recovered": true,
-  "time_to_recover_d": 3.2083333333333335,
-  "loss": 1108468.198095059,
-  "loss_q_days": 12.829493033507628,
-  "min_rolling_q": 0.8244202678576297,
+  "time_to_recover_d": 4.416666666666667,
+  "loss": 1108468.2135998565,
+  "loss_q_days": 12.829493212961301,
+  "min_rolling_q": 0.8244202678576299,
   "delay_expiries": 0,
   "decisions": 125,
   "cases_hit": 124,
@@ -3217,13 +3207,14 @@
    "vendor_channel_outage": 125
   },
   "actions": {
-   "do_nothing": 108,
-   "escalate": 17
+   "do_nothing": 103,
+   "escalate": 19,
+   "substitute": 3
   },
-  "action_cost": 5.099999999999999,
+  "action_cost": 6.299999999999999,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.521939039230347
+  "wall_s": 12.07950472831726
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -3232,10 +3223,10 @@
   "onset_weekday": 3,
   "duration_h": 101.46162171977186,
   "recovered": true,
-  "time_to_recover_d": 5.125,
-  "loss": 1106336.8328725693,
-  "loss_q_days": 12.804824454543626,
-  "min_rolling_q": 0.8358453547562097,
+  "time_to_recover_d": 5.166666666666667,
+  "loss": 1106430.7175993344,
+  "loss_q_days": 12.805911083325629,
+  "min_rolling_q": 0.8358452895011407,
   "delay_expiries": 0,
   "decisions": 224,
   "cases_hit": 222,
@@ -3244,14 +3235,14 @@
    "sla_risk": 2
   },
   "actions": {
-   "do_nothing": 206,
-   "escalate": 16,
-   "substitute": 2
+   "do_nothing": 200,
+   "escalate": 18,
+   "substitute": 6
   },
-  "action_cost": 5.199999999999999,
+  "action_cost": 6.6,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.056382179260254
+  "wall_s": 11.284858226776123
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -3261,25 +3252,25 @@
   "duration_h": 101.56179974373428,
   "recovered": true,
   "time_to_recover_d": 5.5,
-  "loss": 1181804.6252873442,
-  "loss_q_days": 13.678294274159077,
-  "min_rolling_q": 0.7948947691746459,
+  "loss": 1181802.492501265,
+  "loss_q_days": 13.678269589135011,
+  "min_rolling_q": 0.794895553365833,
   "delay_expiries": 0,
-  "decisions": 255,
+  "decisions": 256,
   "cases_hit": 250,
   "decisions_by_type": {
-   "vendor_channel_outage": 252,
-   "sla_risk": 3
+   "vendor_channel_outage": 255,
+   "sla_risk": 1
   },
   "actions": {
-   "do_nothing": 232,
-   "escalate": 20,
-   "substitute": 3
+   "do_nothing": 224,
+   "escalate": 21,
+   "substitute": 11
   },
-  "action_cost": 6.599999999999998,
+  "action_cost": 8.5,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 12.255664110183716
+  "wall_s": 11.313050746917725
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -3289,25 +3280,25 @@
   "duration_h": 106.1892049558841,
   "recovered": true,
   "time_to_recover_d": 5.333333333333333,
-  "loss": 1166824.280053995,
-  "loss_q_days": 13.504910648773091,
+  "loss": 1166823.4572840815,
+  "loss_q_days": 13.504901125973165,
   "min_rolling_q": 0.838966012606406,
   "delay_expiries": 0,
-  "decisions": 214,
+  "decisions": 213,
   "cases_hit": 211,
   "decisions_by_type": {
    "vendor_channel_outage": 211,
-   "sla_risk": 3
+   "sla_risk": 2
   },
   "actions": {
-   "do_nothing": 198,
-   "escalate": 13,
-   "substitute": 3
+   "do_nothing": 193,
+   "escalate": 14,
+   "substitute": 6
   },
-  "action_cost": 4.5,
+  "action_cost": 5.3999999999999995,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 12.39175295829773
+  "wall_s": 11.86876893043518
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -3317,25 +3308,24 @@
   "duration_h": 73.20513145796953,
   "recovered": true,
   "time_to_recover_d": 3.4583333333333335,
-  "loss": 1087621.9817664346,
-  "loss_q_days": 12.588217381555957,
+  "loss": 1087621.9867588761,
+  "loss_q_days": 12.588217439338845,
   "min_rolling_q": 0.8417127867256476,
   "delay_expiries": 0,
-  "decisions": 134,
+  "decisions": 133,
   "cases_hit": 133,
   "decisions_by_type": {
-   "vendor_channel_outage": 133,
-   "sla_risk": 1
+   "vendor_channel_outage": 133
   },
   "actions": {
-   "do_nothing": 119,
+   "do_nothing": 116,
    "escalate": 14,
-   "substitute": 1
+   "substitute": 3
   },
-  "action_cost": 4.399999999999999,
+  "action_cost": 4.799999999999999,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 12.010632753372192
+  "wall_s": 11.229536771774292
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -3345,25 +3335,25 @@
   "duration_h": 84.1546511402591,
   "recovered": true,
   "time_to_recover_d": 5.666666666666667,
-  "loss": 1134895.9599570155,
-  "loss_q_days": 13.1353699069099,
-  "min_rolling_q": 0.8194989342738729,
+  "loss": 1134803.8001720475,
+  "loss_q_days": 13.134303242732031,
+  "min_rolling_q": 0.819498934273873,
   "delay_expiries": 0,
-  "decisions": 157,
+  "decisions": 154,
   "cases_hit": 151,
   "decisions_by_type": {
    "vendor_channel_outage": 152,
-   "sla_risk": 5
+   "sla_risk": 2
   },
   "actions": {
-   "do_nothing": 136,
+   "do_nothing": 127,
    "escalate": 16,
-   "substitute": 5
+   "substitute": 11
   },
-  "action_cost": 5.799999999999998,
+  "action_cost": 6.999999999999999,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.769996881484985
+  "wall_s": 12.489865064620972
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -3372,26 +3362,26 @@
   "onset_weekday": 5,
   "duration_h": 117.72239286056727,
   "recovered": true,
-  "time_to_recover_d": 6.458333333333333,
-  "loss": 1138896.1129000434,
-  "loss_q_days": 13.181667973380131,
+  "time_to_recover_d": 5.791666666666667,
+  "loss": 1138776.0728422385,
+  "loss_q_days": 13.18027862085924,
   "min_rolling_q": 0.792746070076117,
   "delay_expiries": 0,
-  "decisions": 217,
+  "decisions": 214,
   "cases_hit": 210,
   "decisions_by_type": {
    "vendor_channel_outage": 213,
-   "sla_risk": 4
+   "sla_risk": 1
   },
   "actions": {
-   "do_nothing": 201,
-   "substitute": 4,
-   "escalate": 12
+   "do_nothing": 192,
+   "substitute": 9,
+   "escalate": 13
   },
-  "action_cost": 4.3999999999999995,
+  "action_cost": 5.699999999999999,
   "policy": "tree",
-  "violations": 0,
-  "wall_s": 12.039525032043457
+  "violations": 1,
+  "wall_s": 11.944092035293579
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -3400,26 +3390,26 @@
   "onset_weekday": 0,
   "duration_h": 80.3401263649381,
   "recovered": true,
-  "time_to_recover_d": 3.7916666666666665,
-  "loss": 1148376.2906505556,
-  "loss_q_days": 13.29139225289995,
+  "time_to_recover_d": 5.291666666666667,
+  "loss": 1147967.4607532567,
+  "loss_q_days": 13.286660425384916,
   "min_rolling_q": 0.8020965184236415,
   "delay_expiries": 0,
-  "decisions": 219,
+  "decisions": 215,
   "cases_hit": 214,
   "decisions_by_type": {
    "vendor_channel_outage": 214,
-   "sla_risk": 5
+   "sla_risk": 1
   },
   "actions": {
-   "do_nothing": 198,
-   "substitute": 5,
+   "substitute": 15,
+   "do_nothing": 184,
    "escalate": 16
   },
-  "action_cost": 5.799999999999999,
+  "action_cost": 7.799999999999998,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.799878120422363
+  "wall_s": 11.834980726242065
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -3429,25 +3419,24 @@
   "duration_h": 118.82308016253502,
   "recovered": true,
   "time_to_recover_d": 4.958333333333333,
-  "loss": 1146802.2901763383,
-  "loss_q_days": 13.27317465481873,
+  "loss": 1146787.4810020516,
+  "loss_q_days": 13.27300325233856,
   "min_rolling_q": 0.8307436418095321,
   "delay_expiries": 0,
-  "decisions": 332,
+  "decisions": 329,
   "cases_hit": 326,
   "decisions_by_type": {
-   "vendor_channel_outage": 329,
-   "sla_risk": 3
+   "vendor_channel_outage": 329
   },
   "actions": {
-   "escalate": 31,
-   "do_nothing": 298,
-   "substitute": 3
+   "escalate": 33,
+   "do_nothing": 291,
+   "substitute": 5
   },
-  "action_cost": 9.900000000000002,
+  "action_cost": 10.900000000000004,
   "policy": "tree",
-  "violations": 0,
-  "wall_s": 11.789263010025024
+  "violations": 1,
+  "wall_s": 14.45286512374878
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -3456,26 +3445,26 @@
   "onset_weekday": 4,
   "duration_h": 74.12463232337589,
   "recovered": true,
-  "time_to_recover_d": 4.166666666666667,
-  "loss": 1195143.5673796576,
-  "loss_q_days": 13.832680178005297,
-  "min_rolling_q": 0.8352496289357313,
+  "time_to_recover_d": 4.708333333333333,
+  "loss": 1195068.6146821773,
+  "loss_q_days": 13.831812669932608,
+  "min_rolling_q": 0.8354034150799183,
   "delay_expiries": 0,
-  "decisions": 122,
+  "decisions": 119,
   "cases_hit": 117,
   "decisions_by_type": {
-   "vendor_channel_outage": 119,
-   "sla_risk": 3
+   "vendor_channel_outage": 118,
+   "sla_risk": 1
   },
   "actions": {
-   "do_nothing": 113,
-   "escalate": 6,
-   "substitute": 3
+   "do_nothing": 101,
+   "escalate": 7,
+   "substitute": 11
   },
-  "action_cost": 2.3999999999999995,
+  "action_cost": 4.300000000000001,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 10.988224983215332
+  "wall_s": 13.445318937301636
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -3501,7 +3490,7 @@
   "action_cost": 2.999999999999999,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 10.541850090026855
+  "wall_s": 12.707931280136108
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -3511,8 +3500,8 @@
   "duration_h": 99.5317667564922,
   "recovered": true,
   "time_to_recover_d": 4.166666666666667,
-  "loss": 1134471.4716835234,
-  "loss_q_days": 13.130456848188928,
+  "loss": 1134500.0853954286,
+  "loss_q_days": 13.130788025410054,
   "min_rolling_q": 0.8375637077405904,
   "delay_expiries": 0,
   "decisions": 57,
@@ -3521,13 +3510,14 @@
    "invoice_mismatch": 57
   },
   "actions": {
-   "do_nothing": 48,
-   "reassign": 9
+   "do_nothing": 44,
+   "reassign": 9,
+   "retry": 4
   },
-  "action_cost": 1.3499999999999999,
+  "action_cost": 1.5499999999999998,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 10.531424045562744
+  "wall_s": 12.085231065750122
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -3547,13 +3537,14 @@
    "invoice_mismatch": 28
   },
   "actions": {
-   "do_nothing": 23,
-   "reassign": 5
+   "do_nothing": 22,
+   "reassign": 5,
+   "retry": 1
   },
-  "action_cost": 0.75,
+  "action_cost": 0.8,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 10.441836833953857
+  "wall_s": 12.876263856887817
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -3563,9 +3554,9 @@
   "duration_h": 110.16496281178125,
   "recovered": true,
   "time_to_recover_d": 4.625,
-  "loss": 1149135.51759573,
-  "loss_q_days": 13.30017960180243,
-  "min_rolling_q": 0.8199339400669062,
+  "loss": 1149114.55940756,
+  "loss_q_days": 13.299937030180091,
+  "min_rolling_q": 0.820074589852326,
   "delay_expiries": 0,
   "decisions": 45,
   "cases_hit": 45,
@@ -3574,12 +3565,13 @@
   },
   "actions": {
    "do_nothing": 24,
-   "reassign": 21
+   "reassign": 19,
+   "retry": 2
   },
-  "action_cost": 3.149999999999999,
+  "action_cost": 2.949999999999999,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.202824115753174
+  "wall_s": 12.8782479763031
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -3600,12 +3592,13 @@
   },
   "actions": {
    "reassign": 12,
-   "do_nothing": 43
+   "do_nothing": 41,
+   "retry": 2
   },
-  "action_cost": 1.7999999999999996,
+  "action_cost": 1.8999999999999997,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.185984134674072
+  "wall_s": 11.65681004524231
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -3615,8 +3608,8 @@
   "duration_h": 90.68864233579586,
   "recovered": true,
   "time_to_recover_d": 3.7916666666666665,
-  "loss": 1138263.5870468759,
-  "loss_q_days": 13.174347072301805,
+  "loss": 1138245.8531668328,
+  "loss_q_days": 13.174141819060566,
   "min_rolling_q": 0.8174685558476315,
   "delay_expiries": 0,
   "decisions": 54,
@@ -3625,14 +3618,14 @@
    "invoice_mismatch": 54
   },
   "actions": {
-   "do_nothing": 38,
-   "reassign": 15,
-   "escalate": 1
+   "do_nothing": 36,
+   "reassign": 16,
+   "retry": 2
   },
-  "action_cost": 2.5499999999999994,
+  "action_cost": 2.4999999999999996,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.971149682998657
+  "wall_s": 12.880061864852905
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -3658,7 +3651,7 @@
   "action_cost": 1.05,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 12.44225788116455
+  "wall_s": 12.710429906845093
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -3668,9 +3661,9 @@
   "duration_h": 107.03356142170622,
   "recovered": true,
   "time_to_recover_d": 4.5,
-  "loss": 1170785.0042136528,
-  "loss_q_days": 13.550752363583944,
-  "min_rolling_q": 0.8053514789164193,
+  "loss": 1170392.7679944865,
+  "loss_q_days": 13.546212592528779,
+  "min_rolling_q": 0.8054886027371873,
   "delay_expiries": 0,
   "decisions": 60,
   "cases_hit": 60,
@@ -3678,14 +3671,13 @@
    "invoice_mismatch": 60
   },
   "actions": {
-   "reassign": 21,
-   "do_nothing": 37,
-   "escalate": 2
+   "reassign": 23,
+   "do_nothing": 37
   },
-  "action_cost": 3.7499999999999987,
+  "action_cost": 3.449999999999999,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 12.222946166992188
+  "wall_s": 14.72437596321106
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -3711,7 +3703,7 @@
   "action_cost": 1.9499999999999995,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.919222116470337
+  "wall_s": 15.102510213851929
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -3721,8 +3713,8 @@
   "duration_h": 96.23514317195333,
   "recovered": true,
   "time_to_recover_d": 4.041666666666667,
-  "loss": 1187807.8003881976,
-  "loss_q_days": 13.747775467455991,
+  "loss": 1187872.0294264746,
+  "loss_q_days": 13.748518859102715,
   "min_rolling_q": 0.7584305920865521,
   "delay_expiries": 0,
   "decisions": 56,
@@ -3731,13 +3723,15 @@
    "invoice_mismatch": 56
   },
   "actions": {
-   "do_nothing": 37,
-   "reassign": 19
+   "do_nothing": 34,
+   "reassign": 18,
+   "escalate": 2,
+   "retry": 2
   },
-  "action_cost": 2.849999999999999,
+  "action_cost": 3.3999999999999986,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 13.279062032699585
+  "wall_s": 16.567303895950317
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -3747,8 +3741,8 @@
   "duration_h": 96.16222517346381,
   "recovered": true,
   "time_to_recover_d": 4.041666666666667,
-  "loss": 1067008.623176347,
-  "loss_q_days": 12.349636842318832,
+  "loss": 1067049.3316346067,
+  "loss_q_days": 12.35010800503017,
   "min_rolling_q": 0.8432777225587199,
   "delay_expiries": 0,
   "decisions": 44,
@@ -3757,13 +3751,14 @@
    "invoice_mismatch": 44
   },
   "actions": {
-   "reassign": 12,
-   "do_nothing": 32
+   "reassign": 10,
+   "do_nothing": 32,
+   "retry": 2
   },
-  "action_cost": 1.7999999999999996,
+  "action_cost": 1.5999999999999999,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.990668058395386
+  "wall_s": 17.99255084991455
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -3789,7 +3784,7 @@
   "action_cost": 1.6499999999999997,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 14.07006311416626
+  "wall_s": 16.198376893997192
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -3815,7 +3810,7 @@
   "action_cost": 1.2,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.563720941543579
+  "wall_s": 16.773120880126953
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -3825,8 +3820,8 @@
   "duration_h": 115.46062287357701,
   "recovered": true,
   "time_to_recover_d": 4.833333333333333,
-  "loss": 1158583.7176532503,
-  "loss_q_days": 13.40953376913484,
+  "loss": 1158684.3008238096,
+  "loss_q_days": 13.4106979262015,
   "min_rolling_q": 0.7882377040190168,
   "delay_expiries": 0,
   "decisions": 48,
@@ -3836,12 +3831,13 @@
   },
   "actions": {
    "do_nothing": 30,
-   "reassign": 18
+   "reassign": 17,
+   "retry": 1
   },
-  "action_cost": 2.6999999999999993,
+  "action_cost": 2.599999999999999,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.953257083892822
+  "wall_s": 15.880315780639648
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -3861,14 +3857,15 @@
    "invoice_mismatch": 53
   },
   "actions": {
-   "do_nothing": 37,
+   "do_nothing": 36,
    "reassign": 15,
+   "retry": 1,
    "escalate": 1
   },
-  "action_cost": 2.5499999999999994,
+  "action_cost": 2.5999999999999996,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.606776237487793
+  "wall_s": 14.627339839935303
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -3878,8 +3875,8 @@
   "duration_h": 106.99123320291939,
   "recovered": true,
   "time_to_recover_d": 4.458333333333333,
-  "loss": 1148736.170541351,
-  "loss_q_days": 13.295557529413784,
+  "loss": 1148749.787397376,
+  "loss_q_days": 13.295715131914074,
   "min_rolling_q": 0.7975441422773394,
   "delay_expiries": 0,
   "decisions": 43,
@@ -3888,13 +3885,14 @@
    "invoice_mismatch": 43
   },
   "actions": {
-   "reassign": 14,
-   "do_nothing": 29
+   "reassign": 15,
+   "do_nothing": 27,
+   "retry": 1
   },
-  "action_cost": 2.0999999999999996,
+  "action_cost": 2.2999999999999994,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 12.3328378200531
+  "wall_s": 14.810154914855957
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -3904,8 +3902,8 @@
   "duration_h": 102.86958382315099,
   "recovered": true,
   "time_to_recover_d": 4.291666666666667,
-  "loss": 1088014.0129622412,
-  "loss_q_days": 12.59275477965557,
+  "loss": 1088038.751450538,
+  "loss_q_days": 12.593041104751597,
   "min_rolling_q": 0.8380633821225769,
   "delay_expiries": 0,
   "decisions": 56,
@@ -3914,14 +3912,15 @@
    "invoice_mismatch": 56
   },
   "actions": {
-   "do_nothing": 48,
+   "do_nothing": 43,
+   "retry": 5,
    "reassign": 7,
    "escalate": 1
   },
-  "action_cost": 1.3499999999999999,
+  "action_cost": 1.6,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.302771091461182
+  "wall_s": 12.668256998062134
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -3931,8 +3930,8 @@
   "duration_h": 81.29907416764456,
   "recovered": true,
   "time_to_recover_d": 3.4166666666666665,
-  "loss": 1103890.3841022616,
-  "loss_q_days": 12.776509075257657,
+  "loss": 1103923.84494827,
+  "loss_q_days": 12.776896353567938,
   "min_rolling_q": 0.8452784440958154,
   "delay_expiries": 0,
   "decisions": 39,
@@ -3941,14 +3940,14 @@
    "invoice_mismatch": 39
   },
   "actions": {
-   "do_nothing": 24,
-   "escalate": 3,
-   "reassign": 12
+   "do_nothing": 22,
+   "reassign": 12,
+   "escalate": 5
   },
-  "action_cost": 2.699999999999999,
+  "action_cost": 3.2999999999999985,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 12.55746603012085
+  "wall_s": 13.895923852920532
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -3958,8 +3957,8 @@
   "duration_h": 107.47890359773226,
   "recovered": true,
   "time_to_recover_d": 4.5,
-  "loss": 1134625.1080441538,
-  "loss_q_days": 13.132235046807335,
+  "loss": 1134649.279407327,
+  "loss_q_days": 13.132514807955175,
   "min_rolling_q": 0.8369578021715508,
   "delay_expiries": 0,
   "decisions": 49,
@@ -3968,14 +3967,15 @@
    "invoice_mismatch": 49
   },
   "actions": {
-   "do_nothing": 37,
-   "reassign": 10,
+   "do_nothing": 35,
+   "reassign": 11,
+   "retry": 1,
    "escalate": 2
   },
-  "action_cost": 2.0999999999999996,
+  "action_cost": 2.3,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.864827156066895
+  "wall_s": 12.891602993011475
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -3985,9 +3985,9 @@
   "duration_h": 110.42198763711161,
   "recovered": true,
   "time_to_recover_d": 4.625,
-  "loss": 1195375.8540337316,
-  "loss_q_days": 13.835368680945967,
-  "min_rolling_q": 0.7851194723056586,
+  "loss": 1194366.303204694,
+  "loss_q_days": 13.823684064869145,
+  "min_rolling_q": 0.7852545704852869,
   "delay_expiries": 0,
   "decisions": 62,
   "cases_hit": 62,
@@ -3995,14 +3995,15 @@
    "invoice_mismatch": 62
   },
   "actions": {
-   "do_nothing": 43,
-   "reassign": 17,
+   "do_nothing": 41,
+   "reassign": 16,
+   "retry": 3,
    "escalate": 2
   },
-  "action_cost": 3.1499999999999995,
+  "action_cost": 3.149999999999999,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.167462825775146
+  "wall_s": 10.976378202438354
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -4012,9 +4013,9 @@
   "duration_h": 116.84245956829274,
   "recovered": true,
   "time_to_recover_d": 4.875,
-  "loss": 1162924.1346939022,
-  "loss_q_days": 13.45977007747572,
-  "min_rolling_q": 0.8183231498389137,
+  "loss": 1162878.7565594807,
+  "loss_q_days": 13.459244867586582,
+  "min_rolling_q": 0.8186169761098019,
   "delay_expiries": 0,
   "decisions": 71,
   "cases_hit": 71,
@@ -4022,13 +4023,14 @@
    "invoice_mismatch": 71
   },
   "actions": {
-   "do_nothing": 54,
-   "reassign": 17
+   "do_nothing": 52,
+   "reassign": 16,
+   "retry": 3
   },
-  "action_cost": 2.5499999999999994,
+  "action_cost": 2.549999999999999,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.127408027648926
+  "wall_s": 10.898383855819702
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -4038,8 +4040,8 @@
   "duration_h": 115.62451432042323,
   "recovered": true,
   "time_to_recover_d": 4.833333333333333,
-  "loss": 1189334.4695342078,
-  "loss_q_days": 13.765445249238516,
+  "loss": 1189385.8975320226,
+  "loss_q_days": 13.766040480694706,
   "min_rolling_q": 0.8368479331764728,
   "delay_expiries": 0,
   "decisions": 55,
@@ -4048,14 +4050,15 @@
    "invoice_mismatch": 55
   },
   "actions": {
-   "reassign": 18,
-   "do_nothing": 36,
-   "escalate": 1
+   "reassign": 16,
+   "do_nothing": 34,
+   "escalate": 1,
+   "retry": 4
   },
-  "action_cost": 2.999999999999999,
+  "action_cost": 2.8999999999999995,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.149367094039917
+  "wall_s": 10.70168399810791
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -4075,13 +4078,14 @@
    "invoice_mismatch": 48
   },
   "actions": {
-   "do_nothing": 32,
-   "reassign": 16
+   "do_nothing": 31,
+   "reassign": 16,
+   "retry": 1
   },
-  "action_cost": 2.3999999999999995,
+  "action_cost": 2.4499999999999993,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 10.837300062179565
+  "wall_s": 11.031480073928833
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -4091,8 +4095,8 @@
   "duration_h": 75.34516903531234,
   "recovered": true,
   "time_to_recover_d": 3.1666666666666665,
-  "loss": 1134341.3172543484,
-  "loss_q_days": 13.128950431184588,
+  "loss": 1134338.927494589,
+  "loss_q_days": 13.128922771928114,
   "min_rolling_q": 0.8368763499298825,
   "delay_expiries": 0,
   "decisions": 34,
@@ -4101,14 +4105,14 @@
    "invoice_mismatch": 34
   },
   "actions": {
-   "do_nothing": 28,
-   "reassign": 5,
+   "do_nothing": 27,
+   "reassign": 6,
    "escalate": 1
   },
-  "action_cost": 1.05,
+  "action_cost": 1.2,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.717007160186768
+  "wall_s": 10.951608896255493
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -4128,13 +4132,14 @@
    "invoice_mismatch": 52
   },
   "actions": {
-   "do_nothing": 43,
-   "reassign": 9
+   "do_nothing": 42,
+   "reassign": 9,
+   "retry": 1
   },
-  "action_cost": 1.3499999999999999,
+  "action_cost": 1.3999999999999997,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 10.628828763961792
+  "wall_s": 10.221747159957886
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -4144,8 +4149,8 @@
   "duration_h": 116.86683938835029,
   "recovered": true,
   "time_to_recover_d": 4.875,
-  "loss": 1177524.727486759,
-  "loss_q_days": 13.628758419985637,
+  "loss": 1177544.91851383,
+  "loss_q_days": 13.62899211242859,
   "min_rolling_q": 0.7928679769014136,
   "delay_expiries": 0,
   "decisions": 62,
@@ -4154,13 +4159,14 @@
    "invoice_mismatch": 62
   },
   "actions": {
-   "do_nothing": 48,
-   "reassign": 14
+   "do_nothing": 47,
+   "reassign": 14,
+   "escalate": 1
   },
-  "action_cost": 2.0999999999999996,
+  "action_cost": 2.3999999999999995,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.359379053115845
+  "wall_s": 10.40059494972229
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -4170,8 +4176,8 @@
   "duration_h": 74.71104128293815,
   "recovered": true,
   "time_to_recover_d": 3.125,
-  "loss": 1161332.4215612612,
-  "loss_q_days": 13.441347471773856,
+  "loss": 1161319.3552433546,
+  "loss_q_days": 13.44119624124253,
   "min_rolling_q": 0.8346180757268731,
   "delay_expiries": 0,
   "decisions": 31,
@@ -4180,14 +4186,15 @@
    "invoice_mismatch": 31
   },
   "actions": {
-   "reassign": 9,
+   "reassign": 8,
    "escalate": 2,
-   "do_nothing": 20
+   "do_nothing": 19,
+   "retry": 2
   },
-  "action_cost": 1.9499999999999995,
+  "action_cost": 1.8999999999999997,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.182118892669678
+  "wall_s": 10.204576969146729
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -4213,7 +4220,7 @@
   "action_cost": 1.4999999999999998,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 10.495316982269287
+  "wall_s": 10.311648845672607
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -4233,13 +4240,14 @@
    "invoice_mismatch": 36
   },
   "actions": {
-   "reassign": 7,
-   "do_nothing": 29
+   "reassign": 6,
+   "do_nothing": 29,
+   "retry": 1
   },
-  "action_cost": 1.05,
+  "action_cost": 0.9500000000000001,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 10.71064305305481
+  "wall_s": 10.47921109199524
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -4249,8 +4257,8 @@
   "duration_h": 76.4673404582159,
   "recovered": true,
   "time_to_recover_d": 3.2083333333333335,
-  "loss": 1159181.5576381348,
-  "loss_q_days": 13.416453213404338,
+  "loss": 1159189.2343883342,
+  "loss_q_days": 13.416542064679794,
   "min_rolling_q": 0.813712590904903,
   "delay_expiries": 0,
   "decisions": 43,
@@ -4259,13 +4267,14 @@
    "invoice_mismatch": 43
   },
   "actions": {
-   "do_nothing": 29,
-   "reassign": 14
+   "do_nothing": 26,
+   "reassign": 16,
+   "retry": 1
   },
-  "action_cost": 2.0999999999999996,
+  "action_cost": 2.4499999999999993,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.767981052398682
+  "wall_s": 10.377119064331055
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -4285,13 +4294,14 @@
    "invoice_mismatch": 47
   },
   "actions": {
-   "do_nothing": 31,
-   "reassign": 16
+   "do_nothing": 30,
+   "reassign": 16,
+   "retry": 1
   },
-  "action_cost": 2.3999999999999995,
+  "action_cost": 2.4499999999999993,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 10.71754503250122
+  "wall_s": 10.758311986923218
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -4311,13 +4321,14 @@
    "invoice_mismatch": 58
   },
   "actions": {
-   "do_nothing": 41,
-   "reassign": 17
+   "do_nothing": 40,
+   "reassign": 17,
+   "retry": 1
   },
-  "action_cost": 2.5499999999999994,
+  "action_cost": 2.599999999999999,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 13.515416145324707
+  "wall_s": 10.684431076049805
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -4337,13 +4348,14 @@
    "invoice_mismatch": 35
   },
   "actions": {
-   "reassign": 11,
-   "do_nothing": 24
+   "reassign": 10,
+   "do_nothing": 23,
+   "retry": 2
   },
-  "action_cost": 1.6499999999999997,
+  "action_cost": 1.5999999999999996,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 13.793222904205322
+  "wall_s": 10.355012893676758
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -4353,9 +4365,9 @@
   "duration_h": 112.70484275276745,
   "recovered": true,
   "time_to_recover_d": 4.708333333333333,
-  "loss": 1173409.4628214934,
-  "loss_q_days": 13.581128041915433,
-  "min_rolling_q": 0.7995027717000476,
+  "loss": 1173451.7112501233,
+  "loss_q_days": 13.58161702835791,
+  "min_rolling_q": 0.7996400132562325,
   "delay_expiries": 0,
   "decisions": 54,
   "cases_hit": 54,
@@ -4363,14 +4375,15 @@
    "invoice_mismatch": 54
   },
   "actions": {
-   "escalate": 6,
-   "do_nothing": 35,
-   "reassign": 13
+   "reassign": 14,
+   "do_nothing": 33,
+   "retry": 1,
+   "escalate": 6
   },
-  "action_cost": 3.7499999999999987,
+  "action_cost": 3.9499999999999984,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 12.8440260887146
+  "wall_s": 10.849108219146729
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -4380,8 +4393,8 @@
   "duration_h": 80.23104080579205,
   "recovered": true,
   "time_to_recover_d": 3.375,
-  "loss": 1111185.9189201442,
-  "loss_q_days": 12.860948135649817,
+  "loss": 1111206.6332952622,
+  "loss_q_days": 12.861187885361831,
   "min_rolling_q": 0.8383998554487124,
   "delay_expiries": 0,
   "decisions": 26,
@@ -4390,13 +4403,14 @@
    "invoice_mismatch": 26
   },
   "actions": {
-   "do_nothing": 18,
-   "reassign": 8
+   "do_nothing": 17,
+   "reassign": 8,
+   "retry": 1
   },
-  "action_cost": 1.2,
+  "action_cost": 1.25,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 14.269834041595459
+  "wall_s": 10.899123907089233
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -4406,8 +4420,8 @@
   "duration_h": 87.13242482632369,
   "recovered": true,
   "time_to_recover_d": 3.6666666666666665,
-  "loss": 1070257.6273793892,
-  "loss_q_days": 12.38724105763182,
+  "loss": 1070530.479558509,
+  "loss_q_days": 12.390399068964225,
   "min_rolling_q": 0.8127385041068281,
   "delay_expiries": 0,
   "decisions": 32,
@@ -4416,14 +4430,14 @@
    "invoice_mismatch": 32
   },
   "actions": {
-   "escalate": 1,
-   "do_nothing": 26,
-   "reassign": 5
+   "reassign": 6,
+   "do_nothing": 25,
+   "retry": 1
   },
-  "action_cost": 1.05,
+  "action_cost": 0.95,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 14.116322040557861
+  "wall_s": 10.929954767227173
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -4443,13 +4457,14 @@
    "invoice_mismatch": 45
   },
   "actions": {
-   "do_nothing": 32,
-   "reassign": 13
+   "do_nothing": 31,
+   "reassign": 13,
+   "retry": 1
   },
-  "action_cost": 1.9499999999999995,
+  "action_cost": 1.9999999999999996,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 12.511393070220947
+  "wall_s": 11.0799241065979
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -4459,8 +4474,8 @@
   "duration_h": 106.61232784820135,
   "recovered": true,
   "time_to_recover_d": 4.458333333333333,
-  "loss": 1134734.0652031845,
-  "loss_q_days": 13.133496125036858,
+  "loss": 1134723.5466007243,
+  "loss_q_days": 13.133374381952828,
   "min_rolling_q": 0.7966345561850736,
   "delay_expiries": 0,
   "decisions": 56,
@@ -4469,13 +4484,14 @@
    "invoice_mismatch": 56
   },
   "actions": {
-   "reassign": 20,
-   "do_nothing": 36
+   "reassign": 19,
+   "do_nothing": 35,
+   "retry": 2
   },
-  "action_cost": 2.999999999999999,
+  "action_cost": 2.949999999999999,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 13.60686731338501
+  "wall_s": 11.048779964447021
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -4485,8 +4501,8 @@
   "duration_h": 115.568754497267,
   "recovered": true,
   "time_to_recover_d": 4.833333333333333,
-  "loss": 1104728.1622049361,
-  "loss_q_days": 12.78620558107565,
+  "loss": 1104576.9486579613,
+  "loss_q_days": 12.78445542428196,
   "min_rolling_q": 0.8414704357457141,
   "delay_expiries": 0,
   "decisions": 47,
@@ -4495,14 +4511,15 @@
    "invoice_mismatch": 47
   },
   "actions": {
-   "reassign": 10,
-   "do_nothing": 36,
-   "escalate": 1
+   "reassign": 9,
+   "do_nothing": 35,
+   "escalate": 2,
+   "retry": 1
   },
-  "action_cost": 1.7999999999999996,
+  "action_cost": 1.9999999999999996,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 12.720616102218628
+  "wall_s": 11.285911083221436
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -4512,9 +4529,9 @@
   "duration_h": 115.28037256667733,
   "recovered": true,
   "time_to_recover_d": 4.833333333333333,
-  "loss": 1207479.171901377,
-  "loss_q_days": 13.975453378488158,
-  "min_rolling_q": 0.7975945753292594,
+  "loss": 1207339.2654850655,
+  "loss_q_days": 13.973834091262333,
+  "min_rolling_q": 0.7975945587782174,
   "delay_expiries": 0,
   "decisions": 50,
   "cases_hit": 50,
@@ -4522,14 +4539,14 @@
    "invoice_mismatch": 50
   },
   "actions": {
-   "do_nothing": 36,
-   "reassign": 13,
-   "escalate": 1
+   "do_nothing": 35,
+   "reassign": 11,
+   "escalate": 4
   },
-  "action_cost": 2.2499999999999996,
+  "action_cost": 2.8499999999999996,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 10.511001825332642
+  "wall_s": 10.53950309753418
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -4539,8 +4556,8 @@
   "duration_h": 113.11219589820337,
   "recovered": true,
   "time_to_recover_d": 4.75,
-  "loss": 1166117.89923892,
-  "loss_q_days": 13.496734944894909,
+  "loss": 1166174.704012097,
+  "loss_q_days": 13.49739240754742,
   "min_rolling_q": 0.8327002061705606,
   "delay_expiries": 0,
   "decisions": 49,
@@ -4549,13 +4566,14 @@
    "invoice_mismatch": 49
   },
   "actions": {
-   "do_nothing": 32,
-   "reassign": 17
+   "do_nothing": 31,
+   "reassign": 16,
+   "retry": 2
   },
-  "action_cost": 2.5499999999999994,
+  "action_cost": 2.4999999999999996,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 10.955442190170288
+  "wall_s": 10.10240387916565
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -4565,8 +4583,8 @@
   "duration_h": 80.92886016604339,
   "recovered": true,
   "time_to_recover_d": 3.375,
-  "loss": 1124054.392088699,
-  "loss_q_days": 13.009888797322905,
+  "loss": 1124076.0105518661,
+  "loss_q_days": 13.01013901101697,
   "min_rolling_q": 0.8326037798209632,
   "delay_expiries": 0,
   "decisions": 24,
@@ -4575,14 +4593,15 @@
    "invoice_mismatch": 24
   },
   "actions": {
-   "do_nothing": 16,
-   "reassign": 6,
-   "escalate": 2
+   "do_nothing": 14,
+   "reassign": 7,
+   "escalate": 2,
+   "retry": 1
   },
-  "action_cost": 1.4999999999999998,
+  "action_cost": 1.7,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.423181772232056
+  "wall_s": 10.063254833221436
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -4592,8 +4611,8 @@
   "duration_h": 101.54944719084857,
   "recovered": true,
   "time_to_recover_d": 4.25,
-  "loss": 1134713.894440059,
-  "loss_q_days": 13.133262667130314,
+  "loss": 1134814.5678580129,
+  "loss_q_days": 13.134427868727,
   "min_rolling_q": 0.8402253889194349,
   "delay_expiries": 0,
   "decisions": 42,
@@ -4602,14 +4621,15 @@
    "invoice_mismatch": 42
   },
   "actions": {
-   "reassign": 16,
-   "do_nothing": 24,
-   "escalate": 2
+   "reassign": 15,
+   "do_nothing": 23,
+   "retry": 1,
+   "escalate": 3
   },
-  "action_cost": 2.999999999999999,
+  "action_cost": 3.199999999999999,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 10.720943927764893
+  "wall_s": 10.312896013259888
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -4619,8 +4639,8 @@
   "duration_h": 102.35321066024642,
   "recovered": true,
   "time_to_recover_d": 4.291666666666667,
-  "loss": 1207129.3390386316,
-  "loss_q_days": 13.971404387021199,
+  "loss": 1207165.0727888674,
+  "loss_q_days": 13.971817972093373,
   "min_rolling_q": 0.8282501547703673,
   "delay_expiries": 0,
   "decisions": 46,
@@ -4629,13 +4649,14 @@
    "invoice_mismatch": 46
   },
   "actions": {
-   "do_nothing": 33,
-   "reassign": 13
+   "do_nothing": 31,
+   "reassign": 12,
+   "retry": 3
   },
   "action_cost": 1.9499999999999995,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 11.934623003005981
+  "wall_s": 10.128599166870117
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -4645,8 +4666,8 @@
   "duration_h": 105.5265922540204,
   "recovered": true,
   "time_to_recover_d": 4.416666666666667,
-  "loss": 1110759.6284974224,
-  "loss_q_days": 12.856014218720167,
+  "loss": 1110759.6278937934,
+  "loss_q_days": 12.85601421173372,
   "min_rolling_q": 0.8457113859055202,
   "delay_expiries": 0,
   "decisions": 45,
@@ -4655,13 +4676,14 @@
    "invoice_mismatch": 45
   },
   "actions": {
-   "do_nothing": 29,
-   "reassign": 16
+   "retry": 4,
+   "do_nothing": 26,
+   "reassign": 15
   },
-  "action_cost": 2.3999999999999995,
+  "action_cost": 2.4499999999999993,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 13.835395097732544
+  "wall_s": 10.591150999069214
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -4671,8 +4693,8 @@
   "duration_h": 98.92891352175383,
   "recovered": true,
   "time_to_recover_d": 4.125,
-  "loss": 1105723.6806678285,
-  "loss_q_days": 12.797727785507275,
+  "loss": 1105745.0976227352,
+  "loss_q_days": 12.797975666929805,
   "min_rolling_q": 0.8387275901720912,
   "delay_expiries": 0,
   "decisions": 48,
@@ -4681,13 +4703,14 @@
    "invoice_mismatch": 48
   },
   "actions": {
-   "do_nothing": 34,
-   "reassign": 14
+   "do_nothing": 31,
+   "reassign": 14,
+   "retry": 3
   },
-  "action_cost": 2.0999999999999996,
+  "action_cost": 2.249999999999999,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 13.37686014175415
+  "wall_s": 10.201437950134277
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -4707,14 +4730,15 @@
    "invoice_mismatch": 55
   },
   "actions": {
-   "do_nothing": 43,
+   "do_nothing": 42,
+   "retry": 1,
    "reassign": 11,
    "escalate": 1
   },
-  "action_cost": 1.9499999999999997,
+  "action_cost": 1.9999999999999998,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 15.311635971069336
+  "wall_s": 10.668847799301147
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -4724,8 +4748,8 @@
   "duration_h": 77.19040048599729,
   "recovered": true,
   "time_to_recover_d": 3.25,
-  "loss": 1120396.2843896835,
-  "loss_q_days": 12.967549587843559,
+  "loss": 1120420.3097136044,
+  "loss_q_days": 12.967827658722273,
   "min_rolling_q": 0.8343046024956757,
   "delay_expiries": 0,
   "decisions": 21,
@@ -4734,13 +4758,14 @@
    "invoice_mismatch": 21
   },
   "actions": {
-   "do_nothing": 19,
-   "reassign": 2
+   "do_nothing": 18,
+   "reassign": 2,
+   "retry": 1
   },
-  "action_cost": 0.3,
+  "action_cost": 0.35,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 14.266027212142944
+  "wall_s": 10.261847019195557
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -4760,13 +4785,14 @@
    "invoice_mismatch": 39
   },
   "actions": {
-   "do_nothing": 30,
-   "reassign": 9
+   "do_nothing": 29,
+   "reassign": 9,
+   "retry": 1
   },
-  "action_cost": 1.3499999999999999,
+  "action_cost": 1.4,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 14.029365062713623
+  "wall_s": 10.134463787078857
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -4792,7 +4818,7 @@
   "action_cost": 0.44999999999999996,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 16.68868398666382
+  "wall_s": 10.099749088287354
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -4802,8 +4828,8 @@
   "duration_h": 75.64842777628202,
   "recovered": true,
   "time_to_recover_d": 3.1666666666666665,
-  "loss": 1189424.4871160474,
-  "loss_q_days": 13.766487119398697,
+  "loss": 1189471.2960982746,
+  "loss_q_days": 13.767028890026326,
   "min_rolling_q": 0.7991903996997308,
   "delay_expiries": 0,
   "decisions": 45,
@@ -4812,14 +4838,14 @@
    "invoice_mismatch": 45
   },
   "actions": {
-   "escalate": 3,
+   "reassign": 11,
    "do_nothing": 33,
-   "reassign": 9
+   "escalate": 1
   },
-  "action_cost": 2.2499999999999996,
+  "action_cost": 1.9499999999999995,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 16.028966903686523
+  "wall_s": 10.154759168624878
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -4829,8 +4855,8 @@
   "duration_h": 100.25142392588891,
   "recovered": true,
   "time_to_recover_d": 4.208333333333333,
-  "loss": 1091249.3295999132,
-  "loss_q_days": 12.63020057407307,
+  "loss": 1091215.7320580466,
+  "loss_q_days": 12.6298117136348,
   "min_rolling_q": 0.7891875182990207,
   "delay_expiries": 0,
   "decisions": 42,
@@ -4839,14 +4865,15 @@
    "invoice_mismatch": 42
   },
   "actions": {
-   "do_nothing": 26,
-   "reassign": 12,
-   "escalate": 4
+   "do_nothing": 25,
+   "reassign": 10,
+   "escalate": 6,
+   "retry": 1
   },
-  "action_cost": 2.9999999999999996,
+  "action_cost": 3.349999999999999,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 17.99228310585022
+  "wall_s": 10.39577603340149
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -4872,7 +4899,7 @@
   "action_cost": 1.7999999999999996,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 18.3459210395813
+  "wall_s": 10.28378701210022
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -4882,8 +4909,8 @@
   "duration_h": 92.66769959486292,
   "recovered": true,
   "time_to_recover_d": 3.875,
-  "loss": 1186201.572424355,
-  "loss_q_days": 13.729184866022626,
+  "loss": 1186206.3520927266,
+  "loss_q_days": 13.72924018625841,
   "min_rolling_q": 0.7873458792576931,
   "delay_expiries": 0,
   "decisions": 44,
@@ -4892,14 +4919,14 @@
    "invoice_mismatch": 44
   },
   "actions": {
-   "reassign": 13,
-   "escalate": 1,
-   "do_nothing": 30
+   "reassign": 14,
+   "do_nothing": 29,
+   "retry": 1
   },
-  "action_cost": 2.2499999999999996,
+  "action_cost": 2.1499999999999995,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 18.839216232299805
+  "wall_s": 10.097585916519165
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -4909,8 +4936,8 @@
   "duration_h": 76.4648412161911,
   "recovered": true,
   "time_to_recover_d": 3.2083333333333335,
-  "loss": 1108463.8994265278,
-  "loss_q_days": 12.829443280399627,
+  "loss": 1108463.8999668742,
+  "loss_q_days": 12.829443286653635,
   "min_rolling_q": 0.8243891082724812,
   "delay_expiries": 0,
   "decisions": 22,
@@ -4920,12 +4947,13 @@
   },
   "actions": {
    "reassign": 7,
-   "do_nothing": 15
+   "do_nothing": 14,
+   "retry": 1
   },
-  "action_cost": 1.05,
+  "action_cost": 1.1,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 20.42799472808838
+  "wall_s": 10.053699731826782
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -4935,8 +4963,8 @@
   "duration_h": 101.46162171977186,
   "recovered": true,
   "time_to_recover_d": 4.25,
-  "loss": 1106505.8637575158,
-  "loss_q_days": 12.806780830526803,
+  "loss": 1106461.3894282386,
+  "loss_q_days": 12.806266081345354,
   "min_rolling_q": 0.8359223248383222,
   "delay_expiries": 0,
   "decisions": 43,
@@ -4945,13 +4973,15 @@
    "invoice_mismatch": 43
   },
   "actions": {
-   "do_nothing": 32,
-   "reassign": 11
+   "do_nothing": 31,
+   "reassign": 10,
+   "retry": 1,
+   "escalate": 1
   },
-  "action_cost": 1.6499999999999997,
+  "action_cost": 1.8499999999999999,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 19.6706120967865
+  "wall_s": 10.134998083114624
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -4961,9 +4991,9 @@
   "duration_h": 101.56179974373428,
   "recovered": true,
   "time_to_recover_d": 4.25,
-  "loss": 1181557.0384787286,
-  "loss_q_days": 13.675428686096396,
-  "min_rolling_q": 0.794826008514423,
+  "loss": 1182611.9929238008,
+  "loss_q_days": 13.687638806988435,
+  "min_rolling_q": 0.7946887619242209,
   "delay_expiries": 0,
   "decisions": 65,
   "cases_hit": 65,
@@ -4972,12 +5002,13 @@
   },
   "actions": {
    "reassign": 18,
-   "do_nothing": 47
+   "retry": 3,
+   "do_nothing": 44
   },
-  "action_cost": 2.6999999999999993,
+  "action_cost": 2.849999999999999,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 17.135188102722168
+  "wall_s": 10.168424844741821
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -4987,8 +5018,8 @@
   "duration_h": 106.1892049558841,
   "recovered": true,
   "time_to_recover_d": 4.458333333333333,
-  "loss": 1168077.375166445,
-  "loss_q_days": 13.519414064426448,
+  "loss": 1168101.1688477253,
+  "loss_q_days": 13.51968945425608,
   "min_rolling_q": 0.8388407448957487,
   "delay_expiries": 0,
   "decisions": 37,
@@ -4998,12 +5029,13 @@
   },
   "actions": {
    "reassign": 8,
-   "do_nothing": 29
+   "do_nothing": 28,
+   "retry": 1
   },
-  "action_cost": 1.2,
+  "action_cost": 1.25,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 17.164164304733276
+  "wall_s": 10.009144067764282
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -5013,8 +5045,8 @@
   "duration_h": 73.20513145796953,
   "recovered": true,
   "time_to_recover_d": 3.0833333333333335,
-  "loss": 1088651.6782098103,
-  "loss_q_days": 12.600135164465398,
+  "loss": 1088588.5840393251,
+  "loss_q_days": 12.59940490786256,
   "min_rolling_q": 0.8414382711445688,
   "delay_expiries": 0,
   "decisions": 30,
@@ -5023,14 +5055,15 @@
    "invoice_mismatch": 30
   },
   "actions": {
-   "do_nothing": 19,
-   "reassign": 10,
-   "escalate": 1
+   "do_nothing": 18,
+   "reassign": 9,
+   "retry": 1,
+   "escalate": 2
   },
-  "action_cost": 1.7999999999999996,
+  "action_cost": 1.9999999999999998,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 13.846000909805298
+  "wall_s": 10.371878147125244
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -5040,8 +5073,8 @@
   "duration_h": 84.1546511402591,
   "recovered": true,
   "time_to_recover_d": 3.5416666666666665,
-  "loss": 1139625.447881624,
-  "loss_q_days": 13.19010935048176,
+  "loss": 1139653.5769171175,
+  "loss_q_days": 13.190434918022193,
   "min_rolling_q": 0.8190667037355243,
   "delay_expiries": 0,
   "decisions": 32,
@@ -5050,13 +5083,14 @@
    "invoice_mismatch": 32
   },
   "actions": {
-   "do_nothing": 23,
-   "reassign": 9
+   "do_nothing": 22,
+   "reassign": 8,
+   "retry": 2
   },
-  "action_cost": 1.3499999999999999,
+  "action_cost": 1.3,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 14.302778244018555
+  "wall_s": 10.221739053726196
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -5066,8 +5100,8 @@
   "duration_h": 117.72239286056727,
   "recovered": true,
   "time_to_recover_d": 4.916666666666667,
-  "loss": 1140147.0717237752,
-  "loss_q_days": 13.196146663469621,
+  "loss": 1140252.5691409584,
+  "loss_q_days": 13.197367698390721,
   "min_rolling_q": 0.7926144623643508,
   "delay_expiries": 0,
   "decisions": 45,
@@ -5077,13 +5111,14 @@
   },
   "actions": {
    "reassign": 13,
-   "do_nothing": 29,
+   "do_nothing": 28,
+   "retry": 1,
    "escalate": 3
   },
-  "action_cost": 2.849999999999999,
+  "action_cost": 2.8999999999999995,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 13.047172784805298
+  "wall_s": 10.54039216041565
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -5103,14 +5138,15 @@
    "invoice_mismatch": 49
   },
   "actions": {
-   "do_nothing": 39,
+   "do_nothing": 37,
    "escalate": 2,
-   "reassign": 8
+   "reassign": 7,
+   "retry": 3
   },
-  "action_cost": 1.7999999999999996,
+  "action_cost": 1.7999999999999998,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 12.335901260375977
+  "wall_s": 10.531474351882935
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -5120,8 +5156,8 @@
   "duration_h": 118.82308016253502,
   "recovered": true,
   "time_to_recover_d": 4.958333333333333,
-  "loss": 1146596.9341370976,
-  "loss_q_days": 13.270797848809,
+  "loss": 1146478.6266653393,
+  "loss_q_days": 13.269428549367353,
   "min_rolling_q": 0.8305625802963887,
   "delay_expiries": 0,
   "decisions": 63,
@@ -5130,14 +5166,15 @@
    "invoice_mismatch": 63
   },
   "actions": {
-   "reassign": 11,
-   "do_nothing": 50,
-   "escalate": 2
+   "reassign": 10,
+   "do_nothing": 47,
+   "retry": 3,
+   "escalate": 3
   },
-  "action_cost": 2.2499999999999996,
+  "action_cost": 2.5499999999999994,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 12.44800090789795
+  "wall_s": 10.297443866729736
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -5147,8 +5184,8 @@
   "duration_h": 74.12463232337589,
   "recovered": true,
   "time_to_recover_d": 3.125,
-  "loss": 1195754.3310992748,
-  "loss_q_days": 13.839749202537902,
+  "loss": 1195783.793480574,
+  "loss_q_days": 13.840090202321457,
   "min_rolling_q": 0.8352781499631111,
   "delay_expiries": 0,
   "decisions": 20,
@@ -5157,13 +5194,14 @@
    "invoice_mismatch": 20
   },
   "actions": {
-   "do_nothing": 13,
-   "reassign": 7
+   "do_nothing": 10,
+   "reassign": 7,
+   "retry": 3
   },
-  "action_cost": 1.05,
+  "action_cost": 1.2000000000000002,
   "policy": "tree",
   "violations": 0,
-  "wall_s": 14.100568056106567
+  "wall_s": 9.983360052108765
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -5189,7 +5227,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 13.867326974868774
+  "wall_s": 9.368830919265747
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -5215,7 +5253,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 16.70052671432495
+  "wall_s": 10.167907953262329
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -5241,7 +5279,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 14.690384864807129
+  "wall_s": 10.109710931777954
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -5267,7 +5305,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 15.307090044021606
+  "wall_s": 10.423199892044067
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -5293,7 +5331,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 16.198951244354248
+  "wall_s": 10.860518217086792
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -5319,7 +5357,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 14.773542881011963
+  "wall_s": 10.232072114944458
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -5345,7 +5383,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 13.580738067626953
+  "wall_s": 10.307738780975342
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -5371,7 +5409,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 13.865648031234741
+  "wall_s": 10.285660743713379
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -5397,7 +5435,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 12.159744024276733
+  "wall_s": 10.364631175994873
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -5423,7 +5461,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 12.315571069717407
+  "wall_s": 9.868474960327148
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -5449,7 +5487,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 13.002503871917725
+  "wall_s": 10.149897813796997
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -5475,7 +5513,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 13.022848129272461
+  "wall_s": 10.709434270858765
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -5501,7 +5539,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 12.547046899795532
+  "wall_s": 11.068674087524414
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -5526,7 +5564,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 12.797620058059692
+  "wall_s": 10.976561069488525
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -5552,7 +5590,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 13.563629865646362
+  "wall_s": 10.41853404045105
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -5578,7 +5616,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 12.22830319404602
+  "wall_s": 11.13718295097351
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -5604,7 +5642,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 13.090736865997314
+  "wall_s": 10.629950046539307
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -5630,7 +5668,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 10.31300401687622
+  "wall_s": 10.959558963775635
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -5656,7 +5694,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 12.084321022033691
+  "wall_s": 9.722859859466553
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -5682,7 +5720,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 10.729880809783936
+  "wall_s": 10.745442152023315
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -5708,7 +5746,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 10.877588033676147
+  "wall_s": 10.360756874084473
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -5734,7 +5772,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 12.659499883651733
+  "wall_s": 11.066322326660156
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -5759,7 +5797,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 13.54619312286377
+  "wall_s": 9.996292114257812
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -5785,7 +5823,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 12.352184057235718
+  "wall_s": 10.79245114326477
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -5811,7 +5849,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 13.463680028915405
+  "wall_s": 10.512971878051758
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -5837,7 +5875,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 12.844561100006104
+  "wall_s": 10.846071004867554
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -5862,7 +5900,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 12.367050886154175
+  "wall_s": 10.47753095626831
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -5888,7 +5926,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 11.556904077529907
+  "wall_s": 10.062242984771729
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -5914,7 +5952,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 11.914814949035645
+  "wall_s": 9.857561111450195
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -5940,7 +5978,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 10.29040002822876
+  "wall_s": 11.138067960739136
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -5966,7 +6004,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 11.245966911315918
+  "wall_s": 13.33200192451477
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -5992,7 +6030,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 11.003391027450562
+  "wall_s": 13.001117944717407
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -6017,7 +6055,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 10.993953227996826
+  "wall_s": 14.211606979370117
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -6043,7 +6081,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 10.79780125617981
+  "wall_s": 12.931890964508057
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -6068,7 +6106,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 10.963239192962646
+  "wall_s": 14.003046751022339
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -6094,7 +6132,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 10.307429075241089
+  "wall_s": 13.84080195426941
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -6119,7 +6157,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 11.429239988327026
+  "wall_s": 13.069947957992554
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -6144,7 +6182,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 11.105699062347412
+  "wall_s": 12.956531047821045
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -6169,7 +6207,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 10.665956020355225
+  "wall_s": 12.877626895904541
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -6194,7 +6232,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 11.375630617141724
+  "wall_s": 11.81460690498352
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -6219,7 +6257,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 11.09627103805542
+  "wall_s": 10.692020893096924
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -6244,7 +6282,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 11.994326829910278
+  "wall_s": 11.0331552028656
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -6270,7 +6308,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 12.644843101501465
+  "wall_s": 11.146356105804443
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -6296,7 +6334,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 14.651411771774292
+  "wall_s": 11.24870491027832
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -6322,7 +6360,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 13.561937093734741
+  "wall_s": 10.885617971420288
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -6348,7 +6386,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 13.604660987854004
+  "wall_s": 10.936918020248413
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -6374,7 +6412,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 13.447669982910156
+  "wall_s": 11.000482082366943
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -6399,7 +6437,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 13.740362167358398
+  "wall_s": 11.220566034317017
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -6425,7 +6463,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 13.861934900283813
+  "wall_s": 11.427999258041382
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -6451,7 +6489,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 13.827828884124756
+  "wall_s": 10.839306116104126
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -6477,7 +6515,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 11.2114999294281
+  "wall_s": 10.586220026016235
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -6503,7 +6541,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 11.108027219772339
+  "wall_s": 11.589018106460571
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -6529,7 +6567,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 10.494583129882812
+  "wall_s": 11.249001026153564
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -6555,7 +6593,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 10.669831037521362
+  "wall_s": 10.009356021881104
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -6580,7 +6618,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 12.213982105255127
+  "wall_s": 10.461040258407593
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -6606,7 +6644,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 11.225771188735962
+  "wall_s": 10.833081722259521
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -6632,7 +6670,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 10.594942808151245
+  "wall_s": 10.434458255767822
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -6658,7 +6696,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 11.77210021018982
+  "wall_s": 10.881033182144165
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -6683,7 +6721,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 12.902190208435059
+  "wall_s": 10.378354787826538
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -6709,7 +6747,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 13.006349086761475
+  "wall_s": 10.190114974975586
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -6735,7 +6773,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 13.400694131851196
+  "wall_s": 10.914999961853027
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -6761,7 +6799,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 12.518141984939575
+  "wall_s": 10.960582971572876
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -6787,7 +6825,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 12.307753324508667
+  "wall_s": 11.180881977081299
  },
  {
   "scenario": "D1_payment_run_outage:2",
@@ -6813,7 +6851,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 12.293617248535156
+  "wall_s": 9.979546070098877
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -6839,7 +6877,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 13.056021690368652
+  "wall_s": 9.941719055175781
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -6865,7 +6903,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 13.581768989562988
+  "wall_s": 10.42281699180603
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -6891,7 +6929,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 12.275917768478394
+  "wall_s": 10.733694076538086
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -6917,7 +6955,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 14.439122915267944
+  "wall_s": 11.307427167892456
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -6943,7 +6981,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 14.418987035751343
+  "wall_s": 10.446197986602783
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -6969,7 +7007,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 13.170489072799683
+  "wall_s": 11.182188034057617
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -6995,7 +7033,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 15.840294122695923
+  "wall_s": 10.245655059814453
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -7021,7 +7059,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 13.977603912353516
+  "wall_s": 10.260486841201782
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -7047,7 +7085,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 14.999394655227661
+  "wall_s": 11.046954154968262
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -7073,7 +7111,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 14.34500002861023
+  "wall_s": 10.203833103179932
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -7099,7 +7137,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 15.763706922531128
+  "wall_s": 10.02306604385376
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -7125,7 +7163,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 14.54213809967041
+  "wall_s": 11.10781192779541
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -7151,7 +7189,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 14.898737907409668
+  "wall_s": 11.13097596168518
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -7177,7 +7215,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 16.182728052139282
+  "wall_s": 10.340220212936401
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -7203,7 +7241,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 14.780129194259644
+  "wall_s": 10.592190027236938
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -7229,7 +7267,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 17.505796909332275
+  "wall_s": 10.87637996673584
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -7255,7 +7293,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 17.356117010116577
+  "wall_s": 11.049058198928833
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -7281,7 +7319,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 14.291680097579956
+  "wall_s": 10.822553157806396
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -7307,7 +7345,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 13.376897096633911
+  "wall_s": 10.033480882644653
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -7333,7 +7371,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 16.290063858032227
+  "wall_s": 10.749404191970825
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -7359,7 +7397,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 13.411144018173218
+  "wall_s": 10.113304138183594
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -7385,7 +7423,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 16.396756887435913
+  "wall_s": 10.434191942214966
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -7411,7 +7449,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 14.372102975845337
+  "wall_s": 11.734838008880615
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -7437,7 +7475,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 14.774428844451904
+  "wall_s": 10.784922122955322
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -7463,7 +7501,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 16.457901000976562
+  "wall_s": 11.8295578956604
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -7489,7 +7527,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 14.674065113067627
+  "wall_s": 11.730368614196777
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -7515,7 +7553,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 13.421865940093994
+  "wall_s": 10.892247915267944
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -7541,7 +7579,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 17.031126022338867
+  "wall_s": 10.96704888343811
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -7567,7 +7605,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 18.81243586540222
+  "wall_s": 11.701913833618164
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -7593,7 +7631,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 17.18895936012268
+  "wall_s": 11.346181154251099
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -7619,7 +7657,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 17.382611989974976
+  "wall_s": 10.871523141860962
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -7645,7 +7683,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 19.05989384651184
+  "wall_s": 10.936733961105347
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -7671,7 +7709,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 16.86807680130005
+  "wall_s": 11.359440803527832
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -7697,7 +7735,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 18.352827072143555
+  "wall_s": 11.103139877319336
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -7723,7 +7761,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 14.64789891242981
+  "wall_s": 10.484125137329102
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -7749,7 +7787,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 14.178906202316284
+  "wall_s": 10.986799001693726
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -7775,7 +7813,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 15.704923868179321
+  "wall_s": 11.282581090927124
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -7801,7 +7839,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 15.16932988166809
+  "wall_s": 10.459354877471924
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -7827,7 +7865,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 17.069632053375244
+  "wall_s": 11.752616882324219
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -7853,7 +7891,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 13.36509108543396
+  "wall_s": 11.499038934707642
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -7879,7 +7917,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 15.72983193397522
+  "wall_s": 10.575598955154419
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -7905,7 +7943,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 18.751369953155518
+  "wall_s": 11.032175779342651
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -7931,7 +7969,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 15.522794961929321
+  "wall_s": 10.616029977798462
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -7957,7 +7995,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 16.642569065093994
+  "wall_s": 11.011532068252563
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -7983,7 +8021,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 16.85730218887329
+  "wall_s": 11.400728225708008
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -8008,7 +8046,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 16.593943119049072
+  "wall_s": 11.653895854949951
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -8034,7 +8072,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 14.170192241668701
+  "wall_s": 11.599303245544434
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -8060,7 +8098,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 15.625503063201904
+  "wall_s": 11.483474016189575
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -8086,7 +8124,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 14.708254337310791
+  "wall_s": 11.80300521850586
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -8112,7 +8150,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 17.68143391609192
+  "wall_s": 12.76849889755249
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -8138,7 +8176,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 17.306471824645996
+  "wall_s": 13.224416017532349
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -8164,7 +8202,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 18.18498206138611
+  "wall_s": 12.598352909088135
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -8190,7 +8228,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 19.91038703918457
+  "wall_s": 11.991495132446289
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -8216,7 +8254,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 20.320794820785522
+  "wall_s": 12.66920018196106
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -8242,7 +8280,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 19.32479429244995
+  "wall_s": 12.815472841262817
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -8268,7 +8306,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 16.745269060134888
+  "wall_s": 13.12137222290039
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -8294,7 +8332,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 15.437711000442505
+  "wall_s": 11.642500877380371
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -8320,7 +8358,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 14.983620166778564
+  "wall_s": 13.448627948760986
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -8346,7 +8384,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 12.816990852355957
+  "wall_s": 12.183076858520508
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -8372,7 +8410,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 11.828402042388916
+  "wall_s": 13.397317171096802
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -8398,7 +8436,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 12.810465097427368
+  "wall_s": 15.094679117202759
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -8424,7 +8462,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 12.085737943649292
+  "wall_s": 14.250159740447998
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -8450,7 +8488,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 12.584647178649902
+  "wall_s": 13.729676008224487
  },
  {
   "scenario": "D2_vendor_channel_outage:2",
@@ -8476,7 +8514,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 11.875662803649902
+  "wall_s": 14.355106830596924
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -8501,7 +8539,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 11.881493091583252
+  "wall_s": 13.39829134941101
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -8526,7 +8564,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 12.880573034286499
+  "wall_s": 11.554471015930176
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -8551,7 +8589,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 13.458807945251465
+  "wall_s": 12.226327180862427
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -8576,7 +8614,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 12.108021974563599
+  "wall_s": 10.949646949768066
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -8601,7 +8639,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 13.942854881286621
+  "wall_s": 10.752421140670776
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -8626,7 +8664,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 14.997663021087646
+  "wall_s": 10.783926010131836
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -8651,7 +8689,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 14.725342273712158
+  "wall_s": 10.432024002075195
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -8676,7 +8714,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 17.10643219947815
+  "wall_s": 10.399715900421143
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -8701,7 +8739,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 15.686203718185425
+  "wall_s": 12.8868408203125
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -8726,7 +8764,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 15.699148178100586
+  "wall_s": 12.388739109039307
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -8751,7 +8789,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 16.405478954315186
+  "wall_s": 16.26052498817444
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -8776,7 +8814,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 19.396687984466553
+  "wall_s": 15.810744047164917
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -8801,7 +8839,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 20.03673815727234
+  "wall_s": 13.064986944198608
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -8826,7 +8864,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 19.45904302597046
+  "wall_s": 16.0104877948761
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -8851,7 +8889,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 16.524049282073975
+  "wall_s": 16.44773292541504
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -8876,7 +8914,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 21.800193071365356
+  "wall_s": 15.04457402229309
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -8901,7 +8939,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 20.484471797943115
+  "wall_s": 15.352917194366455
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -8926,7 +8964,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 19.833261728286743
+  "wall_s": 14.789841890335083
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -8951,7 +8989,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 18.1767737865448
+  "wall_s": 12.80163311958313
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -8976,7 +9014,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 13.487098217010498
+  "wall_s": 11.360435962677002
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -9001,7 +9039,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 15.196495771408081
+  "wall_s": 14.677523136138916
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -9026,7 +9064,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 15.161964893341064
+  "wall_s": 12.803293943405151
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -9051,7 +9089,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 14.476044178009033
+  "wall_s": 13.246820211410522
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -9076,7 +9114,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 13.687153816223145
+  "wall_s": 13.693406820297241
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -9101,7 +9139,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 13.74826979637146
+  "wall_s": 13.731409311294556
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -9126,7 +9164,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 14.023763179779053
+  "wall_s": 13.393694162368774
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -9151,7 +9189,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 15.856697082519531
+  "wall_s": 12.785907983779907
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -9176,7 +9214,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 15.48859691619873
+  "wall_s": 10.987203121185303
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -9201,7 +9239,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 15.714966058731079
+  "wall_s": 12.49799919128418
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -9226,7 +9264,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 12.2828950881958
+  "wall_s": 11.823355913162231
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -9251,7 +9289,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 12.566245794296265
+  "wall_s": 10.942296743392944
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -9276,7 +9314,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 13.281122922897339
+  "wall_s": 12.157080888748169
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -9301,7 +9339,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 13.155669927597046
+  "wall_s": 12.064136028289795
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -9326,7 +9364,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 10.568828821182251
+  "wall_s": 10.962505102157593
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -9351,7 +9389,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 10.666921854019165
+  "wall_s": 12.52052903175354
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -9376,7 +9414,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 10.864370346069336
+  "wall_s": 12.434938192367554
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -9401,7 +9439,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 11.784549951553345
+  "wall_s": 12.726423025131226
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -9426,7 +9464,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 13.292200803756714
+  "wall_s": 12.486646890640259
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -9451,7 +9489,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 12.741102933883667
+  "wall_s": 13.708693981170654
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -9476,7 +9514,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 50.59100890159607
+  "wall_s": 11.441868782043457
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -9501,7 +9539,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 50.94110703468323
+  "wall_s": 11.351669788360596
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -9526,7 +9564,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 49.38142013549805
+  "wall_s": 11.631172895431519
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -9551,7 +9589,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 51.37432599067688
+  "wall_s": 11.713862895965576
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -9576,7 +9614,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 49.69464874267578
+  "wall_s": 12.255496978759766
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -9601,7 +9639,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 49.94614005088806
+  "wall_s": 13.4705810546875
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -9626,7 +9664,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 50.59245324134827
+  "wall_s": 12.358527898788452
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -9651,7 +9689,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 13.000380992889404
+  "wall_s": 12.650285959243774
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -9676,7 +9714,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 11.70368480682373
+  "wall_s": 12.190522193908691
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -9701,7 +9739,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 12.40073561668396
+  "wall_s": 12.644461870193481
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -9726,7 +9764,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 11.601493835449219
+  "wall_s": 15.064182043075562
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -9751,7 +9789,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 11.346009969711304
+  "wall_s": 13.772477865219116
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -9776,7 +9814,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 10.041167974472046
+  "wall_s": 12.551898717880249
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -9801,7 +9839,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 10.587132930755615
+  "wall_s": 12.905264854431152
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -9826,7 +9864,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 10.3294038772583
+  "wall_s": 12.701977252960205
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -9851,7 +9889,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 10.232587099075317
+  "wall_s": 13.152857065200806
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -9876,7 +9914,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 11.32478404045105
+  "wall_s": 13.162904977798462
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -9901,7 +9939,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 10.624773979187012
+  "wall_s": 11.337474822998047
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -9926,7 +9964,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 9.788830995559692
+  "wall_s": 12.03757381439209
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -9951,7 +9989,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 10.681800127029419
+  "wall_s": 12.039772033691406
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -9976,7 +10014,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 9.821500062942505
+  "wall_s": 11.912909984588623
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -10001,7 +10039,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 8.918367147445679
+  "wall_s": 10.844220876693726
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -10026,7 +10064,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 9.292750120162964
+  "wall_s": 11.491166114807129
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -10051,7 +10089,7 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 7.2554309368133545
+  "wall_s": 11.020478010177612
  },
  {
   "scenario": "D3_mismatch_surge:2",
@@ -10076,6 +10114,6 @@
   "action_cost": 0.0,
   "policy": "do_nothing",
   "violations": 0,
-  "wall_s": 6.4540417194366455
+  "wall_s": 7.634734869003296
  }
 ]
